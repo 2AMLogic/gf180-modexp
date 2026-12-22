@@ -1,0 +1,100 @@
+# gf180-modexp
+
+An RSA modular-exponentiation core on the [gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK,
+designed by AI agents driving
+[klayout-tools](https://github.com/2AMLogic/klayout-tools) and the open-source
+flow — cocotb + Icarus for verification, Yosys and OpenROAD for implementation.
+
+It computes `base^exp mod m` by square-and-multiply over one shared, bit-serial
+modular multiplier, and its answer is checked bit for bit against Python's
+`pow(base, exp, mod)`. It is the GF180 port of
+[`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp): the RTL is taken
+from that repo at a pinned commit, and everything that depends on the process is
+redone here.
+
+## Status
+
+```
+Area (measured, post-layout): not yet measured
+Design stage: spec
+```
+
+<!-- The two fields above are correct as they stand for a repo where nothing is
+     built yet, so there is nothing to fill in here — only to keep current. They
+     are a fixed-location summary a chip-level integrator reads without parsing
+     the prose below, so the keys, their spelling, and their order do not change.
+
+     Area (measured, post-layout): the as-built area of a DRC-clean,
+     LVS-matched layout, as a number with units (e.g. 1.059 mm²), taken from
+     this repo's own committed measurement. Never a target, a plan, or an
+     estimate — the ratified bound is the AREA row of the target-specification
+     table below. Until a layout exists, the literal "not yet measured".
+
+     Design stage: exactly one token, from this ladder, in order —
+     spec | schematic-sim | layout-DRC-LVS-clean | extracted-verified | silicon
+     — describing what this repo has produced and recorded evidence for, never
+     what it is aiming at. One token; not a range, not a hedge, not prose. -->
+
+**Just opened, specification phase.** Nothing is designed yet, nothing has been
+taped out, and nothing has been measured.
+
+**Not being built yet:**
+
+- **No RTL is in this repo yet.** Issue #2 pins it from `sky130-modexp` and brings
+  up the bit-exact check.
+- **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
+  results measured on sky130 say nothing about GF180. Each is measured again here.
+- **No synthesis or place-and-route has run on GF180.** The clock row below is a
+  starting point, not a measurement. Issue #3 produces the first timing data.
+- **No side-channel protection.** Latency and switching activity may depend on
+  the operands. The core must not be used with secret exponents without a
+  separate review.
+- **No Montgomery variant and no width above 16 bits** in the first version.
+
+## Built agent-native
+
+Every specification, decision record, testbench, and line of documentation in
+this repo is produced by AI agents working from a ratified spec and an
+append-only evidence trail — not human-authored work that agents merely
+assisted with. Verification is the product: every claim traces to a recorded
+result. Where the agents hit friction with the open-source tooling — most often
+[klayout-tools](https://github.com/2AMLogic/klayout-tools) — that friction gets
+filed as a public issue against the tool itself, so the fix benefits everyone
+using gf180mcu, not just this repo.
+
+## Target specification (DRAFT — engineering to ratify, see issue #1)
+
+| Parameter | Target | Stretch |
+|---|---|---|
+| Operation | `base^exp mod m`, square-and-multiply | — |
+| Operand width (`WIDTH`) | 16; 4, 6 and 8 also verified | 32 |
+| Correctness | bit-exact against `pow(base, exp, mod)` for `base < mod` and `mod > 1`, randomized, on every commit | formal equivalence to the pinned source RTL |
+| Interface | same ports, handshake and reset behaviour as the pinned `sky130-modexp` RTL | — |
+| Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — |
+| Supply | 3.3 V, 3.0 V to 3.6 V | — |
+| Junction temperature | −40 °C to 125 °C | — |
+| Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz |
+| Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — |
+| Area | no target until the first routed layout is measured | — |
+
+Issue #1 takes this target spec through review. A separate EE reviewer and a
+separate market reviewer, neither the author of the PR or of the design, read centrally pinned
+instructions and record their reviews against the PR's current head; the
+operator then ratifies, and the `2am/ratification` status turns green. The
+review instructions are not stored in this repo, and a new push to the PR
+starts the reviews over.
+
+## Repo layout
+
+```
+flow/          synthesis + place-and-route (Yosys, OpenROAD)
+layout/        physical verification (DRC/LVS) + its tooling; artifact locations set by the adopted flow
+measurements/  silicon characterization (empty until tape-out)
+rtl/           Verilog sources
+spec/          ratified spec + decision records
+verification/  cocotb testbenches
+```
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
