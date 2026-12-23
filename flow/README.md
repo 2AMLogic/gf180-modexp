@@ -2,6 +2,50 @@
 
 Synthesis and place-and-route recipes (Yosys, OpenROAD), driven through klt.
 
+## Synthesis and pre-layout timing
+
+```bash
+./scripts/setup-env.sh          # .venv with the pinned klt and cocotb
+python3 flow/run_prelayout.py   # about a minute
+```
+
+`run_prelayout.py` maps `rtl/modexp.v` at `WIDTH=16` onto
+`gf180mcu_fd_sc_mcu9t5v0`, times the netlists at the library's five 3.3 V
+corners, and checks each timed netlist bit for bit against Python's `pow`. It
+prints the tables and leaves the reports, netlists and `summary.json` in
+`flow/build/prelayout/evidence/`, which git ignores. Recorded results are in
+[`verification/records/synthesis-baseline/`](../verification/records/synthesis-baseline/).
+
+`setup-env.sh` does not install these. The versions are the ones the record
+used:
+
+| Needed | Version | Checked by the script |
+|---|---|---|
+| gf180mcuD PDK | `open_pdks` `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` | yes, through `pdk.env` |
+| Yosys | 0.67 | no; `summary.json` names it |
+| OpenROAD | 26Q3-1510-g6cb3f2b704 | no; `summary.json` names it |
+| Icarus Verilog | 13.0 | no; `summary.json` names it |
+
+`pdk.env` looks for the PDK in `~/.ciel` unless `PDK_ROOT` is set. If it is
+missing, the error gives the install command. The script also refuses any `klt`
+other than the commit in `layout/toolchain.json`.
+
+| Request | What it does |
+|---|---|
+| `synthesize-modexp.json` | Netlist `40ns`: 40 ns delay target at `tt_025C_3v30` |
+| `synthesize-modexp-speed.json` | Netlist `speed`: no delay target |
+| `sta-modexp.json` | Times `40ns` with only the clock defined, so setup and hold are register to register |
+| `sta-modexp-ports.json` | Times `40ns` with zero port delays. The worst hold slack is then the `rst_n` removal check |
+| `sta-modexp-speed.json` | Times `speed` with only the clock defined |
+
+- **`WIDTH` is set to 16 in the requests** although 16 is the default. Leaving it
+  out gives a different netlist.
+- **Do not run two `klt sta` requests from this directory at the same time.** At
+  the pinned commit they overwrite each other's scripts and report wrong slacks
+  without an error. The script gives each run its own directory.
+- **These are estimates before layout.** They have no wire load and an ideal
+  clock.
+
 ## Structural power delivery (T1 item 11)
 
 **Every `klt place-and-route` request in this directory carries a `power`

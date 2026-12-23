@@ -7,6 +7,7 @@ __pycache__/
 
 # synthesis / P&R scratch
 flow/build/
+.klt/
 # local klt install, created by the setup script
 .venv/
 # >>> loom-managed (do not edit) >>>

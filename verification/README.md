@@ -4,7 +4,9 @@ cocotb testbenches. Recorded results are append-only evidence.
 
 The checks below run on `rtl/modexp.v` in simulation, on every pull request. They
 are functional checks of the RTL. They say nothing about GF180 timing, area or
-layout.
+layout. The [netlist check](#bit-exact-check-of-a-mapped-netlist) and the
+[records](#records) cover the GF180 netlist. CI does not run them, because they
+need the PDK.
 
 ## Reproduce from a clean checkout
 
@@ -62,9 +64,24 @@ width from the one requested.
 `python3 verification/cross_check.py --exhaustive` runs every in-domain vector
 instead: 1,904 at `WIDTH` 4 and 15,840 at `WIDTH` 5.
 
-To check another version of the design, such as a mapped netlist, pass its path as
-`rtl_source` to `cross_check.run_width()`. There is no command-line flag for it,
-so the CI check is always of `rtl/modexp.v`.
+To check another copy of the RTL, pass its path as `rtl_source` to
+`cross_check.run_width()`. There is no command-line flag for it, so the CI check is
+always of `rtl/modexp.v`. This does not work on a mapped netlist: `run_width()`
+compiles one file, so the cells are undefined, and it sets `WIDTH`, which a netlist
+no longer has. Use the netlist check below.
+
+## Bit-exact check of a mapped netlist
+
+`gate-level/netlist_check.py` runs the `WIDTH` 16 vectors above, with the same seed
+and the same 500 cases, on a netlist from `klt synthesize`.
+`flow/run_prelayout.py` runs it on every netlist it times
+([how to run it](../flow/README.md#synthesis-and-pre-layout-timing)).
+
+It fails on a wrong result, a short transcript, a width other than 16, or a netlist
+whose hash is not the one in the synthesis report. `run_prelayout.py` also changes
+one gate in a copy of the netlist and stops if the check does not notice.
+
+The cell models run without delays, so this checks function and not timing.
 
 ## Interface-contract regression
 
@@ -125,5 +142,18 @@ Comments in the copied files still refer to upstream's issue numbers, decision
 records and scripts. Look those up in `sky130-modexp` at the pinned commit. The
 self-tests of the copied scripts stay upstream.
 
-This directory holds no evidence records yet. The checks here are gates that run
-again on every pull request.
+## Records
+
+Records follow the
+[format of `sky130-modexp`](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/verification/README.md#record-format):
+`records/<kind>/records/<id>.md`, with the raw files in
+`records/<kind>/artifacts/<id>/`. The id is the UTC time and the short commit the
+run was made from. A record is never edited or deleted. A later record supersedes
+it and says why.
+
+| Kind | What it holds |
+|---|---|
+| `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
+
+The CI checks on this page have no records. They are gates that run again on every
+pull request.
