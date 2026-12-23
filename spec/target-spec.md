@@ -1,0 +1,447 @@
+# Target spec: `modexp` on gf180mcu
+
+- **Status: proposed**
+- **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
+- **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
+- **Issue**: #1
+
+This file turns the draft table in `README.md` into the specification this
+repo builds and verifies against. It stays `proposed` until the EE review,
+the market review and the operator ratify it (`CLAUDE.md`). Ratification is
+a status change on this file: set `Status: RATIFIED`, or set single rows in
+§1 to `ratified` for a partial ratification. From then on a change to any
+row is a new decision record, never an edit made to make a result pass.
+
+Every row states how it is measured: the tool, the input, the corner set and
+the pass condition. Nothing has been measured on GF180 yet, and no number
+from another process stands in for a measurement here. Three kinds of value
+appear:
+
+- **Specified**: a requirement, checked by the named tool.
+- **Derived**: arithmetic from a stated formula, reproducible from this page.
+- **Not yet measured**: a value this repo will read from its own run.
+
+The RTL has one source: the pinned file, used unchanged. It does not depend
+on the process, so what the source block established about its function
+(operation, input domain, interface) is adopted here with citation. What it
+established about silicon (clock, corners, area, signoff) is not a result
+here. Those rows are decided in the decision record and measured here.
+
+## 1. Specification table
+
+### 1.1 The `README.md` rows
+
+Each row is measured by the row of §1.2 with the same number.
+
+| # | Parameter | Target | Stretch | Status |
+|---|---|---|---|---|
+| 1 | Operation | `base^exp mod m`, square-and-multiply | — | proposed |
+| 2 | Operand width (`WIDTH`) | 16; 4, 6 and 8 also verified | 32 | proposed |
+| 3 | Correctness | bit-exact against `pow(base, exp, mod)` for `base < mod` and `mod > 1`, randomized, on every commit | formal equivalence to the pinned source RTL | proposed |
+| 4 | Interface | same ports, handshake and reset behaviour as the pinned `sky130-modexp` RTL | — | proposed |
+| 5 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — | proposed |
+| 6 | Supply | 3.3 V, 3.0 V to 3.6 V | — | proposed |
+| 7 | Junction temperature | −40 °C to 125 °C | — | proposed |
+| 8 | Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz | proposed; the number is provisional (§5.1) |
+| 9 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — | proposed |
+| 10 | Area | no target until the first routed layout is measured | — | proposed |
+
+### 1.2 How each row is measured
+
+Row numbers are those of §1.1. "The five views" means the Liberty views of
+§4. "None" means the check does not depend on process, supply or
+temperature.
+
+| # | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|
+| 1 | Bit-exact check (§6): cocotb + Icarus against Python `pow` | Pinned `rtl/modexp.v`, `WIDTH=16` | none | 0 mismatches on every vector of the stimulus set |
+| 2 | Bit-exact check and interface check (§6, §3.6) | The pinned RTL at `WIDTH` 16, 8, 6 and 4 | none | Both checks pass at each of the four widths |
+| 3 | Bit-exact check in CI (§6) | The pinned RTL at the four widths, and the seeded mutants | none | 0 mismatches at every width; every seeded mutant that is not proven equivalent fails the check |
+| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause | The pinned RTL at the four widths | none | Every clause's test passes at every width |
+| 5 | The library named in each flow response (`klt synthesize`, `klt sta`, `klt place-and-route`) | Every request in `flow/` | — | Every response names this library |
+| 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
+| 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
+| 8 | `klt sta` on the routed layout (§5) | Routed `DEF`, extracted `SPEF`, the constraint set of §5.2 | the five views | At each view: setup slack ≥ 0 with 0 setup violations, and hold slack ≥ 0 on every register-to-register path |
+| 9 | `klt drc`, `klt lvs`, `klt erc` (§7) | The GDS of one place-and-route run, `WIDTH=16` | none | `clean`; `match` with power connectivity `match`; one island per supply and 0 missing ties |
+| 10 | `klt place-and-route` response (§8) | The routed layout of row 9 | none | No pass condition. The value is recorded |
+
+## 2. Operation, width and input domain
+
+Adopted from the source block's
+[record 0001](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0001-input-domain-interface-and-corner-matrix.md),
+Decisions 1 and 2 (status `ratified` at `8945992`). These are properties of
+the pinned RTL. They are verified here by the bit-exact check, not taken on
+trust.
+
+| Item | Requirement | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|---|
+| Operation | `result = base^exp mod m` by left-to-right square-and-multiply over one bit-serial modular multiplier | Bit-exact check | Pinned RTL, `WIDTH=16` | none | 0 mismatches |
+| Exponent | `exp_in` is any `WIDTH`-bit value. `exp_in = 0` gives `result = 1` | Bit-exact check | Vectors with `exp_in` 0 and with all bits set | none | 0 mismatches |
+| Input domain | `base_in < mod_in` and `mod_in > 1` | Bit-exact check | In-domain vectors only (§6) | none | 0 mismatches |
+| Outside the domain | Unspecified. No correctness guarantee and no range guarantee: `result` need not be below `mod_in` | None. The stimulus never samples there | — | none | No pass condition. Nothing is claimed |
+
+The block does not check its operands and has no output that flags an
+illegal input. A caller that cannot guarantee the domain by construction
+checks it before asserting `start`. `mod_in = 0` has no reference value
+(`pow(base, exp, 0)` raises in Python), so no test could call that case
+bit-exact.
+
+**Width.** `WIDTH` is a module parameter with default 16. The function rows
+of §1 (1 to 4) are required at `WIDTH` 16, 8, 6 and 4. The physical rows
+(5 to 10) are for `WIDTH=16` alone: nothing is claimed about timing, area or
+signoff at another width. `WIDTH=32` is a stretch item with no verification
+behind it and is not claimed.
+
+## 3. Interface
+
+Adopted from the source block's record 0001 Decision 3 (`ratified`), with
+two later records of that repo: record
+[0023](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0023-result-is-unspecified-while-the-core-is-busy-record-0001-decision-3-result-row-superseded-in-part.md)
+(status **`proposed`**) for what `result` does while the core is busy, and
+record
+[0026](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0026-data-inputs-and-the-rst_n-release-need-a-hold-window-after-the-clk-edge-a-number-record-0001-does-not-carry.md)
+(status **`proposed`**) for the timing at the ports.
+
+Record 0001 says `result` "holds the previous result at all other times,
+including during a computation". The pinned RTL does not do that: `result`
+is the working register of the loop. Record 0023 corrects the row, and this
+spec follows the correction, because a spec may not promise what the block
+does not do. Both records are `proposed` upstream at `8945992`; adopting or
+adapting them here is this repo's own decision, taken in
+[decision record 0001](decision-records/0001-port-scope-and-operating-point.md),
+Decision 5.
+
+### 3.1 Ports
+
+`WIDTH` defaults to 16.
+
+Every row is checked by the interface check (§3.6): cocotb + Icarus, the
+pinned RTL at `WIDTH` 16, 8, 6 and 4, no corners. A port that is missing,
+renamed or resized fails. Each port's behaviour is checked by the clauses
+that name it, in §3.2 and §3.3.
+
+| Port | Direction | Width | Function |
+|---|---|---|---|
+| `clk` | in | 1 | Clock. All sequential logic is `posedge clk`. One clock; no gated clocks |
+| `rst_n` | in | 1 | Reset, active low, asynchronous assert (R1 to R4) |
+| `start` | in | 1 | Launches one computation (H1 to H4) |
+| `base_in` | in | `WIDTH` | Base. In the input domain, below `mod_in` |
+| `exp_in` | in | `WIDTH` | Exponent, any value |
+| `mod_in` | in | `WIDTH` | Modulus. In the input domain, above 1 |
+| `done` | out | 1 | High for one cycle when `result` holds the answer (H5) |
+| `result` | out | `WIDTH` | The answer, in the cycle `done` is high (H6 to H8) |
+
+### 3.2 Handshake
+
+A cycle is counted as a synchronous consumer sees it. Cycle 0 is the cycle
+in which `start` is high; the core samples `start` on the `clk` edge that
+ends cycle 0. The latency `L` is the index of the cycle in which `done` is
+high. The core is busy in cycles 1 to `L−1`.
+
+Every clause in §3.2 and §3.3 is measured by the interface check (§3.6):
+cocotb + Icarus, the pinned RTL at the four widths, no corners. A clause
+passes when the test in its last column passes. R4 is the exception: only
+STA can measure it.
+
+| Clause | Requirement | Test |
+|---|---|---|
+| H1 | `start` is asserted for exactly one cycle, with `base_in`, `exp_in` and `mod_in` valid in that cycle | T9 |
+| H2 | The core samples `start` and the three operands at the `clk` edge that ends that cycle, and only when idle. The operands are captured there and may change afterwards | T9 |
+| H3 | A `start` while the core is busy is dropped, not queued. There is no `busy` or `ready` output | T3 |
+| H4 | The core is idle again in the cycle `done` is high, so a `start` in that cycle starts the next computation. A `start` held high for longer restarts the core with whatever the operand ports carry at that moment. Pulsing `start` is the caller's job | T10 |
+| H5 | `done` is high for exactly one cycle per accepted `start` | T2 |
+| H6 | In the cycle `done` is high, `result` is the answer and is below `mod_in` | T6 |
+| H7 | While the core then stays idle, `result` keeps that value until a `start` is accepted or `rst_n` falls | T7 |
+| H8 | From the cycle after `start` is accepted up to the cycle before `done` is high, `result` is unspecified. A consumer registers `result` when it samples `done` high | T8 records the busy window and asserts nothing about it |
+
+### 3.3 Reset
+
+| Clause | Requirement | Test |
+|---|---|---|
+| R1 | `rst_n` low forces the core idle, with `done = 0` and `result = 0`, and clears every internal register. It acts at once, independent of `clk` | T1 |
+| R2 | A computation in progress is abandoned. It produces no `done` and leaves no `result` | T4 |
+| R3 | After `rst_n` rises the core is idle and takes a `start` on the first `clk` edge | T1, T4 |
+| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. Those windows are not yet measured | §5.4, by STA; not by simulation |
+
+### 3.4 Latency
+
+**Derived** from the state machine and checked cycle by cycle by T5:
+
+```
+cycles(WIDTH, exp_in) = WIDTH*(WIDTH + 3) + popcount(exp_in)*(WIDTH + 2) + 2
+```
+
+counted from the `clk` edge that samples `start` to the `clk` edge at which
+a consumer samples `done` high. The count depends on the exponent alone.
+
+Measured by T5 (§3.6): cocotb + Icarus, the pinned RTL at the four widths,
+directed and random exponents, no corners. It passes when the counted cycles
+equal the formula for every exponent tried.
+
+| `WIDTH` | Fewest cycles (`exp_in = 0`) | Most cycles (all bits set) | At 25 MHz | At 50 MHz |
+|---|---|---|---|---|
+| 16 | 306 | 594 | 12.24 µs to 23.76 µs | 6.12 µs to 11.88 µs |
+| 8 | 90 | 170 | — | — |
+| 6 | 56 | 104 | — | — |
+| 4 | 30 | 54 | — | — |
+
+Over exponents chosen uniformly at random the average at `WIDTH=16` is 450
+cycles (derived). The times follow from the clock row: 25 MHz is the
+provisional target and 50 MHz the stretch, and neither is measured, so the
+times move with that row.
+
+### 3.5 What the ports expose
+
+The core has no side-channel protection, and this version adds none.
+
+| Observable | What it reveals | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|---|
+| Latency | `popcount(exp_in)`: a counter of cycles to `done` learns the number of set bits of the exponent | T5 | Directed and random exponents | none | None. T5 shows the dependence; nothing is required of it |
+| `result` while busy | As built, 1 after `start` and the running power after each multiply. With the base and modulus known, that is enough in the general case to follow the exponent bit by bit. This is analysis of the source block; no attack was run | T8 | Four computations back to back | none | None. T8 records the values and asserts nothing |
+
+These are described, not specified (source record 0023, item 4): a later
+datapath may suppress them. Until then the core must not be used with a
+secret exponent without a separate review (`README.md`).
+
+### 3.6 Measurement: the interface check
+
+The interface check is the source block's ten-test inventory
+([`verification/test_modexp_interface.py`](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/verification/test_modexp_interface.py)
+at `8945992`), brought over by issue #2.
+
+- **Tool**: cocotb + Icarus. The bench uses the port list only, never a
+  hierarchical reference, so a port that is missing, renamed or resized
+  fails.
+- **Input**: the pinned RTL, at `WIDTH` 16 (the default), 8, 6 and 4.
+- **Corners**: none.
+- **Pass condition**: every test passes at every width, and every interface
+  mutant is caught by the test named for it.
+
+| Test | Name in the source block | Clauses |
+|---|---|---|
+| T1 | `test_reset_leaves_outputs_cleared_and_the_core_ready` | R1, R3 |
+| T2 | `test_done_is_a_single_cycle_pulse` | H5 |
+| T3 | `test_start_while_busy_is_dropped` | H3 |
+| T4 | `test_reset_mid_computation_clears_outputs_and_recovers` | R2, R3 |
+| T5 | `test_latency_matches_the_dr0001_formula` | §3.4 |
+| T6 | `test_result_is_valid_and_below_the_modulus_on_the_done_cycle` | H6 |
+| T7 | `test_result_holds_while_idle_after_done` | H7 |
+| T8 | `test_result_while_busy_is_reported` | H8, §3.5 (records only) |
+| T9 | `test_operands_are_captured_on_the_start_cycle` | H1, H2 |
+| T10 | `test_start_held_through_done_restarts_from_the_ports` | H4 |
+
+The names are those of the source block. This repo's check may rename a
+test as long as every clause keeps one.
+
+## 4. Library, supply and corners
+
+Decided in [decision record 0001](decision-records/0001-port-scope-and-operating-point.md),
+Decisions 1 and 2.
+
+**Library**: `gf180mcu_fd_sc_mcu9t5v0`. **Supply**: 3.3 V nominal.
+**Operating range**: exactly what the five views cover, 3.0 V to 3.6 V and
+−40 °C to 125 °C junction. Nothing outside that range is claimed.
+
+The block has one supply rail, `VDD`, and one ground, `VSS`. The standard
+cells also carry two bulk pins, `VNW` and `VPW`.
+
+| View (`gf180mcu_fd_sc_mcu9t5v0__<view>.lib`) | Process | Junction temperature | Supply | Role |
+|---|---|---|---|---|
+| `ss_125C_3v00` | slow | 125 °C | 3.00 V | Setup and hold |
+| `ss_n40C_3v00` | slow | −40 °C | 3.00 V | Setup and hold |
+| `tt_025C_3v30` | typical | 25 °C | 3.30 V | Setup and hold. Synthesis target |
+| `ff_125C_3v60` | fast | 125 °C | 3.60 V | Setup and hold |
+| `ff_n40C_3v60` | fast | −40 °C | 3.60 V | Setup and hold |
+
+- **Tool**: the Liberty file headers of the installed library.
+- **Input**: the five files, in `libs.ref/gf180mcu_fd_sc_mcu9t5v0/lib/`.
+- **Corners**: the five views are the corner set.
+- **Pass condition**: each view exists with the nominal voltage and
+  temperature above, and every timing report in this repo runs exactly
+  these five.
+
+The table was read on 2026-12-23 from the PDK installed as variant
+`gf180mcuD` at `open_pdks` `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`: each
+header carries `nom_voltage` 3, 3, 3.3, 3.6, 3.6 and `nom_temperature` 125,
+−40, 25, 125, −40. The same library installs five views at 1.8 V and five
+at 5 V. They are not used (decision record 0001, Decision 1).
+
+No view is named the worst case. All five are checked, for setup and for
+hold, at every stage that reports timing. Which view limits the design is
+something a run shows; it is not guessed from the names.
+
+Statistical corners do not apply. Every row of this spec is deterministic,
+so there is no Monte Carlo claim to check.
+
+## 5. Timing
+
+All timing rows are for `WIDTH=16`, on the library and views of §4.
+
+### 5.1 Clock
+
+**Provisional.** The target is 25 MHz, a 40 ns period, with setup and hold
+met at every view. The stretch is 50 MHz, 20 ns. No GF180 timing run exists.
+The number is a starting point for issue #3 to time against. It is not a
+result, and nothing here says it is reachable.
+
+Two runs settle the row:
+
+1. **Feasibility** (issue #3). `klt sta` on the synthesized netlist at the
+   five views and a 40 ns period, plus a netlist mapped for speed for the
+   50 MHz statement. It has no wire parasitics and an ideal clock. A miss
+   here is strong evidence that the target fails after routing. A pass is
+   not closure.
+2. **Signoff**. The run of §5.2 to §5.4 on the routed layout. This is the
+   row's pass condition.
+
+When the signoff run exists, its measured result is the number later work
+is held to. If it does not support 25 MHz, the row changes by decision
+record. A check is never relaxed to keep the number.
+
+### 5.2 Setup
+
+The signoff run and its constraint set, under which every timing row is
+read:
+
+- **Tool**: `klt sta` (OpenSTA through the `klt` build pinned in
+  `layout/toolchain.json`).
+- **Input**: the routed `DEF` of the committed layout; the `SPEF` extracted
+  from that layout; the views of §4.
+- **Constraints**: `clk` at 40 ns (20 ns for the stretch), propagated
+  through the routed clock tree. Every input constrained with zero input
+  delay and every output with zero output delay, so no port path is left
+  unconstrained. No input transition, output load, clock uncertainty,
+  timing derate, false path, multicycle path or case analysis; the record
+  states that none was applied.
+- **Corners**: the five views.
+- **Pass condition**: at each view, `timing_status` is `constrained`,
+  `constraint_completeness.status` is `complete`, `worst_slack_ns` is ≥ 0
+  and `setup_violation_count` is 0.
+
+### 5.3 Hold
+
+- **Tool, input, constraints, corners**: as §5.2.
+- **Pass condition**: at each view, every path from a register inside the
+  core to a register inside the core has hold slack ≥ 0, read from the
+  per-path results of the response.
+- **Not a failure**: a negative hold slack on an input port. Under zero
+  input delay the input is modelled as changing exactly at the launching
+  edge, before the capture register's clock arrives through the clock tree.
+  A real driver launches later, after its own clock-to-output. That slack is
+  the input's hold requirement (§5.4), so the response's global worst hold
+  slack is not the figure this row is read from.
+
+### 5.4 Port timing
+
+**Not yet measured.** The signoff run also yields six numbers per view.
+They are the contract an integrator designs to, and no value is required of
+them: the row passes when they are recorded for all five views.
+
+| Quantity | Ports | Meaning for the caller | Read from the signoff response |
+|---|---|---|---|
+| Input setup | `start`, `base_in`, `exp_in`, `mod_in` | Latest arrival before the capturing edge that still meets setup | Period minus the port's worst setup slack |
+| Input hold | Same four | Keep each stable for this long after the edge that samples it | The port's worst hold slack, negated; 0 if it is not negative |
+| Removal | `rst_n` | Do not release `rst_n` within this time after a `clk` edge | The worst removal slack on `rst_n`, negated |
+| Recovery | `rst_n` | Release `rst_n` no later than this before a `clk` edge | Period minus the worst recovery slack on `rst_n` |
+| Clock to output, latest | `done`, `result` | Valid this long after the edge that launches them | Period minus the port's worst setup slack |
+| Clock to output, earliest | `done`, `result` | The previous value stays this long after the edge | The port's worst hold slack |
+
+- **Tool**: `klt sta` with per-port path reporting, in the signoff run.
+- **Input**: as §5.2. Outputs are unloaded and inputs have no external
+  transition, so a loaded output is slower than the number recorded here.
+- **Corners**: the five views.
+- **Pass condition**: the six numbers are recorded for each view.
+
+Sampling and holding are two different requirements. That the inputs are
+sampled at the `clk` edge is a property of the RTL and is verified by
+simulation (H2). How long they must then be held is a property of the
+layout, and only the GF180 layout can measure it. The source block's record
+0026 found the same gap in its own contract. Its numbers belong to its
+layout in its process and are not used here.
+
+### 5.5 What each timing run can establish
+
+| Run | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|
+| Pre-layout feasibility (issue #3) | `klt sta` | The synthesized netlist at `WIDTH=16`. Cell delays only; ideal clock | the five views | All five views are reported, including any that fail. A miss is strong evidence of failure; a pass is not closure |
+| Signoff | `klt sta` | The routed `DEF` with extracted `SPEF`, a propagated clock and the ports constrained (§5.2) | the five views | §5.2 and §5.3. This run also yields the numbers of §5.4 |
+
+## 6. Correctness checks
+
+The bit-exact check compares `result` in the cycle `done` is high with
+Python's `pow(base, exp, mod)`, for every vector of a stimulus set.
+
+| Check | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|
+| Random, seeded | cocotb + Icarus | In-domain `(base, exp, mod)` vectors from a seeded generator at each of the four widths. The seed and the count are committed; the source block uses 500 per width | none | 0 mismatches |
+| Exhaustive at `WIDTH=4` | cocotb + Icarus | Every in-domain vector: 119 `(base, mod)` pairs times 16 exponents, 1,904 in all (derived) | none | 0 mismatches |
+| Seeded mutants | The bit-exact checks and the interface check on one-line changes of the RTL | The committed mutant set | none | Every mutant that is not proven equivalent fails at least one check. An equivalent one carries its argument |
+| Pin | sha256 of `rtl/modexp.v` against the lock file | The pinned file | none | The hashes are equal, and a one-byte change fails the check |
+| Stretch: formal equivalence | Yosys equivalence | The mapped GF180 netlist against the pinned RTL, `WIDTH=16` | none | 0 unproven |
+
+"Randomized, on every commit" means CI runs the random leg on every pull
+request and every push to `main`. The exhaustive leg is the only one that
+covers every in-domain input at a width.
+
+## 7. Physical signoff
+
+All three checks run on the GDS of one `klt place-and-route` run at
+`WIDTH=16`, with the `power` block of `flow/request-par.json`. None has
+corners: each is a geometric check on one layout, and the DRC deck encodes
+the rules of the 3.3 V supply.
+
+Every place-and-route run commits its as-built netlist next to its `DEF` and
+GDS. LVS needs it (second check), and a layout without one cannot be
+verified against anything but itself.
+
+| Check | Tool | Input | Corners | Pass condition |
+|---|---|---|---|---|
+| DRC | `klt drc`, deck `gf180mcu` | The routed GDS | none | `status` is `clean` and `violation_count` is 0. The deck's content hash is recorded |
+| LVS with power connectivity | `klt lvs`, reference form `gate-level-verilog`, library `gf180mcu_fd_sc_mcu9t5v0`, `options.power_connectivity` on. Layout side from `klt extract` with the standard cells abstracted | The routed GDS against the as-built netlist of the same run | none | `status` is `match` with 0 errors, **and** `power_connectivity.status` is `match`. Both are required: the exit code carries the signal verdict only |
+| Supply islands and ties | `klt erc` with a supply spec that declares `VDD` and `VSS` as `kind: supply` over every strap layer, one island each, and the well and substrate ties | The routed GDS | none | Each supply resolves to one electrical island, with no `erc.unconnected_net` and no `erc.supply_short`; 0 `erc.missing_tie` |
+
+The LVS reference is the as-built netlist of the same run, never one derived
+from the `DEF` being checked and never the netlist before place-and-route.
+The first would compare the layout with itself. The second lacks every cell
+the flow inserts (taps, fillers, buffers), so it can only mismatch.
+
+Together with `power.pdn: true` and a named tapcell master in the
+place-and-route response, these are the three reads `flow/README.md` gates a
+power claim on.
+
+## 8. Area
+
+**Not yet measured, and no target.**
+
+- **Tool**: the `klt place-and-route` response.
+- **Input**: the routed layout of §7.
+- **Corners**: none. There is one layout, placed and routed against the
+  typical view.
+- **Pass condition**: none. `core_area_um2` is the area, recorded with
+  `die_area_um2` and `utilization_pct` beside it.
+
+The README status line `Area (measured, post-layout)` takes its value from
+this repo's own committed record, once that record exists and its layout is
+DRC-clean and LVS-matched. A bound on area would be a later decision record.
+
+## 9. Not claimed in this version
+
+- No side-channel protection (§3.5).
+- No operand checking, and nothing outside the input domain (§2).
+- No width above 16 and no Montgomery variant.
+- No timing, area or signoff result at 1.8 V or 5 V, or at any width other
+  than 16.
+- No power target and no power measurement.
+- No pass condition on antenna ratio, maximum transition or maximum
+  capacitance. The tools report them; this spec does not grade them.
+- No functional check of a mapped or routed netlist. Issue #3 runs one on
+  the synthesized netlist; it has no row here.
+
+## 10. Who measures what
+
+| Measurement | Owner | State on 2026-12-23 |
+|---|---|---|
+| RTL pin, bit-exact check, interface check, mutants, CI | Issue #2 | Open |
+| Pre-layout timing at the five views | Issue #3 | Blocked on #2 |
+| Place and route, signoff timing, DRC, LVS, ERC, area | No issue filed yet | Nothing measured |
+| PDK pin (`flow/pdk.env`) | Issue #3; its curation asks for it | Not in this repo yet |

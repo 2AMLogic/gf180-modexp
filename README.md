@@ -62,7 +62,7 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using gf180mcu, not just this repo.
 
-## Target specification (DRAFT — engineering to ratify, see issue #1)
+## Target specification (DRAFT — proposed in `spec/target-spec.md`, see issue #1)
 
 | Parameter | Target | Stretch |
 |---|---|---|
@@ -77,7 +77,14 @@ using gf180mcu, not just this repo.
 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — |
 | Area | no target until the first routed layout is measured | — |
 
-Issue #1 takes this target spec through review. A separate EE reviewer and a
+The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
+`Status: proposed` and agrees with it row for row. The spec gives each row's
+measurement: the tool, the input, the corner set and the pass condition. The
+supply, corner matrix and clock decisions, and the source block's decision
+records this port adopts, are in
+[`spec/decision-records/0001-port-scope-and-operating-point.md`](spec/decision-records/0001-port-scope-and-operating-point.md).
+
+Issue #1 takes the spec through review. A separate EE reviewer and a
 separate market reviewer, neither the author of the PR or of the design, read centrally pinned
 instructions and record their reviews against the PR's current head; the
 operator then ratifies, and the `2am/ratification` status turns green. The
