@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "imports": [
+    {
+      "from": "2AMLogic/sky130-modexp",
+      "commit": "8945992fef55770a70f38409a4e9b43b18b9696c",
+      "mode": "vendored",
+      "files": [
+        {
+          "upstream": "rtl/modexp.v",
+          "local": "rtl/modexp.v",
+          "sha256": "109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93",
+          "local_sha256": "109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+        },
+        {
+          "upstream": "verification/_dut.py",
+          "local": "verification/_dut.py",
+          "sha256": "5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252",
+          "local_sha256": "5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252"
+        },
+        {
+          "upstream": "verification/_repo_utils.py",
+          "local": "verification/_repo_utils.py",
+          "sha256": "eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76",
+          "local_sha256": "eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+        },
+        {
+          "upstream": "verification/cross_check.py",
+          "local": "verification/cross_check.py",
+          "sha256": "af9822cc1cc64aaca3c78455f3e427d626a8503a0a797996701ec47a23f281bd",
+          "local_sha256": "61ddafd8dbf6c10ffb2ea7f6e482413b8196a083f74fe8231bf4fddc559c4313",
+          "diverged": "verification/README.md"
+        },
+        {
+          "upstream": "verification/cross_check_tb.py",
+          "local": "verification/cross_check_tb.py",
+          "sha256": "34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e",
+          "local_sha256": "34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
+        },
+        {
+          "upstream": "verification/cross_check_exhaustive_tb.py",
+          "local": "verification/cross_check_exhaustive_tb.py",
+          "sha256": "44ae786f7ee66aa287f0216a2b7d84f64844af6b5ac614479f9bf28413874c2a",
+          "local_sha256": "44ae786f7ee66aa287f0216a2b7d84f64844af6b5ac614479f9bf28413874c2a"
+        },
+        {
+          "upstream": "verification/interface_check.py",
+          "local": "verification/interface_check.py",
+          "sha256": "1438a628f4fb8d295193c7ad1b6dc109b1562b7fc7ff274f0a1465aee48ff408",
+          "local_sha256": "3a6a2d6f88efce85d1460b7ad63809a4c9a2e760c45d09cdf74ce0267c4b0dff",
+          "diverged": "verification/README.md"
+        },
+        {
+          "upstream": "verification/interface-mutants.json",
+          "local": "verification/interface-mutants.json",
+          "sha256": "3a9c3b8541d34105736e4ca22185596b1780c414886b109b38e3eb7021563d4b",
+          "local_sha256": "3a9c3b8541d34105736e4ca22185596b1780c414886b109b38e3eb7021563d4b"
+        },
+        {
+          "upstream": "verification/request-modexp-interface.json",
+          "local": "verification/request-modexp-interface.json",
+          "sha256": "f693d54a3c4f92f36c5c42e03bd44916fbd590d12ae8727dadb657d8ea0fb40e",
+          "local_sha256": "f693d54a3c4f92f36c5c42e03bd44916fbd590d12ae8727dadb657d8ea0fb40e"
+        },
+        {
+          "upstream": "verification/test_modexp_interface.py",
+          "local": "verification/test_modexp_interface.py",
+          "sha256": "4c4a42bdf70f65cd4464d3f58cb1de28718ea5f59273d611e9827ea86b308f4f",
+          "local_sha256": "4c4a42bdf70f65cd4464d3f58cb1de28718ea5f59273d611e9827ea86b308f4f"
+        },
+        {
+          "upstream": "verification/mutation_check.py",
+          "local": "verification/mutation_check.py",
+          "sha256": "63ee275308eecf152fdc6330f483de4ba909f11aff0a1a789d0f53c0c0002f53",
+          "local_sha256": "0189c1db44a83109c8685fb91b92f6739fea645087bda6075417daf6432f3704",
+          "diverged": "verification/README.md"
+        }
+      ]
+    }
+  ]
+}

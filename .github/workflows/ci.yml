@@ -1,0 +1,62 @@
+name: CI
+
+# Functional checks of the pinned RTL. No PDK is needed. Each check is an npm
+# script in package.json, so `npm run check:ci` runs the same set locally.
+# verification/README.md says what each one shows.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pin:
+    name: reuse.lock.json pins
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # The pinned files as committed, then temporary copies with one byte
+      # changed, which the check must reject.
+      - name: Pin check and its failing cases
+        run: npm run test:pin
+
+  verification:
+    name: ${{ matrix.check }}
+    needs: pin
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      # One runner per check: they are independent, and a failure in one
+      # should not hide the result of another.
+      fail-fast: false
+      matrix:
+        check:
+          - test
+          - test:interface
+          - test:interface:mutants
+          - test:mutation
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install Icarus Verilog
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends iverilog
+      - name: Install klt and cocotb at their pins
+        run: ./scripts/setup-env.sh
+      - name: npm run ${{ matrix.check }}
+        run: npm run "$CHECK"
+        env:
+          CHECK: ${{ matrix.check }}

@@ -53,7 +53,17 @@
     "                         (klayout-tools' own pyproject.toml pins a",
     "                         floor of its own; recorded here so a drift",
     "                         in *this* repo's pin is visible next to",
-    "                         klt's)."
+    "                         klt's).",
+    "",
+    "Issue #2 (2026-12-23): the starting pin is kept. klt 0.10.9, installed",
+    "from af42680 by scripts/setup-env.sh, ran every simulation check in",
+    "verification/ through `klt functional-verification` with cocotb 2.1.0",
+    "and Icarus Verilog 13.0. The results are in verification/README.md.",
+    "`klt drc` has NOT been run on this pin: there is no layout yet. `klt",
+    "--help` lists the command, and that is all that was checked. The first",
+    "layout/ runner still has to verify it. klayout_package_min equals the",
+    "`klayout>=0.30` floor in klayout-tools' pyproject.toml at this commit;",
+    "the package installed for these runs was klayout 0.30.14."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
   "klt_required_commands": [

@@ -35,13 +35,15 @@ Design stage: spec
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Just opened, specification phase.** Nothing is designed yet, nothing has been
-taped out, and nothing has been measured.
+**Specification phase.** The RTL is in `rtl/modexp.v`, a byte-for-byte copy from
+`sky130-modexp` at the commit pinned in `reuse.lock.json`. CI checks it bit for
+bit against Python's `pow` at widths 4, 6, 8 and 16, checks its interface, and
+shows that seeded faults are caught
+([how to reproduce](verification/README.md)). Nothing has been synthesized, laid
+out or taped out, and nothing has been measured on GF180.
 
 **Not being built yet:**
 
-- **No RTL is in this repo yet.** Issue #2 pins it from `sky130-modexp` and brings
-  up the bit-exact check.
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
 - **No synthesis or place-and-route has run on GF180.** The clock row below is a
@@ -91,6 +93,7 @@ flow/          synthesis + place-and-route (Yosys, OpenROAD)
 layout/        physical verification (DRC/LVS) + its tooling; artifact locations set by the adopted flow
 measurements/  silicon characterization (empty until tape-out)
 rtl/           Verilog sources
+scripts/       environment setup
 spec/          ratified spec + decision records
 verification/  cocotb testbenches
 ```
