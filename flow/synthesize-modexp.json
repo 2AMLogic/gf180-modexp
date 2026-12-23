@@ -1,0 +1,22 @@
+{
+  "_comment": "The netlist behind the five-corner table: mapped for a 40 ns delay target at tt_025C_3v30.",
+  "schema": "klt.synthesize.request/1",
+  "engine": "yosys",
+  "sources": [
+    "../rtl/modexp.v"
+  ],
+  "hdl_toplevel": "modexp",
+  "parameters": {
+    "WIDTH": 16
+  },
+  "pdk": {
+    "cell_library": "gf180mcu_fd_sc_mcu9t5v0",
+    "corner": "tt_025C_3v30"
+  },
+  "constraints": {
+    "clock_period_ns": 40
+  },
+  "outputs": {
+    "dir": "build/prelayout/synth-40ns"
+  }
+}

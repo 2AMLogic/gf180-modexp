@@ -1,0 +1,454 @@
+{
+  "tools": {
+    "klt": "0.10.9 (af4268097dde4c1abbd3bc862dd3fa95b6c5e952)",
+    "yosys": "0.67+post",
+    "openroad": "26Q3-1510-g6cb3f2b704",
+    "icarus": "13.0",
+    "cocotb": "2.1.0"
+  },
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "rtl_sha256": "109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93",
+  "netlists": {
+    "40ns": {
+      "delay_target_ns": 40,
+      "cells": 708,
+      "cell_area_um2": 26457.1776,
+      "sequential_area_um2": 11752.4736,
+      "sha256": "3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6",
+      "bit_exact": {
+        "cases": 500,
+        "seed": 20260807016,
+        "matched": 500,
+        "mismatches": 0
+      }
+    },
+    "speed": {
+      "delay_target_ns": null,
+      "cells": 708,
+      "cell_area_um2": 29177.9712,
+      "sequential_area_um2": 11752.4736,
+      "sha256": "2efa81f11b0a08826e554c93e0d9b07b4498e5a97c9bdf0664eef8b01e2dd234",
+      "bit_exact": {
+        "cases": 500,
+        "seed": 20260807016,
+        "matched": 500,
+        "mismatches": 0
+      }
+    }
+  },
+  "negative_control": {
+    "fault": "_0579_: nand2_1 replaced by nor2_1",
+    "cases": 50,
+    "mismatches": 50
+  },
+  "timing": {
+    "sta-modexp": [
+      {
+        "corner": "tt_025C_3v30",
+        "setup_slack_ns": 27.2481,
+        "shortest_period_ns": 12.752,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": 0.85679,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_125C_3v00",
+        "setup_slack_ns": 14.3442,
+        "shortest_period_ns": 25.656,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": 1.72743,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_n40C_3v00",
+        "setup_slack_ns": 22.6276,
+        "shortest_period_ns": 17.372,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": 1.2026,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_125C_3v60",
+        "setup_slack_ns": 29.2262,
+        "shortest_period_ns": 10.774,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": 0.6993,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_n40C_3v60",
+        "setup_slack_ns": 32.6812,
+        "shortest_period_ns": 7.319,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": 0.50094,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      }
+    ],
+    "sta-modexp-ports": [
+      {
+        "corner": "tt_025C_3v30",
+        "setup_slack_ns": 27.2481,
+        "shortest_period_ns": 12.752,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": -0.5037,
+        "hold_path": {
+          "check": "removal",
+          "from": "rst_n",
+          "to": "mm_b[0]",
+          "pins": [
+            "rst_n",
+            "_1156_/RN"
+          ]
+        },
+        "unconstrained_endpoints": 0,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_125C_3v00",
+        "setup_slack_ns": 14.3442,
+        "shortest_period_ns": 25.656,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": -0.99658,
+        "hold_path": {
+          "check": "removal",
+          "from": "rst_n",
+          "to": "mm_b[0]",
+          "pins": [
+            "rst_n",
+            "_1156_/RN"
+          ]
+        },
+        "unconstrained_endpoints": 0,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_n40C_3v00",
+        "setup_slack_ns": 22.6276,
+        "shortest_period_ns": 17.372,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": -0.68247,
+        "hold_path": {
+          "check": "removal",
+          "from": "rst_n",
+          "to": "mm_b[0]",
+          "pins": [
+            "rst_n",
+            "_1156_/RN"
+          ]
+        },
+        "unconstrained_endpoints": 0,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_125C_3v60",
+        "setup_slack_ns": 29.2262,
+        "shortest_period_ns": 10.774,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": -0.41223,
+        "hold_path": {
+          "check": "removal",
+          "from": "rst_n",
+          "to": "mm_b[0]",
+          "pins": [
+            "rst_n",
+            "_1156_/RN"
+          ]
+        },
+        "unconstrained_endpoints": 0,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_n40C_3v60",
+        "setup_slack_ns": 32.6812,
+        "shortest_period_ns": 7.319,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[6]",
+          "pins": [
+            "_1273_/Q",
+            "_1227_/D"
+          ]
+        },
+        "hold_slack_ns": -0.29402,
+        "hold_path": {
+          "check": "removal",
+          "from": "rst_n",
+          "to": "mm_b[0]",
+          "pins": [
+            "rst_n",
+            "_1156_/RN"
+          ]
+        },
+        "unconstrained_endpoints": 0,
+        "electrical_violations": 0
+      }
+    ],
+    "sta-modexp-speed": [
+      {
+        "corner": "tt_025C_3v30",
+        "setup_slack_ns": 29.0593,
+        "shortest_period_ns": 10.941,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[2]",
+          "pins": [
+            "_1273_/Q",
+            "_1223_/D"
+          ]
+        },
+        "hold_slack_ns": 0.85679,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_125C_3v00",
+        "setup_slack_ns": 17.9621,
+        "shortest_period_ns": 22.038,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[2]",
+          "pins": [
+            "_1273_/Q",
+            "_1223_/D"
+          ]
+        },
+        "hold_slack_ns": 1.72743,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ss_n40C_3v00",
+        "setup_slack_ns": 25.0788,
+        "shortest_period_ns": 14.921,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[2]",
+          "pins": [
+            "_1273_/Q",
+            "_1223_/D"
+          ]
+        },
+        "hold_slack_ns": 1.2026,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_125C_3v60",
+        "setup_slack_ns": 30.7601,
+        "shortest_period_ns": 9.24,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[11]",
+          "pins": [
+            "_1273_/Q",
+            "_1232_/D"
+          ]
+        },
+        "hold_slack_ns": 0.6993,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      },
+      {
+        "corner": "ff_n40C_3v60",
+        "setup_slack_ns": 33.7193,
+        "shortest_period_ns": 6.281,
+        "critical_path": {
+          "check": "setup",
+          "from": "mm_a[15]",
+          "to": "mm_p[2]",
+          "pins": [
+            "_1273_/Q",
+            "_1223_/D"
+          ]
+        },
+        "hold_slack_ns": 0.50094,
+        "hold_path": {
+          "check": "hold",
+          "from": "state[4]",
+          "to": "done",
+          "pins": [
+            "_1283_/Q",
+            "_1285_/D"
+          ]
+        },
+        "unconstrained_endpoints": 17,
+        "electrical_violations": 0
+      }
+    ]
+  },
+  "margin_at_slowest_corner_ns": {
+    "40ns": {
+      "corner": "ss_125C_3v00",
+      "25 MHz": 14.344,
+      "50 MHz": -5.656
+    },
+    "speed": {
+      "corner": "ss_125C_3v00",
+      "25 MHz": 17.962,
+      "50 MHz": -2.038
+    }
+  }
+}
