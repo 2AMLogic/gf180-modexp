@@ -77,12 +77,25 @@ The three gates, and where each is read:
    `"kind": "supply"` over every strap layer, reporting one electrical
    island per supply and zero `missing_tie`.
 
-`request-par.json` in this directory is a starter request carrying this
-PDK's default PDN strap geometry in its `power` block (`power_net`/
-`ground_net` plus `straps[]`, layers listed bottom-to-top) — gate 1
-above. Its netlist path, top-level module, utilization, IO layers and clock
-period are starting values for `modexp` at 3.3 V; none has been run yet. The
-`power` block itself needs no per-block edits. Gates 2
+`request-par.json` in this directory is a starter request for gate 1 above.
+Its `power` block takes the grid from the pinned `klt`:
+`"preset": "gf180mcu_9t_6M"` is the tool's own strap and via-stack recipe for
+`gf180mcu_fd_sc_mcu9t5v0`, and `power_net`/`ground_net` name the supplies that
+gate 3 reads. `klt` echoes the expansion in its response: `power.straps[]`
+gives each strap's layer and spacing, and `power.connects[]` the via tuning.
+Strap width, pitch and offset are not in the response. They are in the
+`add_pdn_stripe` lines of `.klt/place-and-route/pnr_modexp_floorplan.tcl`,
+which the run writes next to the request. A `klt` pin bump can change the
+preset, so compare those lines after one.
+
+A block that needs its own via tuning can set `power.connects` next to the
+preset; it replaces the preset's entries. Leave `split_cuts` out of it:
+klayout-tools
+[measured that setting as DRC-dirty](https://github.com/2AMLogic/klayout-tools/blob/af4268097dde4c1abbd3bc862dd3fa95b6c5e952/docs/cli/place-and-route.md#split-cut-pitch-and-deck-checks-issue-9239)
+on this library.
+
+The netlist path, top-level module, utilization, IO layers and clock period
+are starting values for `modexp` at 3.3 V; none has been run yet. Gates 2
 and 3 still need their own requests — a `klt lvs` request with
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
 and a `klt erc` supply spec — once there is a routed layout to check.
