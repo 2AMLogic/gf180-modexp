@@ -11,9 +11,14 @@ on:
   merge_group:
   workflow_dispatch:
 
+# A newer push to a pull request supersedes the older run. Every commit on
+# `main` is distinct work, so a started run there, in the merge queue or by
+# hand is never cancelled; at most one waits behind it
+# (.loom/docs/ci-principles.md, rule 2). The event name keeps those runs out
+# of a group that a pull request run could cancel.
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
