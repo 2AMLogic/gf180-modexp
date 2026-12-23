@@ -50,6 +50,7 @@ jobs:
           - test:interface
           - test:interface:mutants
           - test:mutation
+          - test:netlist-check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
