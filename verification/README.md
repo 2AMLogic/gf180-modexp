@@ -83,6 +83,11 @@ one gate in a copy of the netlist and stops if the check does not notice.
 
 The cell models run without delays, so this checks function and not timing.
 
+The request names the PDK install `$PDK_ROOT` points to, so klt does not stop when
+the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` checks
+that, and with klt installed also hands the block to klt's own validator
+(`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
+
 ## Interface-contract regression
 
 `interface_check.py` runs `test_modexp_interface.py`, which samples the ports in

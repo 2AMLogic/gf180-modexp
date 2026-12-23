@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -42,13 +43,26 @@ NETLIST_WIDTH = 16
 
 
 def build_request(report: Path, netlist: Path, seed: int) -> dict:
-    """The `klt functional-verification` request for one netlist."""
+    """The `klt functional-verification` request for one netlist.
+
+    `pdk.root` is `$PDK_ROOT` as an absolute path. klt then takes the cell
+    models from that install alone, where a search of its own roots stops when
+    a second install of the variant is on the host. It has to be absolute
+    because klt reads a relative `root` against the request file's directory,
+    not the working directory. Without `PDK_ROOT` it is `null` and klt's own
+    search applies.
+    """
+    root = os.environ.get("PDK_ROOT")
     return {
         "schema": "klt.functional_verification.request/1",
         "engine": "icarus",
         "sources": [],
         "hdl_toplevel": "modexp",
-        "pdk": {"variant": "gf180mcuD", "cell_library": "gf180mcu_fd_sc_mcu9t5v0"},
+        "pdk": {
+            "variant": "gf180mcuD",
+            "cell_library": "gf180mcu_fd_sc_mcu9t5v0",
+            "root": os.path.abspath(os.path.expanduser(root)) if root else None,
+        },
         "testbench": {
             "module": "cross_check_tb",
             "testcase": None,
