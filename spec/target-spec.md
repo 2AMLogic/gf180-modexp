@@ -1,21 +1,25 @@
 # Target spec: `modexp` on gf180mcu
 
-- **Status: proposed**
+- **Status: Partially Ratified**
+- **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`. Row 8, the
+  clock, is `proposed`: it has pre-layout evidence only (§5.1), and its pass
+  condition is post-route
 - **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
 - **Issue**: #1
 
 This file turns the draft table in `README.md` into the specification this
-repo builds and verifies against. It stays `proposed` until the EE review,
-the market review and the operator ratify it (`CLAUDE.md`). Ratification is
-a status change on this file: set `Status: RATIFIED`, or set single rows in
-§1 to `ratified` for a partial ratification. From then on a change to any
-row is a new decision record, never an edit made to make a result pass.
+repo builds and verifies against. Ratification is a status change on this
+file, and the status line merges with the pull request that carries it
+(`CLAUDE.md`): the EE review, the market review and the operator's
+ratification are recorded against that pull request's head. The scope above
+is a partial ratification. From then on a change to a `ratified` row is a
+new decision record, never an edit made to make a result pass.
 
 Every row states how it is measured: the tool, the input, the corner set and
-the pass condition. Nothing has been measured on GF180 yet, and no number
-from another process stands in for a measurement here. Three kinds of value
-appear:
+the pass condition. So far one record exists for GF180, the pre-layout
+timing of §5.1 (2026-12-23); nothing is laid out. No number from another
+process stands in for a measurement here. Three kinds of value appear:
 
 - **Specified**: a requirement, checked by the named tool.
 - **Derived**: arithmetic from a stated formula, reproducible from this page.
@@ -35,16 +39,16 @@ Each row is measured by the row of §1.2 with the same number.
 
 | # | Parameter | Target | Stretch | Status |
 |---|---|---|---|---|
-| 1 | Operation | `base^exp mod m`, square-and-multiply | — | proposed |
-| 2 | Operand width (`WIDTH`) | 16; 4, 6 and 8 also verified | 32 | proposed |
-| 3 | Correctness | bit-exact against `pow(base, exp, mod)` for `base < mod` and `mod > 1`, randomized, on every commit | formal equivalence to the pinned source RTL | proposed |
-| 4 | Interface | same ports, handshake and reset behaviour as the pinned `sky130-modexp` RTL | — | proposed |
-| 5 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — | proposed |
-| 6 | Supply | 3.3 V, 3.0 V to 3.6 V | — | proposed |
-| 7 | Junction temperature | −40 °C to 125 °C | — | proposed |
+| 1 | Operation | `base^exp mod m`, square-and-multiply | — | ratified |
+| 2 | Operand width (`WIDTH`) | 16; 4, 6 and 8 also verified | 32 | ratified |
+| 3 | Correctness | bit-exact against `pow(base, exp, mod)` for `base < mod` and `mod > 1`, randomized, on every commit | formal equivalence to the pinned source RTL | ratified |
+| 4 | Interface | same ports, handshake and reset behaviour as the pinned `sky130-modexp` RTL | — | ratified |
+| 5 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — | ratified |
+| 6 | Supply | 3.3 V, 3.0 V to 3.6 V | — | ratified |
+| 7 | Junction temperature | −40 °C to 125 °C | — | ratified |
 | 8 | Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz | proposed; the number is provisional (§5.1) |
-| 9 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — | proposed |
-| 10 | Area | no target until the first routed layout is measured | — | proposed |
+| 9 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — | ratified |
+| 10 | Area | no target until the first routed layout is measured | — | ratified |
 
 ### 1.2 How each row is measured
 
@@ -187,8 +191,8 @@ equal the formula for every exponent tried.
 
 Over exponents chosen uniformly at random the average at `WIDTH=16` is 450
 cycles (derived). The times follow from the clock row: 25 MHz is the
-provisional target and 50 MHz the stretch, and neither is measured, so the
-times move with that row.
+provisional target and 50 MHz the stretch. Each has a pre-layout reading
+only (§5.1), so the times move with that row.
 
 ### 3.5 What the ports expose
 
@@ -280,9 +284,9 @@ All timing rows are for `WIDTH=16`, on the library and views of §4.
 ### 5.1 Clock
 
 **Provisional.** The target is 25 MHz, a 40 ns period, with setup and hold
-met at every view. The stretch is 50 MHz, 20 ns. No GF180 timing run exists.
-The number is a starting point for issue #3 to time against. It is not a
-result, and nothing here says it is reachable.
+met at every view. The stretch is 50 MHz, 20 ns. The row is `proposed`: its
+only GF180 evidence is the pre-layout reading below, and its pass condition
+is the post-route run of §5.2 to §5.4.
 
 Two runs settle the row:
 
@@ -291,6 +295,20 @@ Two runs settle the row:
    50 MHz statement. It has no wire parasitics and an ideal clock. A miss
    here is strong evidence that the target fails after routing. A pass is
    not closure.
+
+   **Result, recorded 2026-12-23**: [record
+   `20261223-082806-7495a2d`](../verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md),
+   pre-layout, `WIDTH=16`, no wires, ideal clock. The slowest of the five
+   views is `ss_125C_3v00`:
+
+   | Clock | Netlist | Shortest period at `ss_125C_3v00` | Margin |
+   |---|---|---|---|
+   | 25 MHz (40 ns) | `40ns` | 25.66 ns | +14.34 ns |
+   | 50 MHz (20 ns) | `speed` | 22.04 ns | −2.04 ns |
+
+   Before layout, 25 MHz fits at all five views and 50 MHz misses at
+   `ss_125C_3v00`. This is a feasibility reading, not signoff. It does not
+   show that the row is met, and it does not choose the clock target.
 2. **Signoff**. The run of §5.2 to §5.4 on the routed layout. This is the
    row's pass condition.
 
@@ -434,14 +452,14 @@ DRC-clean and LVS-matched. A bound on area would be a later decision record.
 - No power target and no power measurement.
 - No pass condition on antenna ratio, maximum transition or maximum
   capacitance. The tools report them; this spec does not grade them.
-- No functional check of a mapped or routed netlist. Issue #3 runs one on
-  the synthesized netlist; it has no row here.
+- No functional check of a mapped or routed netlist. The pre-layout run of
+  §5.1 includes one on the synthesized netlist; it has no row here.
 
 ## 10. Who measures what
 
-| Measurement | Owner | State on 2026-12-23 |
+| Measurement | Owner | State on 2026-12-24 |
 |---|---|---|
-| RTL pin, bit-exact check, interface check, mutants, CI | Issue #2 | Open |
-| Pre-layout timing at the five views | Issue #3 | Blocked on #2 |
+| RTL pin, bit-exact check, interface check, mutants, CI | Issue #2 | Closed 2026-12-23. The checks run in CI (§6) |
+| Pre-layout timing at the five views | Issue #3 | Closed 2026-12-23. Recorded, pre-layout only (§5.1) |
 | Place and route, signoff timing, DRC, LVS, ERC, area | No issue filed yet | Nothing measured |
-| PDK pin (`flow/pdk.env`) | Issue #3; its curation asks for it | Not in this repo yet |
+| PDK pin (`flow/pdk.env`) | Issue #3 | Closed 2026-12-23. `flow/pdk.env` is committed |
