@@ -1,9 +1,10 @@
 # Target spec: `modexp` on gf180mcu
 
 - **Status: Partially Ratified**
-- **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`. Row 8, the
+- **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`, in their
+  Target column only. No Stretch cell is ratified or required. Row 8, the
   clock, is `proposed`: it has pre-layout evidence only (§5.1), and its pass
-  condition is post-route
+  condition is post-route.
 - **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
 - **Issue**: #1
@@ -37,7 +38,9 @@ here. Those rows are decided in the decision record and measured here.
 
 ### 1.1 The `README.md` rows
 
-Each row is measured by the row of §1.2 with the same number.
+Each row is measured by the row of §1.2 with the same number. The Status
+column covers the Target cell alone. A Stretch cell is a goal: it is not
+ratified, and this version does not require it.
 
 | # | Parameter | Target | Stretch | Status |
 |---|---|---|---|---|
@@ -167,7 +170,7 @@ STA can measure it.
 | R1 | `rst_n` low forces the core idle, with `done = 0` and `result = 0`, and clears every internal register. It acts at once, independent of `clk` | T1 |
 | R2 | A computation in progress is abandoned. It produces no `done` and leaves no `result` | T4 |
 | R3 | After `rst_n` rises the core is idle and takes a `start` on the first `clk` edge | T1, T4 |
-| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. Those windows are not yet measured | §5.4, by STA; not by simulation |
+| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. Signoff has not measured those windows; §5.1 gives a provisional pre-layout removal figure | §5.4, by STA; not by simulation |
 
 ### 3.4 Latency
 
@@ -311,6 +314,13 @@ Two runs settle the row:
    Before layout, 25 MHz fits at all five views and 50 MHz misses at
    `ss_125C_3v00`. This is a feasibility reading, not signoff. It does not
    show that the row is met, and it does not choose the clock target.
+
+   The same record reports `rst_n` removal slack on the `40ns` netlist, from
+   its run with zero port delays. It is negative at all five views, from
+   −0.29 ns (`ff_n40C_3v60`) to −1.00 ns (`ss_125C_3v00`): `rst_n` has to rise
+   at least that long after the clock edge. This is a provisional pre-layout
+   figure with no wires and an ideal clock, not a value of §5.4. The record
+   gives no recovery figure.
 2. **Signoff**. The run of §5.2 to §5.4 on the routed layout. This is the
    row's pass condition.
 
@@ -353,7 +363,9 @@ read:
 
 ### 5.4 Port timing
 
-**Not yet measured.** The signoff run also yields six numbers per view.
+**Not yet measured.** The pre-layout removal reading of §5.1 is provisional
+and does not stand in for any of these. The signoff run also yields six
+numbers per view.
 They are the contract an integrator designs to, and no value is required of
 them: the row passes when they are recorded for all five views.
 
@@ -397,7 +409,7 @@ Python's `pow(base, exp, mod)`, for every vector of a stimulus set.
 | Exhaustive at `WIDTH=4` | cocotb + Icarus | Every in-domain vector: 119 `(base, mod)` pairs times 16 exponents, 1,904 in all (derived) | none | 0 mismatches |
 | Seeded mutants | The bit-exact checks and the interface check on one-line changes of the RTL | The committed mutant set | none | Every mutant that is not proven equivalent fails at least one check. An equivalent one carries its argument |
 | Pin | sha256 of `rtl/modexp.v` against the lock file | The pinned file | none | The hashes are equal, and a one-byte change fails the check |
-| Stretch: formal equivalence | Yosys equivalence | The mapped GF180 netlist against the pinned RTL, `WIDTH=16` | none | 0 unproven |
+| Stretch: formal equivalence | Yosys sequential equivalence: `equiv_make -encfile`, then `equiv_simple` and `equiv_induct` | The mapped GF180 netlist against the pinned RTL, `WIDTH=16`, with the FSM state-encoding map of that mapping. Yosys recodes `state` as one-hot, so without the map the state registers do not correspond | none | 0 unproven |
 
 "Randomized, on every commit" means CI runs the random leg on every pull
 request and every push to `main`. The exhaustive leg is the only one that

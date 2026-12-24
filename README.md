@@ -84,7 +84,8 @@ using gf180mcu, not just this repo.
 
 The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
 `Status: Partially Ratified` and agrees with it row for row. Rows 1 to 7, 9
-and 10 are ratified. The clock row is `proposed`: it has a pre-layout reading
+and 10 are ratified in their Target column; no Stretch cell is ratified or
+required. The clock row is `proposed`: it has a pre-layout reading
 only, and post-route signoff is its pass condition. The spec gives each row's
 measurement: the tool, the input, the corner set and the pass condition. The
 supply, corner matrix and clock decisions, and the source block's decision
