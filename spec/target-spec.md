@@ -75,7 +75,7 @@ temperature.
 | 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
 | 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
 | 8 | `klt sta` on the routed layout (§5) | Routed `DEF`, extracted `SPEF`, the constraint set of §5.2 | the five views | At each view: setup slack ≥ 0 with 0 setup violations, and hold slack ≥ 0 on every register-to-register path |
-| 9 | `klt drc`, `klt lvs`, `klt erc` (§7) | The GDS of one place-and-route run, `WIDTH=16` | none | `clean`; `match` with power connectivity `match`; one island per supply and 0 missing ties |
+| 9 | `klt drc`, `klt lvs`, `klt erc` (§7) | The GDS of one place-and-route run, `WIDTH=16` | none | `clean`, with its coverage gaps listed; `match` with power connectivity `match` and all four cell supply and bias pins checked; one island per supply and 0 missing ties |
 | 10 | `klt place-and-route` response (§8) | The routed layout of row 9 | none | No pass condition. The value is recorded |
 
 ## 2. Operation, width and input domain
@@ -439,9 +439,20 @@ verified against anything but itself.
 
 | Check | Tool | Input | Corners | Pass condition |
 |---|---|---|---|---|
-| DRC | `klt drc`, deck `gf180mcu` | The routed GDS | none | `status` is `clean` and `violation_count` is 0. The deck's content hash is recorded |
-| LVS with power connectivity | `klt lvs`, reference form `gate-level-verilog`, library `gf180mcu_fd_sc_mcu9t5v0`, `options.power_connectivity` on. Layout side from `klt extract` with the standard cells abstracted | The routed GDS against the as-built netlist of the same run | none | `status` is `match` with 0 errors, **and** `power_connectivity.status` is `match`. Both are required: the exit code carries the signal verdict only |
+| DRC | `klt drc`, deck `gf180mcu` | The routed GDS | none | `status` is `clean` and `violation_count` is 0. The deck's content hash is recorded, and so are `coverage.layers_in_stream_without_rules`, `coverage.rules_skipped` and `coverage.deck_scope`, each in full |
+| LVS with power connectivity | `klt lvs`, reference form `gate-level-verilog`, library `gf180mcu_fd_sc_mcu9t5v0`, `options.power_connectivity.expected_nets` set to `VDD`: `VDD`, `VNW`: `VDD`, `VSS`: `VSS`, `VPW`: `VSS` | The routed GDS as `layout.file`, which this `klt lvs` run extracts itself with the standard cells abstracted from the library LEF (`layout.abstract_cell_lef`), against the as-built netlist of the same run | none | `status` is `match` with 0 errors, **and** `power_connectivity.status` is `match`; both are required, since the exit code carries the signal verdict only. `power_connectivity.excluded_pins` and `power_connectivity.unchecked_expected_pins` are both empty |
 | Supply islands and ties | `klt erc` with a supply spec that declares `VDD` and `VSS` as `kind: supply` over every strap layer, one island each, and the well and substrate ties | The routed GDS | none | Each supply resolves to one electrical island, with no `erc.unconnected_net` and no `erc.supply_short`; 0 `erc.missing_tie` |
+
+A `clean` DRC verdict covers only the rules the deck has and ran. The three
+`coverage` fields say what it did not look at, so every statement that the
+layout is DRC clean carries them. A non-empty list does not fail the row.
+
+Each standard cell has four supply pins: `VDD` and `VSS`, and the n-well and
+substrate bias pins `VNW` and `VPW`. `klt lvs` checks `VPW` only when it is
+named in `expected_nets` and the run extracts the GDS itself, and checks `VNW`
+only where the extraction binds the n-well. A pre-extracted netlist can
+therefore reach `match` with a bias net unchecked, so it is not an input of
+this row.
 
 The LVS reference is the as-built netlist of the same run, never one derived
 from the `DEF` being checked and never the netlist before place-and-route.
