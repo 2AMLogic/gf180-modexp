@@ -1,0 +1,262 @@
+# 0001: Port scope and operating point
+
+- **Status: proposed**
+- **Date**: 2026-12-23
+- **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
+  so it needs the EE review and the market review, and then the operator's
+  ratification (`CLAUDE.md`).
+- **Spec**: `spec/target-spec.md` §2 to §5
+- **Source block**: `sky130-modexp` at `8945992fef55770a70f38409a4e9b43b18b9696c`
+
+## Context
+
+The `README.md` table is a draft. Its supply, corner and clock entries have
+no decision behind them: 25 MHz is a placeholder with no GF180 timing run,
+and the supply and the corners match the harness this repo copies without a
+record saying why. The source block's own records decide the same three
+questions, but for its process. None of their numbers is a result here
+(`CLAUDE.md`).
+
+The source block also has 26 decision records at `8945992`. The ones that
+touch the interface or the meaning of an output have to be adopted, adapted
+or set aside one by one. Most of them (17 of 26) are `proposed` there,
+0023 and 0026 included.
+
+Issue #3 would give the first pre-layout timing. It is blocked on #2, so
+there is no GF180 timing number at any corner and at any supply.
+
+Checked on 2026-12-23:
+
+- **Library views.** The installed library `gf180mcu_fd_sc_mcu9t5v0` has 15
+  Liberty views: three supply families with five views each. At 3.3 V:
+  `tt_025C_3v30`, `ss_125C_3v00`, `ss_n40C_3v00`, `ff_125C_3v60`,
+  `ff_n40C_3v60`. At 1.8 V: `tt_025C_1v80`, `ss_125C_1v62`, `ss_n40C_1v62`,
+  `ff_125C_1v98`, `ff_n40C_1v98`. At 5 V: `tt_025C_5v00`, `ss_125C_4v50`,
+  `ss_n40C_4v50`, `ff_125C_5v50`, `ff_n40C_5v50`. The install is variant
+  `gf180mcuD` at `open_pdks` `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`.
+- **Sibling repo.** `gf180-jpeg-codec` at `8919b21` ratified a single 3.3 V
+  rail on the same library and times against the same five views
+  (`spec/codec.md` §10).
+- **Pinned RTL.** `rtl/modexp.v` at `8945992` hashes to `109db84055efe603…`
+  and is the square-and-multiply core that the source block's record 0001
+  describes. No later design of that repo is in it.
+- **Behaviour of the pinned file.** A one-off Icarus 13.0 run, not
+  committed (issue #2 commits the test), reproduced the facts this record
+  relies on: the latency formula of record 0001 on every vector tried at
+  `WIDTH` 4, 6, 8 and 16, and the busy-window counts of record 0023.
+
+## Decision
+
+### 1. Supply: 3.3 V nominal
+
+The block runs from a single 3.3 V rail, over 3.0 V to 3.6 V. The 1.8 V and
+5 V views of the library are not used.
+
+Reasons:
+
+1. Everything committed so far assumes 3.3 V: the `README.md` draft, and
+   `flow/request-par.json`, whose `power` block carries the default supply
+   grid geometry of this PDK.
+2. The sibling repo this one copies its digital flow from ratified 3.3 V on
+   the same library.
+3. No measurement favours another supply, and none could: no timing run
+   exists at any supply.
+
+This does not claim that 3.3 V is the best supply. 1.8 V should lower
+dynamic power and 5 V should raise speed. Neither is measured and neither
+is a spec row. A move is a new decision record, with synthesis and STA at
+that supply.
+
+Rejected:
+
+- **1.8 V.** Lower dynamic power, and probably slower cells. Neither is
+  measured.
+- **5 V.** Probably faster cells. It is at the top of the library's range,
+  and nothing here needs it.
+- **All three supplies.** It triples the timing work for no row that uses
+  it.
+
+### 2. Corner matrix: the five 3.3 V views
+
+The corner set is `ss_125C_3v00`, `ss_n40C_3v00`, `tt_025C_3v30`,
+`ff_125C_3v60` and `ff_n40C_3v60`. Setup and hold are checked at all five,
+at every stage that reports timing. No view is named the worst case. The
+operating range is exactly what the five cover: 3.0 V to 3.6 V, −40 °C to
+125 °C junction.
+
+Reasons:
+
+1. The five are discrete, pre-characterized files. Covering all of them
+   takes no judgment about which one limits the design, and nothing here has
+   measured which one does.
+2. One `klt sta` request carries all five, so the cost is one run per
+   layout.
+3. The source block's record 0001 covered every installed view for the same
+   reason, and kept its operating range equal to its corner set so the two
+   cannot disagree. The rule is reused. The views are not.
+4. The sibling repo times against the same five.
+
+Statistical corners do not apply: every row is deterministic.
+
+Rejected:
+
+- **The typical view alone.** One view cannot show the worst setup or the
+  worst hold.
+- **A hand-picked subset.** It guesses which view limits the design.
+  Guessing wrong misses the worst one, and nothing here can check the guess.
+
+### 3. Clock target: 25 MHz, provisional
+
+25 MHz (40 ns) stays, marked provisional. 50 MHz (20 ns) stays the stretch.
+Two runs settle the row:
+
+1. **Issue #3**, pre-layout: it says whether the target is plausible. A miss
+   is strong evidence of failure. A pass is not closure.
+2. **Signoff**, post-route: its measured result is the number later work is
+   held to.
+
+If the signoff run does not support 25 MHz, the row changes by decision
+record. A check is never relaxed to keep the number. The row can stay
+`proposed` while the others are ratified.
+
+Reasons:
+
+1. No GF180 timing number exists, so no number can be ratified as measured.
+2. Issue #3 needs a period to time against, and its scope names 40 ns.
+3. The function and interface rows do not depend on the clock. They need
+   not wait for it.
+
+Rejected:
+
+- **The source block's clock.** A result on another process.
+- **A number chosen to look competitive.** No evidence behind it.
+- **Deferring the whole specification until issue #3 lands.** Unnecessary,
+  given partial ratification.
+
+### 4. What the timing rows time
+
+"Setup and hold met at every corner" means post-route STA on the routed
+layout, with the parasitics extracted from that layout, a clock propagated
+through the routed clock tree, and every port constrained. No external delay
+is allocated at the ports: inputs get zero input delay and outputs zero
+output delay. The same run publishes six port-timing numbers per view
+(`spec/target-spec.md` §5.4). No clock uncertainty and no timing derate are
+applied, and the record says so.
+
+Reasons:
+
+1. Three settings change a timing verdict in practice: the parasitics, the
+   clock mode, and which paths are timed. The source block's records 0020,
+   0021, 0024 and 0026 each hold a verdict or a requirement that moved when
+   one of them changed. None of their numbers is used here. The lesson is.
+2. Constraining the clock alone leaves the 17 output ports unconstrained
+   and times no path through a port. "Met at every corner" would then mean
+   register to register, while reading as the whole block.
+3. An allocated input and output budget would be an invented requirement:
+   no integration exists to take it from. Zero external delay times every
+   port path and yields the numbers an integrator needs.
+
+Rejected:
+
+- **A fixed input and output budget.** The sibling allots 2 ns of each. It
+  would invent a requirement here. A later record can adopt one when an
+  integration exists.
+- **An ideal clock, or no extracted parasitics.** Both are optimistic on
+  setup, and the ideal clock hides what the clock tree does to hold.
+
+### 5. Source decision records
+
+The issue asks for each record that changes the interface or the meaning of
+an output. All 26 are listed so that none is skipped. Paths are under
+`spec/decision-records/` of the source block at `8945992`.
+
+| Record | Status there | What it touches | Here |
+|---|---|---|---|
+| [0001](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0001-input-domain-interface-and-corner-matrix.md), Decisions 1 to 3 | ratified | Input domain, behaviour outside it, port table, reset, handshake, `start` while busy, latency | **Adopted.** All but one clause of the `result` row, which 0023 replaces |
+| 0001, Decisions 4 to 6 | ratified | Its corner matrix, evidence mapping and operating conditions | Not applicable. Views of another process. Replaced by Decisions 1 and 2 here |
+| [0023](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0023-result-is-unspecified-while-the-core-is-busy-record-0001-decision-3-result-row-superseded-in-part.md) | **proposed** | `result` while the core is busy | **Adopted.** Reason below |
+| [0026](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0026-data-inputs-and-the-rst_n-release-need-a-hold-window-after-the-clk-edge-a-number-record-0001-does-not-carry.md) | **proposed** | Hold window on the inputs, removal and recovery on `rst_n` | **Adapted.** Reason below |
+| [0017](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0017-pipelined-column-halves-cost-two-cycles-per-montgomery-iteration-a-priced-contingent-supersession-of-the-0001-latency-clause.md) | ratified | The latency clause, if a pipelined design lands | Not applicable. Reason below |
+| [0019](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0019-pipelined-column-halves-do-not-meet-100-mhz-at-the-binding-corner-dr-0017-contingency-lapses.md) | proposed | Records that the 0017 condition failed | Not applicable. It confirms the line above |
+| [0025](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/spec/decision-records/0025-the-two-recorded-side-channel-exposures-are-priced-on-record-20261221-202228-17de4f5-and-neither-closure-is-adopted.md) | proposed | Prices two side-channel fixes; adopts neither | Not applicable as a measurement. Its standing matches `spec/target-spec.md` §3.5: no countermeasure |
+| 0002, 0004, 0005 (ratified), 0007 (proposed) | as listed | Clock closure and cell selection of the source process | Not applicable |
+| 0003, 0006 (ratified), 0010, 0012 (proposed) | as listed | LVS evidence of the source layout | Not applicable as verdicts. One rule is kept: LVS runs against the as-built netlist of the same run (0006, Decision 2) |
+| 0008, 0009, 0022 | proposed | Re-qualification under a PDK revision | Not applicable |
+| 0011, 0013, 0014, 0015, 0016, 0018 | proposed | Timing probes of a Montgomery kernel that is not in the pinned RTL | Not applicable |
+| 0020, 0021 (ratified), 0024 (proposed) | as listed | The source block's clock row, per corner | Not applicable as numbers. Their measurement lessons are in Decision 4 |
+
+**Why 0023 is adopted.** Record 0023 is `proposed` upstream, so upstream's
+ratified text still says `result` holds during a computation. It is adopted
+here anyway, for four reasons:
+
+1. The pinned RTL is the file record 0023 measured. On it, `result` is the
+   working register of the loop. The one-off run above reproduced the
+   counts of its table: at `WIDTH=8`, `modexp(3, 5, 13)` differs from the
+   previous result in 109 of 109 busy cycles, `modexp(5, 3, 7)` in 23 of
+   109 and `modexp(6, 9, 13)` in 98 of 109.
+2. A spec may not promise what the block does not do. Verification is the
+   product.
+3. It changes no RTL and no port. It narrows a promise to what the block
+   meets, and the part that was true (the idle hold) is kept and tested.
+4. The interface check that issue #2 brings over is written against it: one
+   test per clause, and a test that records the busy window without
+   asserting on it.
+
+The alternative that keeps the promise, an output register, is an RTL
+change. It goes to the source block first and arrives here as a pin bump.
+
+**Why 0026 is adapted.** Record 0026 is `proposed` upstream. It measured,
+on the source block's layout, that the inputs and the `rst_n` release need
+windows after the clock edge once the clock tree's delay is propagated.
+Those numbers belong to that layout in that process and are not used here.
+Two things carry over, because they are properties of the interface and not
+of a layout:
+
+- **Sampling.** The inputs are sampled at the `clk` edge. That is a
+  function of the RTL and is verified by simulation.
+- **Holding.** The inputs must then be held, and `rst_n` released inside a
+  removal and recovery window. Those are physical requirements. Their values
+  are whatever the GF180 layout measures, and only the GF180 layout can
+  measure them (`spec/target-spec.md` §5.4).
+
+The record leaves its wording to the operator of that repo. Adopting the
+requirement here settles it for this repo, by this record's own
+ratification.
+
+**Why 0017 is not applicable.** Record 0017 replaces the latency clause of
+record 0001 if, and only if, a pipelined design lands in the RTL. None has:
+record 0019 records its probe failing, and the pinned RTL is the
+square-and-multiply core that record 0001's formula describes. The formula
+stands (`spec/target-spec.md` §3.4). A pin bump that brings such a design
+would need a new record here.
+
+## Alternatives considered
+
+- **Copy the source block's supply, corners and clock.** Rejected. They are
+  results on another process, and `CLAUDE.md` forbids using one as a target.
+- **Decide each row when it is first measured, with no record now.**
+  Rejected. Issue #3 needs the corner set and the period before it can
+  measure anything.
+- **Ratify only after issue #3.** Rejected as a requirement. The status
+  line allows a partial ratification, so the operator can hold row 8 and
+  ratify the rest.
+
+## Consequences
+
+- Issue #3 has a period, a corner set, and a definition of what its numbers
+  can and cannot claim.
+- The interface is specified clause by clause, and each clause names a test.
+- The clock row is unverified and may move. If it moves, the `README.md`
+  table moves with it, by record.
+- The supply choice keeps the supply grid geometry already committed in
+  `flow/request-par.json`. A later move to another supply re-derives it and
+  re-runs DRC against that supply's rules.
+- Signoff requires the as-built netlist of each place-and-route run. A
+  layout without one cannot pass row 9.
+- A signoff run that constrains only the clock does not satisfy row 8, even
+  if every slack is positive.
+- Adopting 0023 and 0026 here does not change their status upstream. If the
+  source block later rules otherwise, this repo's text still describes the
+  pinned file. It changes when a pin bump changes the file, by record.
+- The port-timing numbers will be what the layout measures. If an integrator
+  cannot meet them, the fix is an RTL change in the source block first.
