@@ -11,10 +11,12 @@
 This file turns the draft table in `README.md` into the specification this
 repo builds and verifies against. Ratification is a status change on this
 file, and the status line merges with the pull request that carries it
-(`CLAUDE.md`): the EE review, the market review and the operator's
-ratification are recorded against that pull request's head. The scope above
-is a partial ratification. From then on a change to a `ratified` row is a
-new decision record, never an edit made to make a result pass.
+(`CLAUDE.md`). The rows marked `ratified` in §1.1 are ratified on merge of
+that pull request, after the EE review, the market review and the
+operator's ratification are recorded against its head. Row 8 stays
+`proposed`; §5.1 says what settles it. From then on a change to a
+`ratified` row is a new decision record, never an edit made to make a
+result pass.
 
 Every row states how it is measured: the tool, the input, the corner set and
 the pass condition. So far one record exists for GF180, the pre-layout

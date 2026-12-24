@@ -1,11 +1,12 @@
 # 0001: Port scope and operating point
 
 - **Status: Partially Ratified**
-- **Ratified scope**: Decisions 1, 2, 4 and 5 are `ratified`. Decision 3, the
-  clock target, is `proposed`: it has pre-layout evidence only, and its pass
-  condition is post-route. Ratification is a status change on this record,
-  and the status line merges with the pull request that carries it
-  (`CLAUDE.md`)
+- **Ratified scope**: Decisions 1, 2, 4 and 5 are `ratified`. They are
+  ratified on merge of the pull request that carries this status line,
+  after the EE review, the market review and the operator's ratification
+  are recorded against its head (`CLAUDE.md`). Decision 3, the clock
+  target, is `proposed`: it has pre-layout evidence only, and its pass
+  condition is post-route
 - **Date**: 2026-12-23. Updated 2026-12-24
 - **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
   so it needs the EE review and the market review, and then the operator's
