@@ -1,7 +1,9 @@
 # gf180-modexp
 
-An RSA modular-exponentiation core on the [gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK,
-designed by AI agents driving
+A 16-bit modular-exponentiation arithmetic demonstration core on the
+[gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK. It supports no
+real RSA key length, so it is not usable for RSA. It is designed by AI agents
+driving
 [klayout-tools](https://github.com/2AMLogic/klayout-tools) and the open-source
 flow — cocotb + Icarus for verification, Yosys and OpenROAD for implementation.
 

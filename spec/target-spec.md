@@ -9,6 +9,10 @@
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
 - **Issue**: #1
 
+The block is a 16-bit arithmetic demonstration core. It computes modular
+exponentiation, the operation RSA is built on, but it supports no real RSA
+key length, so it is not usable for RSA.
+
 This file turns the draft table in `README.md` into the specification this
 repo builds and verifies against. Ratification is a status change on this
 file, and the status line merges with the pull request that carries it
@@ -321,6 +325,13 @@ Two runs settle the row:
    at least that long after the clock edge. This is a provisional pre-layout
    figure with no wires and an ideal clock, not a value of §5.4. The record
    gives no recovery figure.
+
+   **Input drift, noted 2026-12-24**: `verification/gate-level/netlist_check.py`
+   has changed since the record was made (commit `cbc2cad`, which pins the PDK
+   install the check reads cell models from), so its hash no longer matches the
+   one the record lists. It is the record's functional netlist check and
+   computes none of the timing figures above. The other inputs the record lists
+   still match their hashes.
 2. **Signoff**. The run of §5.2 to §5.4 on the routed layout. This is the
    row's pass condition.
 
@@ -460,14 +471,16 @@ DRC-clean and LVS-matched. A bound on area would be a later decision record.
 
 - No side-channel protection (§3.5).
 - No operand checking, and nothing outside the input domain (§2).
+- No real RSA key length. The block is a 16-bit arithmetic demonstration
+  core (`WIDTH=16`).
 - No width above 16 and no Montgomery variant.
 - No timing, area or signoff result at 1.8 V or 5 V, or at any width other
   than 16.
 - No power target and no power measurement.
 - No pass condition on antenna ratio, maximum transition or maximum
   capacitance. The tools report them; this spec does not grade them.
-- No functional check of a mapped or routed netlist. The pre-layout run of
-  §5.1 includes one on the synthesized netlist; it has no row here.
+- No functional check of a routed netlist. The pre-layout run of §5.1
+  includes one on each mapped netlist; it has no row here.
 
 ## 10. Who measures what
 
