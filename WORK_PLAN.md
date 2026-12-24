@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-23T07:21:01Z (snapshot; compare against live labels)_
+_Generated: 2026-12-24T02:19:40Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -24,7 +24,7 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
-_None._
+- **#1**: Draft the target specification: supply, corner matrix and clock for the GF180 port
 
 ## Ready
 
@@ -42,8 +42,7 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-- **#1**: Draft the target specification: supply, corner matrix and clock for the GF180 port
-- **#2**: Pin the sky130-modexp RTL and bring up the bit-exact, interface and mutant checks in CI
+_None._
 
 ## PRs Awaiting Review
 
@@ -62,11 +61,10 @@ _None._
 Issues carrying `loom:curated`.
 
 - **#1**: Draft the target specification: supply, corner matrix and clock for the GF180 port *(curated)*
-- **#2**: Pin the sky130-modexp RTL and bring up the bit-exact, interface and mutant checks in CI *(curated)*
 
 ## Proposed (Architect / Hermit)
 
-- **#4**: Use klt's gf180mcu_9t_6M power preset in flow/request-par.json instead of a hand-copied grid with DRC-dirty split_cuts *(hermit)*
+_None._
 
 ## Epics
 
@@ -78,13 +76,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
-| Important | 0 |
+| Important | 1 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 2 |
+| In Progress (`loom:building`) | 0 |
 | Held, no other bucket | 1 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 2 |
-| Architect / Hermit proposals | 1 |
+| Curated | 1 |
+| Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

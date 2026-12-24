@@ -10,4 +10,17 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-24
+
+- **PR #7**: docs: add proposed target spec and port-scope decision record
+
 ### 2026-12-23
+
+- **PR #12**: fix: pin the PDK install in the netlist check request
+- **PR #11**: fix: take the GF180 power grid from klt's gf180mcu_9t_6M preset
+- **PR #8**: feat: synthesize modexp on GF180 and record pre-layout timing
+- **PR #6**: feat: pin the modexp RTL and run its functional checks in CI
+- **Issue #9** (closed): run_prelayout.py stops at the netlist check when a second gf180mcuD install is present
+- **Issue #4** (closed): Use klt's gf180mcu_9t_6M power preset in flow/request-par.json instead of a hand-copied grid with DRC-dirty split_cuts
+- **Issue #3** (closed): Synthesize modexp on gf180mcu_fd_sc_mcu9t5v0 and measure pre-layout timing at the five 3.3 V corners
+- **Issue #2** (closed): Pin the sky130-modexp RTL and bring up the bit-exact, interface and mutant checks in CI
