@@ -70,7 +70,7 @@ temperature.
 | 1 | Bit-exact check (§6): cocotb + Icarus against Python `pow` | Pinned `rtl/modexp.v`, `WIDTH=16` | none | 0 mismatches on every vector of the stimulus set |
 | 2 | Bit-exact check and interface check (§6, §3.6) | The pinned RTL at `WIDTH` 16, 8, 6 and 4 | none | Both checks pass at each of the four widths |
 | 3 | Bit-exact check in CI (§6) | The pinned RTL at the four widths, and the seeded mutants | none | 0 mismatches at every width; every seeded mutant that is not proven equivalent fails the check |
-| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause | The pinned RTL at the four widths | none | Every clause's test passes at every width |
+| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause. For R4, `klt sta` in the signoff run (§5.2) | The pinned RTL at the four widths. For R4, the routed `DEF` with extracted `SPEF`, `WIDTH=16` | none; for R4 the five views | Every clause's test passes at every width. R4: at each view, the removal and recovery checks on `rst_n` are both reported and the two windows of §5.4 add up to less than the clock period of the run |
 | 5 | The library named in each flow response (`klt synthesize`, `klt sta`, `klt place-and-route`) | Every request in `flow/` | — | Every response names this library |
 | 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
 | 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
@@ -154,7 +154,7 @@ high. The core is busy in cycles 1 to `L−1`.
 Every clause in §3.2 and §3.3 is measured by the interface check (§3.6):
 cocotb + Icarus, the pinned RTL at the four widths, no corners. A clause
 passes when the test in its last column passes. R4 is the exception: only
-STA can measure it.
+STA can measure it, and §3.3 gives its pass condition.
 
 | Clause | Requirement | Test |
 |---|---|---|
@@ -175,6 +175,17 @@ STA can measure it.
 | R2 | A computation in progress is abandoned. It produces no `done` and leaves no `result` | T4 |
 | R3 | After `rst_n` rises the core is idle and takes a `start` on the first `clk` edge | T1, T4 |
 | R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. Signoff has not measured those windows; §5.1 gives a provisional pre-layout removal figure | §5.4, by STA; not by simulation |
+
+R4 is part of row 4 and is measured on the layout, so it has no result until
+the signoff run.
+
+- **Tool**: `klt sta` with per-port path reporting on `rst_n`.
+- **Input**: as §5.2, `WIDTH=16`.
+- **Corners**: the five views.
+- **Pass condition**: at each view, a removal check and a recovery check on
+  `rst_n` are both reported, and the removal window plus the recovery window
+  of §5.4 is less than the clock period of the run. A release instant that
+  meets both then exists. A missing check fails the row.
 
 ### 3.4 Latency
 
@@ -229,6 +240,8 @@ at `8945992`), brought over by issue #2.
 - **Corners**: none.
 - **Pass condition**: every test passes at every width, and every interface
   mutant is caught by the test named for it.
+
+R4 has no test here. It is part of row 4 and passes by STA (§3.3).
 
 | Test | Name in the source block | Clauses |
 |---|---|---|
@@ -317,7 +330,9 @@ Two runs settle the row:
 
    Before layout, 25 MHz fits at all five views and 50 MHz misses at
    `ss_125C_3v00`. This is a feasibility reading, not signoff. It does not
-   show that the row is met, and it does not choose the clock target.
+   show that the row is met, and it does not choose the clock target. The
+   run applied no clock uncertainty and no timing derate, which §5.2 requires
+   of signoff.
 
    The same record reports `rst_n` removal slack on the `40ns` netlist, from
    its run with zero port delays. It is negative at all five views, from
@@ -351,9 +366,16 @@ read:
 - **Constraints**: `clk` at 40 ns (20 ns for the stretch), propagated
   through the routed clock tree. Every input constrained with zero input
   delay and every output with zero output delay, so no port path is left
-  unconstrained. No input transition, output load, clock uncertainty,
-  timing derate, false path, multicycle path or case analysis; the record
+  unconstrained. Clock uncertainty of 0.25 ns on setup and on hold
+  (`clock_uncertainty_ns`), and a timing derate of 0.95 early and 1.05 late
+  (`timing_derate`); the record shows both as applied. No input transition,
+  output load, false path, multicycle path or case analysis; the record
   states that none was applied.
+- **Margin basis**: 0.25 ns and 5% are the defaults that the pinned
+  `gf180mcuD` install ships for its own flow
+  (`libs.tech/librelane/config.tcl`, `CLOCK_UNCERTAINTY_CONSTRAINT` and
+  `TIME_DERATING_CONSTRAINT`). This repo has not measured clock jitter or
+  on-chip variation on this library, so they are adopted, not derived.
 - **Corners**: the five views.
 - **Pass condition**: at each view, `timing_status` is `constrained`,
   `constraint_completeness.status` is `complete`, `worst_slack_ns` is ≥ 0
@@ -378,7 +400,9 @@ read:
 and does not stand in for any of these. The signoff run also yields six
 numbers per view.
 They are the contract an integrator designs to, and no value is required of
-them: the row passes when they are recorded for all five views.
+them by row 8: that row passes when they are recorded for all five views.
+Row 4 (R4, §3.3) does require that the removal and recovery windows leave
+room for a release. All six include the uncertainty and derate of §5.2.
 
 | Quantity | Ports | Meaning for the caller | Read from the signoff response |
 |---|---|---|---|

@@ -181,8 +181,9 @@ layout, with the parasitics extracted from that layout, a clock propagated
 through the routed clock tree, and every port constrained. No external delay
 is allocated at the ports: inputs get zero input delay and outputs zero
 output delay. The same run publishes six port-timing numbers per view
-(`spec/target-spec.md` §5.4). No clock uncertainty and no timing derate are
-applied, and the record says so.
+(`spec/target-spec.md` §5.4). Clock uncertainty of 0.25 ns on setup and hold
+and a timing derate of 0.95 early and 1.05 late are applied, and the record
+shows them.
 
 Reasons:
 
@@ -196,9 +197,21 @@ Reasons:
 3. An allocated input and output budget would be an invented requirement:
    no integration exists to take it from. Zero external delay times every
    port path and yields the numbers an integrator needs.
+4. An ideal margin of zero assumes a jitter-free clock and no on-chip
+   variation, and a hold failure cannot be repaired by slowing the clock. The
+   pre-layout register-to-register hold slack is as low as 0.50 ns
+   (`ff_n40C_3v60`), so the omission would matter most where it is thinnest.
+   The two values are the pinned PDK install's own flow defaults
+   (`libs.tech/librelane/config.tcl`). This repo has measured neither jitter
+   nor variation, so they are adopted and not derived. A change to them is a
+   new decision record.
 
 Rejected:
 
+- **No uncertainty and no derate.** Optimistic on setup and on hold, against
+  the PDK's own defaults, with no measurement to support it.
+- **Leaving the margin to the signoff record.** The margin would then be
+  chosen after its effect on the result is known.
 - **A fixed input and output budget.** The sibling allots 2 ns of each. It
   would invent a requirement here. A later record can adopt one when an
   integration exists.
