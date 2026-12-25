@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline and of the formal equivalence proof. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. No physical measurement is claimed.",
+  "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline, of the formal equivalence proof and of the signoff-timing extraction. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. Signoff timing needs the PDK and the pinned klt: its cold start here only tests the extraction on a made-up fixture, and documented_argv times the layout. No physical measurement is claimed.",
   "testbenches": [
     {
       "path": "verification/cross_check.py",
@@ -99,6 +99,28 @@
         "documented_argv": [
           "python3",
           "verification/formal/equiv_check.py"
+        ]
+      }
+    },
+    {
+      "path": "verification/test_signoff_sta.py",
+      "depends_on": [
+        "flow/signoff_sta.py",
+        "flow/run_signoff_sta.py",
+        "flow/sta-signoff.json",
+        "flow/run_prelayout.py",
+        "verification/_repo_utils.py",
+        "flow/pdk.env"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/test_signoff_sta.py"
+        ],
+        "local_only": true,
+        "documented_argv": [
+          "python3",
+          "flow/run_signoff_sta.py"
         ]
       }
     }

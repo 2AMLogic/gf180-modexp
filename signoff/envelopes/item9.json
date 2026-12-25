@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 48/48 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 57/57 attestation checks passed (klt signoff --attest)",
   "source": "signoff/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 48,
-    "passed_count": 48,
+    "check_count": 57,
+    "passed_count": 57,
     "checks": [
       {
         "check": "present",
@@ -46,6 +46,13 @@
         "path": "verification/mutation_check.py",
         "passed": true,
         "content_hash": "sha256:0189c1db44a83109c8685fb91b92f6739fea645087bda6075417daf6432f3704"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/test_signoff_sta.py",
+        "passed": true,
+        "content_hash": "sha256:39a88510ff06df2852a660057cae07cfcb6207e1c9f2e773895c9e67394cc2d1"
       },
       {
         "check": "present",
@@ -288,6 +295,54 @@
         "content_hash": "sha256:34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
       },
       {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "flow/pdk.env",
+        "passed": true,
+        "content_hash": "sha256:ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "flow/run_prelayout.py",
+        "passed": true,
+        "content_hash": "sha256:88d7078a16b3c2851ffe8dfc392ce0fd281a9b3b9620fff2c2737e5fcd4947a3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "flow/run_signoff_sta.py",
+        "passed": true,
+        "content_hash": "sha256:a81f42ea30903aae50c3d9cf0d98056bdf2b18c13754636297d882771423a7bb"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "flow/signoff_sta.py",
+        "passed": true,
+        "content_hash": "sha256:ffd998d7393104ac9806431fca9b348d2dbfec7f19b8fc03dd141e85a3a55132"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "flow/sta-signoff.json",
+        "passed": true,
+        "content_hash": "sha256:7116b2a63373c91aa2ac2dce7adf8be130b070ba84caa57671fa56fcd4ea2195"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/test_signoff_sta.py",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      },
+      {
         "check": "command",
         "role": "cold_start",
         "testbench": "verification/cross_check.py",
@@ -363,6 +418,24 @@
         "local_only": true
       },
       {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/test_signoff_sta.py",
+        "argv": [
+          "python3",
+          "verification/test_signoff_sta.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true,
+        "reproduces": "validates",
+        "documented_argv": [
+          "python3",
+          "flow/run_signoff_sta.py"
+        ]
+      },
+      {
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "verification/cross_check.py",
@@ -398,6 +471,13 @@
         "passed": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/test_signoff_sta.py",
+        "declared": 6,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -426,7 +506,7 @@
         "value": "0.10.9"
       }
     ],
-    "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline and of the formal equivalence proof. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. No physical measurement is claimed."
+    "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline, of the formal equivalence proof and of the signoff-timing extraction. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. Signoff timing needs the PDK and the pinned klt: its cold start here only tests the extraction on a made-up fixture, and documented_argv times the layout. No physical measurement is claimed."
   },
   "provenance": {
     "klt_version": "0.10.9",
@@ -440,7 +520,7 @@
         "path": "signoff/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:ce99e41186eb413d03515ee7ec7973dc8852ef2099796f7d0438b2b507100427"
+      "content_hash": "sha256:56f7240b7dcdf4e63217a7b8a71be1f7b57022369d7f972be2cdb4d02bd80f9a"
     }
   }
 }

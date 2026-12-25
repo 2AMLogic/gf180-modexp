@@ -25,7 +25,7 @@ npm run test:signoff                                           # the drift check
 | Item | Covers | Does not cover |
 |---|---|---|
 | 1 Design sources | `rtl/modexp.v`, the two synthesis requests and the two netlists of record `20261223-082806-7495a2d`, by recorded sha256 | Synthesis is not re-run |
-| 9 Testbenches shipped | The bit-exact, interface, mutation, netlist-check and formal-equivalence benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run. The equivalence proof needs Yosys and the PDK. Its attested cold start only tests the verdict logic; `python3 verification/formal/equiv_check.py` is the proof |
+| 9 Testbenches shipped | The bit-exact, interface, mutation, netlist-check, formal-equivalence and signoff-timing benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run. The equivalence proof needs Yosys and the PDK. Its attested cold start only tests the verdict logic; `python3 verification/formal/equiv_check.py` is the proof. Signoff timing needs the PDK. Its attested cold start only tests the extraction on a made-up fixture; `python3 flow/run_signoff_sta.py` times the layout |
 | 10 Repo hygiene | `LICENSE` by content, the README, spec and reproduction pages by presence, the `signoff` CI job, and the pin check with its failing cases | What the pages say. An edit to them is not drift |
 
 ## Unmet items
@@ -33,24 +33,41 @@ npm run test:signoff                                           # the drift check
 The tool's reason is `no_evidence` for all eight: the manifest cites nothing
 for them.
 
-The first routed layout and its DRC report (#16, record
-[`20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md))
-merged while this baseline was being built. The manifest does not cite them yet,
-so items 2 and 3 read `unmet` although that evidence is in the tree.
+Several records merged while this baseline was being built: the first routed
+layout and its DRC report (#16, record
+[`20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md)),
+its five-view signoff timing (#18, record
+[`20261225-142941-fdb66d4`](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md))
+and its LVS and supply check (#17, record
+[`20261225-153438-368d7b6`](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)).
+The manifest does not cite them yet, so items 2, 3, 4 and 11 read `unmet`
+although evidence for them is in the tree. Whether it satisfies each item is for
+the change that cites it.
 
 | Item | Why it is unmet | Work that would close it |
 |---|---|---|
 | 2 Layout | The routed GDS is committed but not cited | `klt signoff --attest 2` on that GDS, cited in the manifest. No issue covers it yet |
 | 3 DRC clean | The `clean` DRC report is committed but not cited | Cite it, with the deck gaps its `coverage` block lists. No issue covers it yet |
-| 4 LVS clean | No LVS run | `klt lvs` with power connectivity (#17) |
-| 5 Corner verification vs a ratified spec | The spec is not ratified, and no routed timing exists. The synthesis record's pre-layout timing is not cited | Ratification (#1), five-view `klt sta` on the routed layout (#18), and a committed `klt functional-verification` report |
+| 4 LVS clean | The LVS record (#17) is committed but not cited | Cite its `match` report. No issue covers it yet |
+| 5 Corner verification vs a ratified spec | The spec is not ratified. Neither the routed timing record (#18) nor the pre-layout timing is cited | Ratification (#1), then cite the five-view `klt sta` report and a committed `klt functional-verification` report |
 | 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
 | 7 Post-layout verification | No SDF-annotated run | The functional suite re-run on the routed netlist with SDF. No issue covers it yet |
 | 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. No issue covers it yet |
-| 11 Power delivery | No supply check | `klt erc` supply checks and the LVS of item 4 (#17) |
+| 11 Power delivery | The supply check (#17) is committed but not cited | Cite the `klt erc` report with the LVS of item 4. No issue covers it yet |
 
 The equivalence proof of #19 would strengthen item 1's netlists; it closes no
 item by itself.
+
+## Scope of the item-9 inventory
+
+Item 9 attests the benches listed in `item9-inventory.json`, and no others.
+**Adding a bench to `check:ci` obliges adding it to that inventory, with the
+files it uses, and re-attesting item 9** (see [below](#regenerating-after-a-change)).
+The drift check does not detect a bench that was never listed, so this is for
+the author and reviewer of that change to check.
+
+`layout/run_checks.py` is not listed. It is the LVS and supply check of one
+routed layout, the evidence for items 4 and 11, not a testbench in `check:ci`.
 
 ## The drift check
 
