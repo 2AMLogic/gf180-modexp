@@ -112,6 +112,28 @@ on this library.
 
 The utilization, IO layers, clock period and power preset are the starting
 values, unchanged by the first routed run. Gates 2
-and 3 still need their own requests — a `klt lvs` request with
-`reference.form: "gate-level-verilog"` and `options.power_connectivity`,
-and a `klt erc` supply spec — once there is a routed layout to check.
+and 3 are `klt lvs` and `klt erc` requests in [`layout/`](../layout/README.md).
+
+## LVS and supply check
+
+```bash
+./scripts/setup-env.sh        # once, as above
+python3 layout/run_checks.py  # about two minutes
+```
+
+It needs the pinned PDK and the committed place-and-route record; it needs no
+Yosys, OpenROAD or Icarus. It runs these two commands on the committed GDS:
+
+```bash
+klt lvs <layout/lvs-request.json, with $PDK_ROOT and $PDK filled in>
+klt erc <modexp.gds> layout/erc-supply.json --top modexp --deck gf180mcu --findings-only
+```
+
+`klt erc` exits 4 on a clean run here, because `--findings-only` leaves the
+antenna half `not_checked`. Read `erc_status` and `erc_coverage`, not the exit
+code. `klt lvs` exits 0 on a signal match even when power mismatches, so read
+`power_connectivity.status` too.
+
+The script then breaks scratch copies of the GDS, one fault each, and fails
+unless each fault is reported. Recorded results are in
+[`verification/records/lvs-supply/`](../verification/records/lvs-supply/).
