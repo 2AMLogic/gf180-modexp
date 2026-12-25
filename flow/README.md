@@ -62,6 +62,30 @@ which has to be reported. The GDS, DEF, as-built Verilog, SPEF and reports land
 in `flow/build/par/evidence/`, which git ignores. Recorded results are in
 [`verification/records/place-and-route/`](../verification/records/place-and-route/).
 
+## Signoff timing
+
+```bash
+./scripts/setup-env.sh             # once, as above
+python3 flow/run_signoff_sta.py    # about a minute
+```
+
+`sta-signoff.json` is the constraint set of `spec/target-spec.md` §5.2 at 40 ns on
+the committed DEF and SPEF of
+[place-and-route record `20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md).
+After a new layout, point its `def` and `spef` at the new artifacts. The script
+adds `report_instances` (every flip-flop of the as-built netlist) to a staged
+copy, and `signoff_sta.py` turns the response into the §5 table. Recorded results
+are in
+[`verification/records/signoff-sta/`](../verification/records/signoff-sta/).
+
+- **Register-to-register hold is not `worst_hold_slack_ns`.** With the ports
+  constrained that is an input port's slack, which §5.3 does not count. The table
+  takes the minimum over every register's `instance_paths.out_of.hold`, and the
+  script checks it against a second run with only the clock constrained.
+- **Three more requests run as controls**: 5 ns has to miss setup, a run without
+  the SPEF has to be rejected, and the clock-only run has to agree on hold.
+- The script exits non-zero if a view misses, after writing the evidence.
+
 ## Structural power delivery (T1 item 11)
 
 **Every `klt place-and-route` request in this directory carries a `power`

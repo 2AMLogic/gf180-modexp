@@ -51,6 +51,7 @@ jobs:
           - test:interface:mutants
           - test:mutation
           - test:netlist-check
+          - test:signoff-sta
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
