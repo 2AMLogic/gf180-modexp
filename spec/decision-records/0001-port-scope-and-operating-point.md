@@ -1,12 +1,24 @@
 # 0001: Port scope and operating point
 
-- **Status: proposed**
-- **Date**: 2026-12-23
+- **Status: Partially Ratified**
+- **Ratified scope**: Decisions 1, 2, 4 and 5 are `ratified`. They are
+  ratified on merge of the pull request that carries this status line,
+  after the EE review, the market review and the operator's ratification
+  are recorded against its head (`CLAUDE.md`). Decision 3, the clock
+  target, is `proposed`: it has pre-layout evidence only, and its pass
+  condition is post-route.
+- **Date**: 2026-12-23. Updated 2026-12-24
 - **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
   so it needs the EE review and the market review, and then the operator's
   ratification (`CLAUDE.md`).
 - **Spec**: `spec/target-spec.md` §2 to §5
 - **Source block**: `sky130-modexp` at `8945992fef55770a70f38409a4e9b43b18b9696c`
+
+**Update, 2026-12-24.** Issues #2 and #3 closed on 2026-12-23, after this
+record was written, and the first GF180 timing exists. The sections below
+keep their wording of 2026-12-23, in which both issues are open and no GF180
+timing number exists. Dated updates in the Context and in Decisions 1 and 3
+say what changed.
 
 ## Context
 
@@ -24,6 +36,16 @@ or set aside one by one. Most of them (17 of 26) are `proposed` there,
 
 Issue #3 would give the first pre-layout timing. It is blocked on #2, so
 there is no GF180 timing number at any corner and at any supply.
+
+**Update, 2026-12-24.** Issues #2 and #3 are closed. The first GF180 timing
+is record
+[`20261223-082806-7495a2d`](../../verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md):
+pre-layout, `WIDTH=16`, cell delays only, no wires, an ideal clock. The
+slowest of the five 3.3 V views is `ss_125C_3v00`. At 25 MHz (40 ns) the
+shortest period there is 25.66 ns on the `40ns` netlist, a margin of +14.34
+ns, and 25 MHz fits at all five views. At 50 MHz (20 ns) it is 22.04 ns on
+the `speed` netlist, a margin of −2.04 ns, so 50 MHz misses at
+`ss_125C_3v00`. It is a feasibility reading, not signoff.
 
 Checked on 2026-12-23:
 
@@ -48,6 +70,8 @@ Checked on 2026-12-23:
 ## Decision
 
 ### 1. Supply: 3.3 V nominal
+
+Status: `ratified`.
 
 The block runs from a single 3.3 V rail, over 3.0 V to 3.6 V. The 1.8 V and
 5 V views of the library are not used.
@@ -76,7 +100,13 @@ Rejected:
 - **All three supplies.** It triples the timing work for no row that uses
   it.
 
+**Update, 2026-12-24.** A timing run now exists, at 3.3 V only: the
+pre-layout reading in the Context. None exists at 1.8 V or 5 V, so no
+measurement favours another supply, and the decision is unchanged.
+
 ### 2. Corner matrix: the five 3.3 V views
+
+Status: `ratified`.
 
 The corner set is `ss_125C_3v00`, `ss_n40C_3v00`, `tt_025C_3v30`,
 `ff_125C_3v60` and `ff_n40C_3v60`. Setup and hold are checked at all five,
@@ -107,6 +137,8 @@ Rejected:
 
 ### 3. Clock target: 25 MHz, provisional
 
+Status: `proposed`.
+
 25 MHz (40 ns) stays, marked provisional. 50 MHz (20 ns) stays the stretch.
 Two runs settle the row:
 
@@ -133,15 +165,25 @@ Rejected:
 - **Deferring the whole specification until issue #3 lands.** Unnecessary,
   given partial ratification.
 
+**Update, 2026-12-24.** Run 1 exists: the pre-layout reading in the Context.
+It says the target is plausible. Before layout, 25 MHz fits at all five
+views, with a margin of +14.34 ns at `ss_125C_3v00`, the slowest. The
+stretch misses there: on the netlist mapped for speed, 50 MHz is 2.04 ns
+short. A pass is not closure. Run 2, signoff, does not exist, so this
+decision stays `proposed` and no clock number is ratified as measured.
+
 ### 4. What the timing rows time
+
+Status: `ratified`.
 
 "Setup and hold met at every corner" means post-route STA on the routed
 layout, with the parasitics extracted from that layout, a clock propagated
 through the routed clock tree, and every port constrained. No external delay
 is allocated at the ports: inputs get zero input delay and outputs zero
 output delay. The same run publishes six port-timing numbers per view
-(`spec/target-spec.md` §5.4). No clock uncertainty and no timing derate are
-applied, and the record says so.
+(`spec/target-spec.md` §5.4). Clock uncertainty of 0.25 ns on setup and hold
+and a timing derate of 0.95 early and 1.05 late are applied, and the record
+shows them.
 
 Reasons:
 
@@ -155,9 +197,21 @@ Reasons:
 3. An allocated input and output budget would be an invented requirement:
    no integration exists to take it from. Zero external delay times every
    port path and yields the numbers an integrator needs.
+4. An ideal margin of zero assumes a jitter-free clock and no on-chip
+   variation, and a hold failure cannot be repaired by slowing the clock. The
+   pre-layout register-to-register hold slack is as low as 0.50 ns
+   (`ff_n40C_3v60`), so the omission would matter most where it is thinnest.
+   The two values are the pinned PDK install's own flow defaults
+   (`libs.tech/librelane/config.tcl`). This repo has measured neither jitter
+   nor variation, so they are adopted and not derived. A change to them is a
+   new decision record.
 
 Rejected:
 
+- **No uncertainty and no derate.** Optimistic on setup and on hold, against
+  the PDK's own defaults, with no measurement to support it.
+- **Leaving the margin to the signoff record.** The margin would then be
+  chosen after its effect on the result is known.
 - **A fixed input and output budget.** The sibling allots 2 ns of each. It
   would invent a requirement here. A later record can adopt one when an
   integration exists.
@@ -165,6 +219,8 @@ Rejected:
   setup, and the ideal clock hides what the clock tree does to hold.
 
 ### 5. Source decision records
+
+Status: `ratified`.
 
 The issue asks for each record that changes the interface or the meaning of
 an output. All 26 are listed so that none is skipped. Paths are under

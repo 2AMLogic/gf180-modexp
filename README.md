@@ -1,7 +1,9 @@
 # gf180-modexp
 
-An RSA modular-exponentiation core on the [gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK,
-designed by AI agents driving
+A 16-bit modular-exponentiation arithmetic demonstration core on the
+[gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK. It supports no
+real RSA key length, so it is not usable for RSA. It is designed by AI agents
+driving
 [klayout-tools](https://github.com/2AMLogic/klayout-tools) and the open-source
 flow — cocotb + Icarus for verification, Yosys and OpenROAD for implementation.
 
@@ -48,8 +50,9 @@ shows that seeded faults are caught
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
 - **No place-and-route has run on GF180.** The only timing so far is a pre-layout
-  estimate with no wires and an ideal clock. The clock row below is a starting
-  point that issue #1 decides, not a result.
+  estimate with no wires and an ideal clock. The clock row below is `proposed`,
+  not a result: it rests on that estimate alone, and the post-route signoff run
+  decides it.
 - **No side-channel protection.** Latency and switching activity may depend on
   the operands. The core must not be used with secret exponents without a
   separate review.
@@ -66,7 +69,7 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using gf180mcu, not just this repo.
 
-## Target specification (DRAFT — proposed in `spec/target-spec.md`, see issue #1)
+## Target specification (partially ratified; the clock row is `proposed`)
 
 | Parameter | Target | Stretch |
 |---|---|---|
@@ -82,13 +85,16 @@ using gf180mcu, not just this repo.
 | Area | no target until the first routed layout is measured | — |
 
 The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
-`Status: proposed` and agrees with it row for row. The spec gives each row's
+`Status: Partially Ratified` and agrees with it row for row. Rows 1 to 7, 9
+and 10 are ratified in their Target column; no Stretch cell is ratified or
+required. The clock row is `proposed`: it has a pre-layout reading
+only, and post-route signoff is its pass condition. The spec gives each row's
 measurement: the tool, the input, the corner set and the pass condition. The
 supply, corner matrix and clock decisions, and the source block's decision
 records this port adopts, are in
 [`spec/decision-records/0001-port-scope-and-operating-point.md`](spec/decision-records/0001-port-scope-and-operating-point.md).
 
-Issue #1 takes the spec through review. A separate EE reviewer and a
+Ratification follows `CLAUDE.md` (issue #1). A separate EE reviewer and a
 separate market reviewer, neither the author of the PR or of the design, read centrally pinned
 instructions and record their reviews against the PR's current head; the
 operator then ratifies, and the `2am/ratification` status turns green. The
