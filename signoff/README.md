@@ -33,16 +33,21 @@ npm run test:signoff                                           # the drift check
 The tool's reason is `no_evidence` for all eight: the manifest cites nothing
 for them.
 
+The first routed layout and its DRC report (#16, record
+[`20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md))
+merged while this baseline was being built. The manifest does not cite them yet,
+so items 2 and 3 read `unmet` although that evidence is in the tree.
+
 | Item | Why it is unmet | Work that would close it |
 |---|---|---|
-| 2 Layout | No layout is committed | Routed GDS from place-and-route (#16) |
-| 3 DRC clean | No layout | `klt drc` on that GDS (#16) |
-| 4 LVS clean | No layout | `klt lvs` with power connectivity (#17) |
+| 2 Layout | The routed GDS is committed but not cited | `klt signoff --attest 2` on that GDS, cited in the manifest. No issue covers it yet |
+| 3 DRC clean | The `clean` DRC report is committed but not cited | Cite it, with the deck gaps its `coverage` block lists. No issue covers it yet |
+| 4 LVS clean | No LVS run | `klt lvs` with power connectivity (#17) |
 | 5 Corner verification vs a ratified spec | The spec is not ratified, and no routed timing exists. The synthesis record's pre-layout timing is not cited | Ratification (#1), five-view `klt sta` on the routed layout (#18), and a committed `klt functional-verification` report |
 | 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
-| 7 Post-layout verification | No routed netlist or SDF | The functional suite re-run on the routed netlist with SDF. No issue covers it yet |
+| 7 Post-layout verification | No SDF-annotated run | The functional suite re-run on the routed netlist with SDF. No issue covers it yet |
 | 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. No issue covers it yet |
-| 11 Power delivery | No layout | `klt erc` supply checks and the LVS of item 4 (#17) |
+| 11 Power delivery | No supply check | `klt erc` supply checks and the LVS of item 4 (#17) |
 
 The equivalence proof of #19 would strengthen item 1's netlists; it closes no
 item by itself.
