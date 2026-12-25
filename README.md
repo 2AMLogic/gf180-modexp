@@ -104,6 +104,7 @@ layout/        physical verification (DRC/LVS) + its tooling; artifact locations
 measurements/  silicon characterization (empty until tape-out)
 rtl/           Verilog sources
 scripts/       environment setup
+signoff/       block manifest and graded klt signoff report
 spec/          ratified spec + decision records
 verification/  cocotb testbenches
 ```

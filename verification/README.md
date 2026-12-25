@@ -29,6 +29,7 @@ one also runs directly:
 | `npm run test` | `python3 verification/cross_check.py` | 2000/2000 match, 500 at each of `WIDTH` 4, 6, 8 and 16 |
 | `npm run test:interface` | `python3 verification/interface_check.py` | 10 tests pass at the default `WIDTH` and at 4, 6, 8 and 16 |
 | `npm run test:interface:mutants` | `python3 verification/interface_check.py --mutants` | 14 of 14 mutants killed, each by the test it names |
+| `npm run test:signoff` | `python3 signoff/check_signoff.py`, then `python3 signoff/test_check_signoff.py` | The signoff record reproduces; the self-test passes ([what it checks](../signoff/README.md)) |
 | `npm run test:mutation` | `python3 verification/mutation_check.py` | 11 mutants: 10 killed, 1 documented equivalent, 0 survived |
 
 Every script exits 0 only on the expected result. These results were obtained

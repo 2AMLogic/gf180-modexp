@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Check that the committed signoff record still follows from the tree.
+
+Four things have to hold:
+
+- each attestation envelope reproduces from its inventory
+  (`klt signoff --attest N --check`), which names a changed file;
+- the tier report reproduces from the block manifest
+  (`klt signoff --manifest ... --check`), which catches a hand-edited status
+  and a stale manifest pin;
+- the manifest states the spec's status, document and row by row, as
+  `spec/target-spec.md` does;
+- the manifest names the RTL source that `reuse.lock.json` pins.
+
+No PDK and no simulator: the item-9 cold starts are `local_only`, so `--check`
+carries their committed outcome and the CI `verification` jobs run the
+simulations. `klt` comes from `.venv` (`./scripts/setup-env.sh`), or from `$KLT`.
+
+Exits 0 when everything holds, 1 otherwise, including when `klt` itself fails.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ITEMS = (1, 9, 10)
+MANIFEST = "signoff/block-manifest.json"
+REPORT = "signoff/tier-report.json"
+SPEC = "spec/target-spec.md"
+HERE = Path(__file__).resolve().parent.parent
+
+
+def klt_json(klt: str, root: Path, args: list[str]) -> tuple[int, dict]:
+    """Run `klt signoff ARGS`; raise RuntimeError if it gave no verdict."""
+    run = subprocess.run(
+        [klt, "signoff", *args, "--format", "json"],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    # 0 and 3 are verdicts. Anything else means nothing was checked.
+    if run.returncode not in (0, 3):
+        raise RuntimeError(f"klt exited {run.returncode}: {run.stderr.strip()[-2000:]}")
+    return run.returncode, json.loads(run.stdout)
+
+
+def attestation_problems(klt: str, root: Path, item: int) -> list[str]:
+    inventory = f"signoff/item{item}-inventory.json"
+    envelope = f"signoff/envelopes/item{item}.json"
+    code, result = klt_json(
+        klt,
+        root,
+        ["--attest", str(item), "--inventory", inventory, "--check", envelope],
+    )
+    if code == 0 and result["status"] == "match":
+        return []
+    problems = []
+    for check in result.get("fresh", {}).get("attestation", {}).get("checks", []):
+        if not check["passed"]:
+            what = check.get("path") or check.get("name") or check.get("role")
+            problems.append(f"item {item}: check failed: {what}")
+    for entry in result.get("drift", []):
+        what = entry.get("check", {}).get("path") or entry["field"]
+        problems.append(f"item {item}: {envelope} no longer reproduces: {what}")
+    return problems or [f"item {item}: {envelope}: {result['status']} (exit {code})"]
+
+
+def report_problems(klt: str, root: Path) -> list[str]:
+    code, result = klt_json(klt, root, ["--manifest", MANIFEST, "--check", REPORT])
+    if code == 0 and result["status"] == "match":
+        return []
+    problems = [
+        f"{REPORT}: {entry['field']}: committed {entry.get('committed')!r:.80}, "
+        f"fresh {entry.get('fresh')!r:.80}"
+        for entry in result.get("drift", [])
+        if not entry["field"].endswith((".detail", ".citation"))
+    ]
+    for item in result.get("fresh", {}).get("items", []):
+        binding = (item.get("detail") or {}).get("artifact_binding") or {}
+        for member in binding.get("members", []):
+            if member["status"] != "verified":
+                path = member["path"]
+                path = path["path"] if isinstance(path, dict) else path
+                problems.append(f"item {item['id']}: {member['status']}: {path}")
+    return problems or [f"{REPORT}: {result['status']} (exit {code})"]
+
+
+def spec_rows(text: str) -> tuple[str, dict]:
+    """The document status and the §1.1 rows of the target spec."""
+    status = text.split("**Status:", 1)[1].split("**", 1)[0].strip()
+    table = text.split("### 1.1 ", 1)[1].split("### 1.2 ", 1)[0]
+    rows = {}
+    for line in table.splitlines():
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if len(cells) == 5 and cells[0].isdigit():
+            rows[cells[0]] = {"parameter": cells[1], "status": cells[4]}
+    return status, rows
+
+
+def manifest_problems(root: Path) -> list[str]:
+    manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    problems = []
+    status, rows = spec_rows((root / SPEC).read_text(encoding="utf-8"))
+    declared = manifest["specification"]
+    if (declared["status"], declared["rows"]) != (status, rows):
+        problems.append(f"{MANIFEST}: `specification` disagrees with {SPEC}")
+    if declared["ratified"] is not (status == "RATIFIED"):
+        problems.append(f"{MANIFEST}: `ratified` disagrees with {SPEC}: {status}")
+    lock = json.loads((root / "reuse.lock.json").read_text(encoding="utf-8"))
+    pin = lock["imports"][0]
+    if manifest["upstream_source"] != {
+        "repository": f"https://github.com/{pin['from']}",
+        "commit": pin["commit"],
+    }:
+        problems.append(f"{MANIFEST}: `upstream_source` disagrees with reuse.lock.json")
+    return problems
+
+
+def check(klt: str, root: Path) -> list[str]:
+    problems = []
+    try:
+        problems += manifest_problems(root)
+        for item in ITEMS:
+            problems += attestation_problems(klt, root, item)
+        problems += report_problems(klt, root)
+    except (OSError, ValueError, KeyError, IndexError, RuntimeError) as exc:
+        problems.append(f"could not check: {type(exc).__name__}: {exc}")
+    return problems
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=HERE, help="tree to check")
+    root = parser.parse_args().root
+    klt = os.environ.get("KLT") or str(HERE / ".venv" / "bin" / "klt")
+    if not Path(klt).is_file():
+        print(f"FAIL: no klt at {klt}; run ./scripts/setup-env.sh", file=sys.stderr)
+        return 1
+    problems = check(klt, root)
+    for line in problems:
+        print(f"FAIL: {line}", file=sys.stderr)
+    print("RESULT:", "FAIL" if problems else "PASS (signoff record reproduces)")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
