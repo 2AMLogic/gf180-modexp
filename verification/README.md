@@ -148,6 +148,37 @@ Comments in the copied files still refer to upstream's issue numbers, decision
 records and scripts. Look those up in `sky130-modexp` at the pinned commit. The
 self-tests of the copied scripts stay upstream.
 
+## Formal equivalence of the mapped netlist
+
+```bash
+python3 verification/formal/equiv_check.py   # about two minutes
+```
+
+It proves the committed `40ns` netlist of the synthesis baseline equivalent to
+`rtl/modexp.v` at `WIDTH=16`, and prints the number of proven and unproven
+points. It needs Yosys (the record used 0.67) and the PDK that `flow/pdk.env`
+pins, and fails when either is missing. It does not need `.venv`. `--report
+FILE` writes the JSON report, with the SHA-256 of the inputs.
+
+Synthesis recoded the 3-bit `state` as six one-hot bits, so registers cannot be
+paired by name there. `formal/state-map.json` states which netlist bit stands
+for which RTL state. Every flip-flop of both designs is cut, and Yosys `sat`
+proves that the relation between the two register sets holds at reset, is kept
+by every step and gives equal outputs. The script's docstring lists the points.
+
+`klt equiv` has no input for a state map
+([klayout-tools#10176](https://github.com/2AMLogic/klayout-tools/issues/10176)).
+The same issue shows that Yosys `equiv_make -encfile` without undef modelling
+can report a netlist with a two-hot state as proven. Here the netlist's six
+state bits are compared one by one with the encoded RTL state, and no decoder
+stands between them.
+
+The run ends with three controls: one gate changed, two states swapped in the
+map, and a deadline too short to finish. The first two must be
+`not_equivalent` and the third `inconclusive`. CI runs only the self-test of
+the verdict logic (`npm run test:formal-check`), which needs neither Yosys nor
+the PDK. It does not run the proof.
+
 ## Records
 
 Records follow the
@@ -159,6 +190,7 @@ it and says why.
 
 | Kind | What it holds |
 |---|---|
+| `formal-equivalence` | The proof of the mapped netlist against the RTL, from `formal/equiv_check.py` |
 | `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 

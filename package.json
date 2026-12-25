@@ -3,13 +3,15 @@
   "description": "Loom-managed workspace with AI development orchestration",
   "private": true,
   "scripts": {
-    "check:ci": "npm run test:pin && npm run test && npm run test:interface && npm run test:interface:mutants && npm run test:mutation && npm run test:netlist-check && npm run test:signoff",
+    "check:ci": "npm run test:pin && npm run test && npm run test:interface && npm run test:interface:mutants && npm run test:mutation && npm run test:netlist-check && npm run test:formal-check && npm run test:signoff",
     "check:all": "npm run check:ci",
     "test": "python3 verification/cross_check.py",
     "test:interface": "python3 verification/interface_check.py",
     "test:interface:mutants": "python3 verification/interface_check.py --mutants",
     "test:mutation": "python3 verification/mutation_check.py",
     "test:netlist-check": "python3 verification/gate-level/test_netlist_check.py",
+    "test:formal-check": "python3 verification/formal/test_equiv_check.py",
+    "formal": "python3 verification/formal/equiv_check.py",
     "test:pin": "python3 verification/check_reuse_lock.py && python3 verification/test_check_reuse_lock.py",
     "test:signoff": "python3 signoff/check_signoff.py && python3 signoff/test_check_signoff.py",
     "lint": "echo \"lint not configured: wire this script to your repo's real command (edit package.json)\" && exit 1"

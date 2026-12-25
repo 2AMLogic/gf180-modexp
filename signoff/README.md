@@ -25,7 +25,7 @@ npm run test:signoff                                           # the drift check
 | Item | Covers | Does not cover |
 |---|---|---|
 | 1 Design sources | `rtl/modexp.v`, the two synthesis requests and the two netlists of record `20261223-082806-7495a2d`, by recorded sha256 | Synthesis is not re-run |
-| 9 Testbenches shipped | The bit-exact, interface, mutation and netlist-check benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run |
+| 9 Testbenches shipped | The bit-exact, interface, mutation, netlist-check and formal-equivalence benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run. The equivalence proof needs Yosys and the PDK. Its attested cold start only tests the verdict logic; `python3 verification/formal/equiv_check.py` is the proof |
 | 10 Repo hygiene | `LICENSE` by content, the README, spec and reproduction pages by presence, the `signoff` CI job, and the pin check with its failing cases | What the pages say. An edit to them is not drift |
 
 ## Unmet items

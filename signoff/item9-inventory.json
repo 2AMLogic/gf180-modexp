@@ -2,7 +2,7 @@
   "schema_version": 1,
   "kind": "t1-attestation-inventory",
   "t1_item": 9,
-  "description": "Testbenches of the RTL checks and of the pre-layout synthesis baseline. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. No physical measurement is claimed.",
+  "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline and of the formal equivalence proof. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. No physical measurement is claimed.",
   "testbenches": [
     {
       "path": "verification/cross_check.py",
@@ -78,6 +78,27 @@
         "documented_argv": [
           "python3",
           "flow/run_prelayout.py"
+        ]
+      }
+    },
+    {
+      "path": "verification/formal/equiv_check.py",
+      "depends_on": [
+        "verification/formal/test_equiv_check.py",
+        "verification/formal/state-map.json",
+        "rtl/modexp.v",
+        "reuse.lock.json",
+        "flow/pdk.env"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/formal/test_equiv_check.py"
+        ],
+        "local_only": true,
+        "documented_argv": [
+          "python3",
+          "verification/formal/equiv_check.py"
         ]
       }
     }

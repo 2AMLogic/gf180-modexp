@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 40/40 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 48/48 attestation checks passed (klt signoff --attest)",
   "source": "signoff/item9-inventory.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 40,
-    "passed_count": 40,
+    "check_count": 48,
+    "passed_count": 48,
     "checks": [
       {
         "check": "present",
@@ -18,6 +18,13 @@
         "path": "verification/cross_check.py",
         "passed": true,
         "content_hash": "sha256:61ddafd8dbf6c10ffb2ea7f6e482413b8196a083f74fe8231bf4fddc559c4313"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/formal/equiv_check.py",
+        "passed": true,
+        "content_hash": "sha256:c65b2db14cb5eddfb65c9c61601a3e86f20affeda535a11537cb9dd4e4955db3"
       },
       {
         "check": "present",
@@ -71,6 +78,46 @@
         "path": "verification/cross_check_tb.py",
         "passed": true,
         "content_hash": "sha256:34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/formal/equiv_check.py",
+        "path": "flow/pdk.env",
+        "passed": true,
+        "content_hash": "sha256:ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/formal/equiv_check.py",
+        "path": "reuse.lock.json",
+        "passed": true,
+        "content_hash": "sha256:bac389f51fcf14fe544935ab112eb6ba203cee26ffb913558e382167207c69ad"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/formal/equiv_check.py",
+        "path": "rtl/modexp.v",
+        "passed": true,
+        "content_hash": "sha256:109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/formal/equiv_check.py",
+        "path": "verification/formal/state-map.json",
+        "passed": true,
+        "content_hash": "sha256:b7235791e1fedc16b796706d810ec5b5931b50c0f2dc968bad3bbd97096ebca2"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/formal/equiv_check.py",
+        "path": "verification/formal/test_equiv_check.py",
+        "passed": true,
+        "content_hash": "sha256:bb74fe0b582d65a2cd609f83e6fecc6a7588ae158183c944c42379751f410253"
       },
       {
         "check": "present",
@@ -256,6 +303,24 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "verification/formal/equiv_check.py",
+        "argv": [
+          "python3",
+          "verification/formal/test_equiv_check.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true,
+        "reproduces": "validates",
+        "documented_argv": [
+          "python3",
+          "verification/formal/equiv_check.py"
+        ]
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "verification/gate-level/netlist_check.py",
         "argv": [
           "python3",
@@ -302,6 +367,13 @@
         "role": "testbench",
         "testbench": "verification/cross_check.py",
         "declared": 4,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/formal/equiv_check.py",
+        "declared": 5,
         "passed": true
       },
       {
@@ -354,7 +426,7 @@
         "value": "0.10.9"
       }
     ],
-    "description": "Testbenches of the RTL checks and of the pre-layout synthesis baseline. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. No physical measurement is claimed."
+    "description": "Testbenches of the RTL checks, of the pre-layout synthesis baseline and of the formal equivalence proof. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. The equivalence proof needs Yosys and the PDK: its cold start here only tests the verdict logic, and documented_argv is the proof. No physical measurement is claimed."
   },
   "provenance": {
     "klt_version": "0.10.9",
@@ -368,7 +440,7 @@
         "path": "signoff/item9-inventory.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:fa66efdd3cb56b585dfbee1bce7abe48fbc448cc2178df6d90f9da56ff9ff8c9"
+      "content_hash": "sha256:ce99e41186eb413d03515ee7ec7973dc8852ef2099796f7d0438b2b507100427"
     }
   }
 }
