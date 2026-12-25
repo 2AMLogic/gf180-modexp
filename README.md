@@ -41,15 +41,16 @@ bit against Python's `pow` at widths 4, 6, 8 and 16, checks its interface, and
 shows that seeded faults are caught
 ([how to reproduce](verification/README.md)). The core has been synthesized on
 `gf180mcu_fd_sc_mcu9t5v0` and timed before layout at five 3.3 V corners
-([record](verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md)). Nothing has been laid out or taped out.
+([record](verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md)). It has been placed, routed and checked for DRC
+([record](verification/records/place-and-route/records/20261225-121815-f3160b0.md)), and the routed layout timed at the same corners (records in
+[`verification/records/signoff-sta/`](verification/records/signoff-sta/records/)). It is not signed off: LVS and supply checks are not done. Nothing has been taped out.
 
 **Not being built yet:**
 
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
-- **No place-and-route has run on GF180.** The only timing so far is a pre-layout
-  estimate with no wires and an ideal clock. The clock row below is a starting
-  point that issue #1 decides, not a result.
+- **No clock rate is ratified.** The clock row below is a proposal that issue #1
+  decides. The measured timing is in the records above.
 - **No side-channel protection.** Latency and switching activity may depend on
   the operands. The core must not be used with secret exponents without a
   separate review.

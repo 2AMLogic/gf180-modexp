@@ -10,6 +10,13 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-25
+
+- **PR #22**: Prove the mapped GF180 modexp netlist equivalent to the pinned RTL
+- **PR #23**: Place and route modexp at WIDTH=16; commit DRC-clean GDS, as-built netlist and SPEF
+- **Issue #19** (closed): Prove the mapped GF180 modexp netlist equivalent to the pinned RTL across the one-hot state recoding
+- **Issue #16** (closed): Place and route modexp at WIDTH=16 and commit a DRC-clean GDS, as-built netlist and SPEF
+
 ### 2026-12-24
 
 - **PR #7**: docs: add proposed target spec and port-scope decision record
