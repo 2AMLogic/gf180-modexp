@@ -66,3 +66,19 @@ jobs:
         run: npm run "$CHECK"
         env:
           CHECK: ${{ matrix.check }}
+
+  # The committed signoff tier report still follows from the files it binds.
+  # No PDK and no simulator: the simulations themselves run in `verification`.
+  signoff:
+    name: signoff drift
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install klt at its pin
+        run: ./scripts/setup-env.sh
+      - name: Drift check and its failing cases
+        run: npm run test:signoff

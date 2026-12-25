@@ -1,0 +1,70 @@
+{
+  "block": "modexp",
+  "kind": "digital",
+  "upstream_source": {
+    "repository": "https://github.com/2AMLogic/sky130-modexp",
+    "commit": "8945992fef55770a70f38409a4e9b43b18b9696c"
+  },
+  "specification": {
+    "path": "spec/target-spec.md",
+    "status": "proposed",
+    "ratified": false,
+    "ratification_issue": "#1",
+    "rows": {
+      "1": {
+        "parameter": "Operation",
+        "status": "proposed"
+      },
+      "2": {
+        "parameter": "Operand width (`WIDTH`)",
+        "status": "proposed"
+      },
+      "3": {
+        "parameter": "Correctness",
+        "status": "proposed"
+      },
+      "4": {
+        "parameter": "Interface",
+        "status": "proposed"
+      },
+      "5": {
+        "parameter": "Standard-cell library",
+        "status": "proposed"
+      },
+      "6": {
+        "parameter": "Supply",
+        "status": "proposed"
+      },
+      "7": {
+        "parameter": "Junction temperature",
+        "status": "proposed"
+      },
+      "8": {
+        "parameter": "Clock",
+        "status": "proposed; the number is provisional (\u00a75.1)"
+      },
+      "9": {
+        "parameter": "Physical signoff",
+        "status": "proposed"
+      },
+      "10": {
+        "parameter": "Area",
+        "status": "proposed"
+      }
+    }
+  },
+  "evidence": {
+    "1": {
+      "file": "signoff/envelopes/item1.json",
+      "content_hash": "sha256:1411391e055995bff00329ac67e986aee1e3799b4805c04fb3353e06947fb8ad"
+    },
+    "9": {
+      "file": "signoff/envelopes/item9.json",
+      "content_hash": "sha256:fa66efdd3cb56b585dfbee1bce7abe48fbc448cc2178df6d90f9da56ff9ff8c9"
+    },
+    "10": {
+      "file": "signoff/envelopes/item10.json",
+      "content_hash": "sha256:ea0bbeb9462f619c65f973d1401ed1da811072e07ab6ad229ae2a05d54085ad8"
+    }
+  }
+}

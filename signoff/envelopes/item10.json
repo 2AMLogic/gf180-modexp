@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 10,
+  "summary": "T1 item 10 (Repo hygiene): 8/8 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item10-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 8,
+    "passed_count": 8,
+    "checks": [
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": ".github/workflows/ci.yml",
+        "attest": "yaml",
+        "select": "jobs.signoff",
+        "hash_algorithm": "sha256-canonical-yaml-v1",
+        "passed": true,
+        "content_hash": "sha256:6206ceeaff02c5efba36d2bba6841643a79109db91be9efc93b06da45f5c9942",
+        "raw_content_hash": "sha256:491ecd8c9d802033377a58e4a2d0e8453089601b7dfae8921f4b6e526ddd79e1"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "LICENSE",
+        "passed": true,
+        "content_hash": "sha256:cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "README.md",
+        "passed": true,
+        "attest": "presence"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "flow/README.md",
+        "passed": true,
+        "attest": "presence"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "spec/target-spec.md",
+        "passed": true,
+        "attest": "presence"
+      },
+      {
+        "check": "present",
+        "role": "hygiene",
+        "path": "verification/README.md",
+        "passed": true,
+        "attest": "presence"
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "rtl-and-harness-pins",
+        "argv": [
+          "python3",
+          "verification/check_reuse_lock.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      },
+      {
+        "check": "command",
+        "role": "audit",
+        "name": "pin-check-fails-on-drift",
+        "argv": [
+          "python3",
+          "verification/test_check_reuse_lock.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true
+      }
+    ],
+    "description": "README, spec table and reproduction pages are attested as present, not by content, so routine documentation edits are not drift. The spec status is checked by signoff/check_signoff.py. CI is bound by the signoff job."
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "signoff/item10-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:ea0bbeb9462f619c65f973d1401ed1da811072e07ab6ad229ae2a05d54085ad8"
+    }
+  }
+}

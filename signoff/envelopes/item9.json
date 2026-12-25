@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 9,
+  "summary": "T1 item 9 (Testbenches shipped): 40/40 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item9-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 40,
+    "passed_count": 40,
+    "checks": [
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/cross_check.py",
+        "passed": true,
+        "content_hash": "sha256:61ddafd8dbf6c10ffb2ea7f6e482413b8196a083f74fe8231bf4fddc559c4313"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/gate-level/netlist_check.py",
+        "passed": true,
+        "content_hash": "sha256:70377fc7891bd42017bf80547a1cf4e4f500599e730a4d33984ec688e0820a0d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/interface_check.py",
+        "passed": true,
+        "content_hash": "sha256:3a6a2d6f88efce85d1460b7ad63809a4c9a2e760c45d09cdf74ce0267c4b0dff"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "verification/mutation_check.py",
+        "passed": true,
+        "content_hash": "sha256:0189c1db44a83109c8685fb91b92f6739fea645087bda6075417daf6432f3704"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/cross_check.py",
+        "path": "verification/_dut.py",
+        "passed": true,
+        "content_hash": "sha256:5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/cross_check.py",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/cross_check.py",
+        "path": "verification/cross_check_exhaustive_tb.py",
+        "passed": true,
+        "content_hash": "sha256:44ae786f7ee66aa287f0216a2b7d84f64844af6b5ac614479f9bf28413874c2a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/cross_check.py",
+        "path": "verification/cross_check_tb.py",
+        "passed": true,
+        "content_hash": "sha256:34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/pdk.env",
+        "passed": true,
+        "content_hash": "sha256:ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/run_prelayout.py",
+        "passed": true,
+        "content_hash": "sha256:88d7078a16b3c2851ffe8dfc392ce0fd281a9b3b9620fff2c2737e5fcd4947a3"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/sta-modexp-ports.json",
+        "passed": true,
+        "content_hash": "sha256:a0301714e9947ea428d6f3731504d017322b5438429a976e8cec5360d9f79807"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/sta-modexp-speed.json",
+        "passed": true,
+        "content_hash": "sha256:3694d3ab3ff21b336b70b9dcd834265a5c4ce679fe7746433f7071824cf1f7c9"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/sta-modexp.json",
+        "passed": true,
+        "content_hash": "sha256:dbfa3fcc8136927803a14c0a1e0da96f38536ba0ba8a58bdb9c010076581b13b"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/synthesize-modexp-speed.json",
+        "passed": true,
+        "content_hash": "sha256:f8b150ebfb70eea6fd321ebbdaaf09d0f139466c7df8231ede273c84a0cb514f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "flow/synthesize-modexp.json",
+        "passed": true,
+        "content_hash": "sha256:243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "verification/_dut.py",
+        "passed": true,
+        "content_hash": "sha256:5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "verification/cross_check_tb.py",
+        "passed": true,
+        "content_hash": "sha256:34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "path": "verification/gate-level/test_netlist_check.py",
+        "passed": true,
+        "content_hash": "sha256:ade5c4743f0010937138fa238e4fbcf9fa477cc94ca45f82a62b8066e1b0f15f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/interface_check.py",
+        "path": "verification/_dut.py",
+        "passed": true,
+        "content_hash": "sha256:5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/interface_check.py",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/interface_check.py",
+        "path": "verification/interface-mutants.json",
+        "passed": true,
+        "content_hash": "sha256:3a9c3b8541d34105736e4ca22185596b1780c414886b109b38e3eb7021563d4b"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/interface_check.py",
+        "path": "verification/request-modexp-interface.json",
+        "passed": true,
+        "content_hash": "sha256:f693d54a3c4f92f36c5c42e03bd44916fbd590d12ae8727dadb657d8ea0fb40e"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/interface_check.py",
+        "path": "verification/test_modexp_interface.py",
+        "passed": true,
+        "content_hash": "sha256:4c4a42bdf70f65cd4464d3f58cb1de28718ea5f59273d611e9827ea86b308f4f"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/mutation_check.py",
+        "path": "verification/_dut.py",
+        "passed": true,
+        "content_hash": "sha256:5d18ef3b38b7f27644d83d6f85000317d9ebe044ebdd7224c6881ffee57eb252"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/mutation_check.py",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/mutation_check.py",
+        "path": "verification/cross_check.py",
+        "passed": true,
+        "content_hash": "sha256:61ddafd8dbf6c10ffb2ea7f6e482413b8196a083f74fe8231bf4fddc559c4313"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/mutation_check.py",
+        "path": "verification/cross_check_exhaustive_tb.py",
+        "passed": true,
+        "content_hash": "sha256:44ae786f7ee66aa287f0216a2b7d84f64844af6b5ac614479f9bf28413874c2a"
+      },
+      {
+        "check": "present",
+        "role": "testbench_dependency",
+        "testbench": "verification/mutation_check.py",
+        "path": "verification/cross_check_tb.py",
+        "passed": true,
+        "content_hash": "sha256:34bb7a2b032eefd664a2e75c04ff88e457000e9391e6c6d1a55cffa5d59cea9e"
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/cross_check.py",
+        "argv": [
+          "python3",
+          "verification/cross_check.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "argv": [
+          "python3",
+          "verification/gate-level/test_netlist_check.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true,
+        "reproduces": "validates",
+        "documented_argv": [
+          "python3",
+          "flow/run_prelayout.py"
+        ]
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/interface_check.py",
+        "argv": [
+          "python3",
+          "verification/interface_check.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "verification/mutation_check.py",
+        "argv": [
+          "python3",
+          "verification/mutation_check.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/cross_check.py",
+        "declared": 4,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/gate-level/netlist_check.py",
+        "declared": 11,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/interface_check.py",
+        "declared": 5,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/mutation_check.py",
+        "declared": 5,
+        "passed": true
+      },
+      {
+        "check": "pin",
+        "role": "pdk",
+        "passed": true,
+        "value": {
+          "name": "gf180mcuD",
+          "revision": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tools",
+        "passed": true,
+        "value": {
+          "cocotb": "2.1.0",
+          "iverilog": "13.0",
+          "klt": "0.10.9",
+          "openroad": "26Q3-1510-g6cb3f2b704",
+          "yosys": "0.67+post"
+        }
+      },
+      {
+        "check": "pin",
+        "role": "tool_version",
+        "tool": "klt",
+        "passed": true,
+        "value": "0.10.9"
+      }
+    ],
+    "description": "Testbenches of the RTL checks and of the pre-layout synthesis baseline. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. No physical measurement is claimed."
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "path": {
+        "path": "signoff/item9-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:fa66efdd3cb56b585dfbee1bce7abe48fbc448cc2178df6d90f9da56ff9ff8c9"
+    }
+  }
+}

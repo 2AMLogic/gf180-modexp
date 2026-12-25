@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 10,
+  "description": "README, spec table and reproduction pages are attested as present, not by content, so routine documentation edits are not drift. The spec status is checked by signoff/check_signoff.py. CI is bound by the signoff job.",
+  "hygiene": [
+    "LICENSE",
+    {
+      "path": "README.md",
+      "attest": "presence"
+    },
+    {
+      "path": "spec/target-spec.md",
+      "attest": "presence"
+    },
+    {
+      "path": "verification/README.md",
+      "attest": "presence"
+    },
+    {
+      "path": "flow/README.md",
+      "attest": "presence"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "attest": "yaml",
+      "select": "jobs.signoff"
+    }
+  ],
+  "checks": [
+    {
+      "name": "rtl-and-harness-pins",
+      "argv": [
+        "python3",
+        "verification/check_reuse_lock.py"
+      ]
+    },
+    {
+      "name": "pin-check-fails-on-drift",
+      "argv": [
+        "python3",
+        "verification/test_check_reuse_lock.py"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 9,
+  "description": "Testbenches of the RTL checks and of the pre-layout synthesis baseline. The netlist and timing bench needs the gf180mcuD PDK, Yosys and OpenROAD: its cold start here only validates the netlist-check request, and documented_argv is the reproducing run. No physical measurement is claimed.",
+  "testbenches": [
+    {
+      "path": "verification/cross_check.py",
+      "depends_on": [
+        "verification/cross_check_tb.py",
+        "verification/cross_check_exhaustive_tb.py",
+        "verification/_dut.py",
+        "verification/_repo_utils.py"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/cross_check.py"
+        ],
+        "local_only": true
+      }
+    },
+    {
+      "path": "verification/interface_check.py",
+      "depends_on": [
+        "verification/test_modexp_interface.py",
+        "verification/request-modexp-interface.json",
+        "verification/interface-mutants.json",
+        "verification/_dut.py",
+        "verification/_repo_utils.py"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/interface_check.py"
+        ],
+        "local_only": true
+      }
+    },
+    {
+      "path": "verification/mutation_check.py",
+      "depends_on": [
+        "verification/cross_check.py",
+        "verification/cross_check_tb.py",
+        "verification/cross_check_exhaustive_tb.py",
+        "verification/_dut.py",
+        "verification/_repo_utils.py"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/mutation_check.py"
+        ],
+        "local_only": true
+      }
+    },
+    {
+      "path": "verification/gate-level/netlist_check.py",
+      "depends_on": [
+        "verification/gate-level/test_netlist_check.py",
+        "verification/cross_check_tb.py",
+        "verification/_dut.py",
+        "verification/_repo_utils.py",
+        "flow/run_prelayout.py",
+        "flow/pdk.env",
+        "flow/synthesize-modexp.json",
+        "flow/synthesize-modexp-speed.json",
+        "flow/sta-modexp.json",
+        "flow/sta-modexp-ports.json",
+        "flow/sta-modexp-speed.json"
+      ],
+      "cold_start": {
+        "argv": [
+          "python3",
+          "verification/gate-level/test_netlist_check.py"
+        ],
+        "local_only": true,
+        "documented_argv": [
+          "python3",
+          "flow/run_prelayout.py"
+        ]
+      }
+    }
+  ],
+  "pins": {
+    "pdk": {
+      "name": "gf180mcuD",
+      "revision": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "tools": {
+      "klt": "0.10.9",
+      "cocotb": "2.1.0",
+      "iverilog": "13.0",
+      "yosys": "0.67+post",
+      "openroad": "26Q3-1510-g6cb3f2b704"
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 1,
+  "summary": "T1 item 1 (Design sources): 7/7 attestation checks passed (klt signoff --attest)",
+  "source": "signoff/item1-inventory.json",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "inventory_schema_version": 1,
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 7,
+    "passed_count": 7,
+    "checks": [
+      {
+        "check": "present",
+        "role": "source",
+        "path": "flow/synthesize-modexp-speed.json",
+        "passed": true,
+        "content_hash": "sha256:f8b150ebfb70eea6fd321ebbdaaf09d0f139466c7df8231ede273c84a0cb514f"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "flow/synthesize-modexp.json",
+        "passed": true,
+        "content_hash": "sha256:243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372"
+      },
+      {
+        "check": "present",
+        "role": "source",
+        "path": "rtl/modexp.v",
+        "passed": true,
+        "content_hash": "sha256:109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-40ns.v",
+        "passed": true,
+        "content_hash": "sha256:3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6"
+      },
+      {
+        "check": "present",
+        "role": "derived",
+        "path": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-speed.v",
+        "passed": true,
+        "content_hash": "sha256:2efa81f11b0a08826e554c93e0d9b07b4498e5a97c9bdf0664eef8b01e2dd234"
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-40ns.v",
+        "generator": "klt synthesize flow/synthesize-modexp.json (flow/run_prelayout.py)",
+        "passed": true
+      },
+      {
+        "check": "recorded_hash",
+        "role": "freshness",
+        "target": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-speed.v",
+        "generator": "klt synthesize flow/synthesize-modexp-speed.json (flow/run_prelayout.py)",
+        "passed": true
+      }
+    ],
+    "description": "Pinned RTL and synthesis requests, with the two pre-layout netlists of synthesis-baseline record 20261223-082806-7495a2d. Freshness is by recorded digests; synthesis is not re-run. No layout exists."
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "paths": [
+        {
+          "path": {
+            "path": "flow/synthesize-modexp-speed.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:f8b150ebfb70eea6fd321ebbdaaf09d0f139466c7df8231ede273c84a0cb514f"
+        },
+        {
+          "path": {
+            "path": "flow/synthesize-modexp.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372"
+        },
+        {
+          "path": {
+            "path": "rtl/modexp.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+        },
+        {
+          "path": {
+            "path": "signoff/item1-inventory.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:c7d04364f0756498b023ee4253575b2938b41a06cd137df763a768b53eafdda8"
+        },
+        {
+          "path": {
+            "path": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-40ns.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6"
+        },
+        {
+          "path": {
+            "path": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-speed.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:2efa81f11b0a08826e554c93e0d9b07b4498e5a97c9bdf0664eef8b01e2dd234"
+        }
+      ],
+      "content_hash": "sha256:1411391e055995bff00329ac67e986aee1e3799b4805c04fb3353e06947fb8ad"
+    }
+  }
+}
