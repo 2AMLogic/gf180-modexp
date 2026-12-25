@@ -88,6 +88,15 @@ the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` ch
 that, and with klt installed also hands the block to klt's own validator
 (`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
 
+## Signoff-timing extraction
+
+`test_signoff_sta.py` tests `flow/signoff_sta.py`, which reads a `klt sta` response
+of the routed layout, on a small made-up response: a negative input-port hold slack
+with a passing register-to-register result, setup and hold misses, and responses
+that must be rejected (`npm run test:signoff-sta`, part of `check:ci`). It needs no
+PDK and says nothing about the layout; the real run is
+[`flow/run_signoff_sta.py`](../flow/README.md#signoff-timing).
+
 ## Interface-contract regression
 
 `interface_check.py` runs `test_modexp_interface.py`, which samples the ports in
@@ -193,6 +202,7 @@ it and says why.
 | `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 | `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
+| `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.
