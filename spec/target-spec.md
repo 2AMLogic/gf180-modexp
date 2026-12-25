@@ -70,7 +70,7 @@ temperature.
 | 1 | Bit-exact check (§6): cocotb + Icarus against Python `pow` | Pinned `rtl/modexp.v`, `WIDTH=16` | none | 0 mismatches on every vector of the stimulus set |
 | 2 | Bit-exact check and interface check (§6, §3.6) | The pinned RTL at `WIDTH` 16, 8, 6 and 4 | none | Both checks pass at each of the four widths |
 | 3 | Bit-exact check in CI (§6) | The pinned RTL at the four widths, and the seeded mutants | none | 0 mismatches at every width; every seeded mutant that is not proven equivalent fails the check |
-| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause. For R4, `klt sta` in the signoff run (§5.2) | The pinned RTL at the four widths. For R4, the routed `DEF` with extracted `SPEF`, `WIDTH=16` | none; for R4 the five views | Every clause's test passes at every width. R4: at each view, the removal and recovery checks on `rst_n` are both reported and the two windows of §5.4 add up to less than the clock period of the run |
+| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause. For R4, `klt sta` in the signoff run (§5.2) | The pinned RTL at the four widths. For R4, the routed `DEF` with extracted `SPEF`, `WIDTH=16` | none; for R4 the five views | Every clause's test passes at every width. R4: the removal and recovery checks on `rst_n` are both reported at each view, and the largest removal window of §5.4 over the five views plus the largest recovery window over the five views is less than the clock period of the run |
 | 5 | The library named in each flow response (`klt synthesize`, `klt sta`, `klt place-and-route`) | Every request in `flow/` | — | Every response names this library |
 | 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
 | 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
@@ -182,10 +182,12 @@ the signoff run.
 - **Tool**: `klt sta` with per-port path reporting on `rst_n`.
 - **Input**: as §5.2, `WIDTH=16`.
 - **Corners**: the five views.
-- **Pass condition**: at each view, a removal check and a recovery check on
-  `rst_n` are both reported, and the removal window plus the recovery window
-  of §5.4 is less than the clock period of the run. A release instant that
-  meets both then exists. A missing check fails the row.
+- **Pass condition**: a removal check and a recovery check on `rst_n` are
+  both reported at each view, and the largest removal window of §5.4 over the
+  five views plus the largest recovery window over the five views is less
+  than the clock period of the run. A release instant that meets both at all
+  five views then exists. The two maxima may come from different views. A
+  missing check fails the row.
 
 ### 3.4 Latency
 
@@ -401,8 +403,10 @@ and does not stand in for any of these. The signoff run also yields six
 numbers per view.
 They are the contract an integrator designs to, and no value is required of
 them by row 8: that row passes when they are recorded for all five views.
-Row 4 (R4, §3.3) does require that the removal and recovery windows leave
-room for a release. All six include the uncertainty and derate of §5.2.
+Row 4 (R4, §3.3) does require that the largest removal window over the five
+views plus the largest recovery window over the five views is less than the
+clock period of the run, which leaves room for one release instant that
+meets both at all five views. All six include the uncertainty and derate of §5.2.
 
 | Quantity | Ports | Meaning for the caller | Read from the signoff response |
 |---|---|---|---|
