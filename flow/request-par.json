@@ -1,7 +1,7 @@
 {
   "schema": "klt.place_and_route.request/1",
   "engine": "openroad",
-  "netlist": ".klt/synthesize/modexp_synth_tied.v",
+  "netlist": "build/prelayout/synth-40ns/modexp_synth.v",
   "hdl_toplevel": "modexp",
   "pdk": { "cell_library": "gf180mcu_fd_sc_mcu9t5v0", "corner": "tt_025C_3v30" },
   "floorplan": {
@@ -25,5 +25,9 @@
     "clock_period_ns": 40
   },
   "seed": 1,
-  "target_stage": "route"
+  "target_stage": "route",
+  "post_route_spef": true,
+  "outputs": {
+    "dir": "build/par/run"
+  }
 }

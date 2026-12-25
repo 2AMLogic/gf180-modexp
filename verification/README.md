@@ -159,6 +159,7 @@ it and says why.
 | Kind | What it holds |
 |---|---|
 | `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
+| `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.

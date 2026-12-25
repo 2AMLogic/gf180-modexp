@@ -46,6 +46,22 @@ other than the commit in `layout/toolchain.json`.
 - **These are estimates before layout.** They have no wire load and an ideal
   clock.
 
+## Place and route, and DRC
+
+```bash
+./scripts/setup-env.sh     # once, as above
+python3 flow/run_par.py    # about five minutes
+```
+
+`run_par.py` writes the `40ns` netlist with `synthesize-modexp.json`, routes it
+with `request-par.json` and runs `klt drc --deck gf180mcu` on the routed GDS. It
+needs the PDK, Yosys, OpenROAD and Icarus listed above. It checks the netlist
+before and after place-and-route bit for bit against `pow`, and runs the same
+DRC command on a copy of the GDS with one Metal1 spacing violation drawn in,
+which has to be reported. The GDS, DEF, as-built Verilog, SPEF and reports land
+in `flow/build/par/evidence/`, which git ignores. Recorded results are in
+[`verification/records/place-and-route/`](../verification/records/place-and-route/).
+
 ## Structural power delivery (T1 item 11)
 
 **Every `klt place-and-route` request in this directory carries a `power`
@@ -84,8 +100,8 @@ Its `power` block takes the grid from the pinned `klt`:
 gate 3 reads. `klt` echoes the expansion in its response: `power.straps[]`
 gives each strap's layer and spacing, and `power.connects[]` the via tuning.
 Strap width, pitch and offset are not in the response. They are in the
-`add_pdn_stripe` lines of `.klt/place-and-route/pnr_modexp_floorplan.tcl`,
-which the run writes next to the request. A `klt` pin bump can change the
+`add_pdn_stripe` lines of `flow/build/par/run/pnr_modexp_floorplan.tcl`,
+which the run writes; `run_par.py` keeps a copy with the evidence. A `klt` pin bump can change the
 preset, so compare those lines after one.
 
 A block that needs its own via tuning can set `power.connects` next to the
@@ -94,8 +110,8 @@ klayout-tools
 [measured that setting as DRC-dirty](https://github.com/2AMLogic/klayout-tools/blob/af4268097dde4c1abbd3bc862dd3fa95b6c5e952/docs/cli/place-and-route.md#split-cut-pitch-and-deck-checks-issue-9239)
 on this library.
 
-The netlist path, top-level module, utilization, IO layers and clock period
-are starting values for `modexp` at 3.3 V; none has been run yet. Gates 2
+The utilization, IO layers, clock period and power preset are the starting
+values, unchanged by the first routed run. Gates 2
 and 3 still need their own requests — a `klt lvs` request with
 `reference.form: "gate-level-verilog"` and `options.power_connectivity`,
 and a `klt erc` supply spec — once there is a routed layout to check.

@@ -71,13 +71,20 @@
     "Two `klt sta` runs in one directory overwrite each other's scripts at",
     "this commit and report wrong slacks without an error, so the script",
     "gives each run its own directory. 2AMLogic/klayout-tools#10347 fixes",
-    "that and is newer than the pin."
+    "that and is newer than the pin.",
+    "",
+    "Issue #16 (2026-12-25): `place-and-route` added to",
+    "klt_required_commands. The pin does not move. flow/run_par.py ran",
+    "`klt place-and-route` and `klt drc --deck gf180mcu` on it, the first",
+    "`klt drc` run on this pin. The results are in",
+    "verification/records/place-and-route/."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
   "klt_required_commands": [
     "drc",
     "synthesize",
-    "sta"
+    "sta",
+    "place-and-route"
   ],
   "klt_last_verified_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
   "klayout_package_min": "klayout>=0.30"
