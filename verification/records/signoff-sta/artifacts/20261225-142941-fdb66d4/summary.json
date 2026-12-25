@@ -1,0 +1,38 @@
+{
+  "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "openroad": "26Q3-1510-g6cb3f2b704",
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "flow/sta-signoff.json": "7116b2a63373c91aa2ac2dce7adf8be130b070ba84caa57671fa56fcd4ea2195"
+  },
+  "registers": 130,
+  "problems": [],
+  "misses": [],
+  "control_period": {
+    "period_ns": 5.0,
+    "setup_violation_count": {
+      "tt_025C_3v30": 75,
+      "ss_125C_3v00": 128,
+      "ss_n40C_3v00": 94,
+      "ff_125C_3v60": 42,
+      "ff_n40C_3v60": 18
+    }
+  },
+  "control_no_spef": [
+    "tt_025C_3v30: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ss_125C_3v00: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ss_n40C_3v00: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ff_125C_3v60: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ff_n40C_3v60: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)"
+  ],
+  "clock_only_hold_slack_ns": {
+    "tt_025C_3v30": 0.92178,
+    "ss_125C_3v00": 1.83844,
+    "ss_n40C_3v00": 1.27984,
+    "ff_125C_3v60": 0.74911,
+    "ff_n40C_3v60": 0.53204
+  }
+}
