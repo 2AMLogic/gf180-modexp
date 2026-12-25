@@ -126,7 +126,7 @@ Yosys, OpenROAD or Icarus. It runs these two commands on the committed GDS:
 
 ```bash
 klt lvs <layout/lvs-request.json, with $PDK_ROOT and $PDK filled in>
-klt erc <modexp.gds> layout/erc-supply.json --top modexp --deck gf180mcu --findings-only
+klt erc <modexp.gds> layout/erc-supply.json --top modexp --deck gf180mcu --findings-only --compact
 ```
 
 `klt erc` exits 4 on a clean run here, because `--findings-only` leaves the

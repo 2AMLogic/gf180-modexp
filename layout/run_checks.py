@@ -82,7 +82,7 @@ def run_lvs(klt: str, name: str, gds: Path | None = None) -> tuple[int, dict]:
 
 def run_erc(klt: str, name: str, gds: Path, spec: Path = LAYOUT / "erc-supply.json") -> tuple[int, dict]:
     args = ["erc", str(gds.relative_to(ROOT)), str(spec.relative_to(ROOT)), "--top", "modexp",
-            "--deck", "gf180mcu", "--findings-only"]
+            "--deck", "gf180mcu", "--findings-only", "--compact"]
     return klt_json(klt, args, EVIDENCE / f"{name}.json")
 
 
