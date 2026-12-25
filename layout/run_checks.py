@@ -210,6 +210,15 @@ def controls_run(klt: str) -> dict:
             lambda out: controls.remove_tap_contacts(gds, out, implant, band),
             {("erc.missing_tie", net)},
         )
+    # The n-well scratch GDS with `through` taken out of the ties: klt then joins
+    # tap and Metal1 by overlap and does not see the missing contacts.
+    loose = json.loads((LAYOUT / "erc-supply.json").read_text())
+    for tie in loose["ties"]:
+        del tie["through"]
+    loose_path = BUILD / "controls" / "erc-supply-no-through.json"
+    loose_path.write_text(json.dumps(loose, indent=1) + "\n")
+    erc_control("erc-control-nwell-tap-contacts-no-through", None, set(),
+                scratch("erc-control-nwell-tap-contacts"), loose_path)
     return results
 
 
