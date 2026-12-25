@@ -7,7 +7,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-24T10:30:37Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T06:30:39Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -25,12 +25,14 @@ _None._
 `loom:important`; taken before unlabelled work.
 
 - **#1**: Ratify the target specification: bring it up to date and take one head through review
+- **#16**: Place and route modexp at WIDTH=16 and commit a DRC-clean GDS, as-built netlist and SPEF
 
 ## Ready
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-_None._
+- **#16**: Place and route modexp at WIDTH=16 and commit a DRC-clean GDS, as-built netlist and SPEF
+- **#19**: Prove the mapped GF180 modexp netlist equivalent to the pinned RTL across the one-hot state recoding
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -61,6 +63,11 @@ PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-me
 Issues carrying `loom:curated`.
 
 - **#1**: Ratify the target specification: bring it up to date and take one head through review *(curated)*
+- **#16**: Place and route modexp at WIDTH=16 and commit a DRC-clean GDS, as-built netlist and SPEF *(curated)*
+- **#17**: Check the routed modexp layout with power-aware LVS and a klt erc supply specification *(curated)* *(held)*
+- **#18**: Time the routed modexp layout at five views and record the six port-timing numbers *(curated)* *(held)*
+- **#19**: Prove the mapped GF180 modexp netlist equivalent to the pinned RTL across the one-hot state recoding *(curated)*
+- **#20**: Add a block manifest and a graded klt signoff baseline for modexp, with an offline drift check *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -76,13 +83,13 @@ _None._
 |------|-------|
 | Operator merge-risk holds | 1 |
 | Very important | 0 |
-| Important | 1 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| Important | 2 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 2 |
 | In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 1 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 1 |
-| Curated | 1 |
+| Curated | 6 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
