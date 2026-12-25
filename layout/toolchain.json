@@ -77,14 +77,22 @@
     "klt_required_commands. The pin does not move. flow/run_par.py ran",
     "`klt place-and-route` and `klt drc --deck gf180mcu` on it, the first",
     "`klt drc` run on this pin. The results are in",
-    "verification/records/place-and-route/."
+    "verification/records/place-and-route/.",
+    "",
+    "Issue #17 (2026-12-25): `lvs` and `erc` added to",
+    "klt_required_commands. The pin does not move. layout/run_checks.py ran",
+    "both on it, on the routed GDS of the first place-and-route record. The",
+    "results are in verification/records/lvs-supply/. `klt extract` is not",
+    "listed: nothing calls it, `klt lvs` extracts the GDS itself."
   ],
   "klt_install": "git+https://github.com/2AMLogic/klayout-tools@af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
   "klt_required_commands": [
     "drc",
     "synthesize",
     "sta",
-    "place-and-route"
+    "place-and-route",
+    "lvs",
+    "erc"
   ],
   "klt_last_verified_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
   "klayout_package_min": "klayout>=0.30"

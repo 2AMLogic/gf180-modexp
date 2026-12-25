@@ -201,6 +201,7 @@ it and says why.
 | `formal-equivalence` | The proof of the mapped netlist against the RTL, from `formal/equiv_check.py` |
 | `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
+| `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
 | `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
 
 The CI checks on this page have no records. They are gates that run again on every
