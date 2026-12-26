@@ -53,16 +53,23 @@ jobs:
           - test:netlist-check
           - test:formal-check
           - test:signoff-sta
+        include:
+          - check: test:formal-check
+            python-only: true
+          - check: test:signoff-sta
+            python-only: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
       - name: Install Icarus Verilog
+        if: ${{ !matrix.python-only }}
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends iverilog
       - name: Install klt and cocotb at their pins
+        if: ${{ !matrix.python-only }}
         run: ./scripts/setup-env.sh
       - name: npm run ${{ matrix.check }}
         run: npm run "$CHECK"
