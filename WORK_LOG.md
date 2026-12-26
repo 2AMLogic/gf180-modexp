@@ -10,8 +10,19 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-26
+
+- **PR #30**: ci: skip simulator setup for the Python-only verification rows
+- **Issue #29** (closed): Skip simulator setup for Python-only CI checks
+
 ### 2026-12-25
 
+- **PR #24**: feat: add block manifest and graded klt signoff baseline with offline drift check
+- **PR #27**: Check the routed modexp layout with power-aware LVS and a klt erc supply spec
+- **PR #25**: Time the routed modexp layout at five views and record the port-timing numbers
+- **Issue #20** (closed): Add a block manifest and a graded klt signoff baseline for modexp, with an offline drift check
+- **Issue #17** (closed): Check the routed modexp layout with power-aware LVS and a klt erc supply specification
+- **Issue #18** (closed): Time the routed modexp layout at five views and record the six port-timing numbers
 - **PR #22**: Prove the mapped GF180 modexp netlist equivalent to the pinned RTL
 - **PR #23**: Place and route modexp at WIDTH=16; commit DRC-clean GDS, as-built netlist and SPEF
 - **Issue #19** (closed): Prove the mapped GF180 modexp netlist equivalent to the pinned RTL across the one-hot state recoding
