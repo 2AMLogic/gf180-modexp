@@ -1,0 +1,622 @@
+{
+  "place_and_route_record": "20261225-121815-f3160b0",
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.gds": "c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "layout/lvs-request.json": "e2700c55d36dd196202576f47fbbae725bc81649f438d43bec2fb9a3bdecb36e",
+    "layout/erc-supply.json": "f3e1fe6eee5573efd1e9c2347dbb1eb612280e6bb241c4ba18a7b9b9b6830fe8",
+    "layout/make_supply_spec.py": "a00cd5c2f848a5c8361807e646d64bc811c04830e7b68a0634f86000e7130a7e",
+    "layout/controls.py": "b4e7b05a5b465799d6b82d63b404bc9f02da92cbeb59289d6119e3f104a7ff82",
+    "layout/run_checks.py": "fddb282cd18038c05104b4f40c6bcf1055ecfc806cc0ace0009b9af7ca38d266",
+    "layout/toolchain.json": "a8ef495ccc986fc5f26473b3c204f4f40cf36647880e0c3b6fd3d77cf74914db"
+  },
+  "lvs": {
+    "exit_code": 0,
+    "status": "match",
+    "error_count": 0,
+    "power_status": "match",
+    "instance_count": 3462,
+    "expected_nets": {
+      "VDD": "VDD",
+      "VNW": "VDD",
+      "VPW": "VSS",
+      "VSS": "VSS"
+    },
+    "excluded_pins": [],
+    "unchecked_expected_pins": [],
+    "findings": [],
+    "layout_sha256": "c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+    "reference_sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+  },
+  "erc": {
+    "exit_code": 4,
+    "erc_status": "clean",
+    "findings": [],
+    "finding_count": 0,
+    "islands": {
+      "VDD": 1,
+      "VSS": 1
+    },
+    "ties_checked": [
+      "erc.missing_tie:[\"nwell_tie\"]",
+      "erc.missing_tie:[\"substrate_tie\"]"
+    ],
+    "skipped": [],
+    "inapplicable": [],
+    "unknown": [],
+    "layout_sha256": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec"
+  },
+  "controls": {
+    "lvs-control-no-taps-3-rows": {
+      "fault": {
+        "rows": [
+          19,
+          20,
+          21
+        ],
+        "instances_swapped_for_fill_2": 33
+      },
+      "read": {
+        "exit_code": 0,
+        "status": "match",
+        "error_count": 0,
+        "power_status": "mismatch",
+        "instance_count": 3462,
+        "expected_nets": {
+          "VDD": "VDD",
+          "VNW": "VDD",
+          "VPW": "VSS",
+          "VSS": "VSS"
+        },
+        "excluded_pins": [],
+        "unchecked_expected_pins": [],
+        "findings": [
+          {
+            "rule": "power.unexpected_pin_net",
+            "pin": "VNW",
+            "nets": [
+              {
+                "net": "$1739",
+                "instance_count": 138
+              }
+            ]
+          }
+        ],
+        "layout_sha256": "064281ca843cf006edb7f8d7f12732e46561a55b55483d3c6e62f2377518c08c",
+        "reference_sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      "caught": true
+    },
+    "lvs-control-no-taps": {
+      "fault": {
+        "rows": [],
+        "instances_swapped_for_fill_2": 612
+      },
+      "read": {
+        "exit_code": 0,
+        "status": "match",
+        "error_count": 0,
+        "power_status": "mismatch",
+        "instance_count": 3462,
+        "expected_nets": {
+          "VDD": "VDD",
+          "VNW": "VDD",
+          "VPW": "VSS",
+          "VSS": "VSS"
+        },
+        "excluded_pins": [],
+        "unchecked_expected_pins": [],
+        "findings": [
+          {
+            "rule": "power.unexpected_pin_net",
+            "pin": "VNW",
+            "nets": [
+              {
+                "net": "$1068",
+                "instance_count": 144
+              },
+              {
+                "net": "$1196",
+                "instance_count": 162
+              },
+              {
+                "net": "$1337",
+                "instance_count": 151
+              },
+              {
+                "net": "$1490",
+                "instance_count": 147
+              },
+              {
+                "net": "$1628",
+                "instance_count": 143
+              },
+              {
+                "net": "$1749",
+                "instance_count": 138
+              },
+              {
+                "net": "$179",
+                "instance_count": 132
+              },
+              {
+                "net": "$1876",
+                "instance_count": 158
+              },
+              {
+                "net": "$1994",
+                "instance_count": 150
+              },
+              {
+                "net": "$2143",
+                "instance_count": 151
+              },
+              {
+                "net": "$2253",
+                "instance_count": 149
+              },
+              {
+                "net": "$2362",
+                "instance_count": 155
+              },
+              {
+                "net": "$2475",
+                "instance_count": 135
+              },
+              {
+                "net": "$2559",
+                "instance_count": 125
+              },
+              {
+                "net": "$2624",
+                "instance_count": 130
+              },
+              {
+                "net": "$2666",
+                "instance_count": 135
+              },
+              {
+                "net": "$2700",
+                "instance_count": 115
+              },
+              {
+                "net": "$2717",
+                "instance_count": 92
+              },
+              {
+                "net": "$2718",
+                "instance_count": 80
+              },
+              {
+                "net": "$2719",
+                "instance_count": 80
+              },
+              {
+                "net": "$2720",
+                "instance_count": 80
+              },
+              {
+                "net": "$2721",
+                "instance_count": 80
+              },
+              {
+                "net": "$2722",
+                "instance_count": 98
+              },
+              {
+                "net": "$380",
+                "instance_count": 107
+              },
+              {
+                "net": "$564",
+                "instance_count": 133
+              },
+              {
+                "net": "$746",
+                "instance_count": 138
+              },
+              {
+                "net": "$896",
+                "instance_count": 154
+              }
+            ]
+          },
+          {
+            "rule": "power.unexpected_pin_net",
+            "pin": "VPW",
+            "nets": [
+              {
+                "net": "vsubs",
+                "instance_count": 4045
+              }
+            ]
+          }
+        ],
+        "layout_sha256": "422948b131059b74107a0cda33af1eef99c6733adf5f35e568b492ec4b2c8201",
+        "reference_sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      "caught": true
+    },
+    "lvs-control-rail-floating": {
+      "fault": {
+        "rail_y_um": 100.8,
+        "via_arrays_deleted": 6
+      },
+      "read": {
+        "exit_code": 0,
+        "status": "match",
+        "error_count": 0,
+        "power_status": "mismatch",
+        "instance_count": 3462,
+        "expected_nets": {
+          "VDD": "VDD",
+          "VNW": "VDD",
+          "VPW": "VSS",
+          "VSS": "VSS"
+        },
+        "excluded_pins": [],
+        "unchecked_expected_pins": [],
+        "findings": [
+          {
+            "rule": "power.unexpected_pin_net",
+            "pin": "VDD",
+            "nets": [
+              {
+                "net": "$1539",
+                "instance_count": 143
+              }
+            ]
+          },
+          {
+            "rule": "power.unexpected_pin_net",
+            "pin": "VNW",
+            "nets": [
+              {
+                "net": "$1539",
+                "instance_count": 121
+              }
+            ]
+          }
+        ],
+        "layout_sha256": "db79eeb2f060a796abdb178d9c74f41de24a0b931ab1b7d789c28fc1b50a04b0",
+        "reference_sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      "caught": true
+    },
+    "erc-control-severed-rail": {
+      "fault": {
+        "layer": "34/0",
+        "cut_boxes_um": [
+          [
+            180,
+            99.85,
+            181,
+            101.75
+          ],
+          [
+            190,
+            99.85,
+            191,
+            101.75
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "erc.missing_conductor",
+          "VDD"
+        ],
+        [
+          "erc.unconnected_net",
+          "VDD"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.missing_conductor",
+            "VDD"
+          ],
+          [
+            "erc.unconnected_net",
+            "VDD"
+          ]
+        ],
+        "finding_count": 3,
+        "islands": {
+          "VDD": 2,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:d770cb7624dd497ebaf95b872aed54c51ed0d70e3faee90d5bba9a61325cdb46"
+      },
+      "caught": true
+    },
+    "erc-control-severed-strap": {
+      "fault": {
+        "layer": "46/0",
+        "cut_boxes_um": [
+          [
+            119,
+            102,
+            124,
+            103
+          ],
+          [
+            119,
+            106,
+            124,
+            107
+          ]
+        ]
+      },
+      "expected": [
+        [
+          "erc.missing_conductor",
+          "VDD"
+        ],
+        [
+          "erc.unreachable_conductor",
+          "VDD"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.missing_conductor",
+            "VDD"
+          ],
+          [
+            "erc.unreachable_conductor",
+            "VDD"
+          ]
+        ],
+        "finding_count": 3,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:406baac44510bf1ab37f4f53f389a855be7dc875fbcb75115b1aa5e5e59b3d0c"
+      },
+      "caught": true
+    },
+    "erc-control-severed-strap-no-boxes": {
+      "fault": null,
+      "expected": [],
+      "read": {
+        "exit_code": 4,
+        "erc_status": "clean",
+        "findings": [],
+        "finding_count": 0,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:406baac44510bf1ab37f4f53f389a855be7dc875fbcb75115b1aa5e5e59b3d0c"
+      },
+      "caught": true
+    },
+    "erc-control-supply-short": {
+      "fault": {
+        "layer": "34/0",
+        "drawn_box_um": [
+          180,
+          100.8,
+          181,
+          105.84
+        ]
+      },
+      "expected": [
+        [
+          "erc.supply_short",
+          "VDD"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.supply_short",
+            "VDD"
+          ]
+        ],
+        "finding_count": 1,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:aa9b774b7570346d5051bed45daf8d036bf5d69952d5fee7db10ac9b106a8466"
+      },
+      "caught": true
+    },
+    "erc-control-no-taps": {
+      "fault": {
+        "rows": [
+          19,
+          20,
+          21
+        ],
+        "instances_swapped_for_fill_2": 33
+      },
+      "expected": [
+        [
+          "erc.missing_tie",
+          "VDD"
+        ],
+        [
+          "erc.missing_tie",
+          "VSS"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.missing_tie",
+            "VDD"
+          ],
+          [
+            "erc.missing_tie",
+            "VSS"
+          ]
+        ],
+        "finding_count": 2,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:6ca291f1c3bb40e6dbb47b2f6a0284aa4738f3d534b328f220a4162231ec825c"
+      },
+      "caught": true
+    },
+    "erc-control-nwell-tap-contacts": {
+      "fault": {
+        "band_um": [
+          0,
+          96,
+          283,
+          106
+        ],
+        "contacts_deleted": 62
+      },
+      "expected": [
+        [
+          "erc.missing_tie",
+          "VDD"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.missing_tie",
+            "VDD"
+          ]
+        ],
+        "finding_count": 1,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:f991bef39a126e84002f83666ef3aab59bb43dbb0f49b0387e994eed12099447"
+      },
+      "caught": true
+    },
+    "erc-control-substrate-tap-contacts": {
+      "fault": {
+        "band_um": [
+          0,
+          101,
+          283,
+          111
+        ],
+        "contacts_deleted": 62
+      },
+      "expected": [
+        [
+          "erc.missing_tie",
+          "VSS"
+        ]
+      ],
+      "read": {
+        "exit_code": 3,
+        "erc_status": "violations",
+        "findings": [
+          [
+            "erc.missing_tie",
+            "VSS"
+          ]
+        ],
+        "finding_count": 1,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:60159e4ef5ee9dce1d6729bc2b3d404a0068176279116959a5dd0e01abcb4ab8"
+      },
+      "caught": true
+    },
+    "erc-control-nwell-tap-contacts-no-through": {
+      "fault": null,
+      "expected": [],
+      "read": {
+        "exit_code": 4,
+        "erc_status": "clean",
+        "findings": [],
+        "finding_count": 0,
+        "islands": {
+          "VDD": 1,
+          "VSS": 1
+        },
+        "ties_checked": [
+          "erc.missing_tie:[\"nwell_tie\"]",
+          "erc.missing_tie:[\"substrate_tie\"]"
+        ],
+        "skipped": [],
+        "inapplicable": [],
+        "unknown": [],
+        "layout_sha256": "sha256:f991bef39a126e84002f83666ef3aab59bb43dbb0f49b0387e994eed12099447"
+      },
+      "caught": true
+    }
+  },
+  "problems": []
+}

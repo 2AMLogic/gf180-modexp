@@ -7,12 +7,12 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-24T02:19:40Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T14:30:48Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-_None._
+- **#14**: docs: bring the target spec up to date and partially ratify it *(held: champion ratification hold)*
 
 ## Very Important
 
@@ -24,7 +24,8 @@ _None._
 
 `loom:important`; taken before unlabelled work.
 
-- **#1**: Draft the target specification: supply, corner matrix and clock for the GF180 port
+- **#1**: Ratify the target specification: bring it up to date and take one head through review
+- **#17**: Check the routed modexp layout with power-aware LVS and a klt erc supply specification
 
 ## Ready
 
@@ -42,25 +43,30 @@ _None._
 
 Issues currently being built (`loom:building`).
 
-_None._
+- **#1**: Ratify the target specification: bring it up to date and take one head through review
+- **#18**: Time the routed modexp layout at five views and record the six port-timing numbers
+- **#20**: Add a block manifest and a graded klt signoff baseline for modexp, with an offline drift check
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-_None._
+- **#24**: feat: add block manifest and graded klt signoff baseline with offline drift check
 
 ## Approved (Awaiting Merge)
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-_None._
+- **#14**: docs: bring the target spec up to date and partially ratify it — closes #1 *(held: champion ratification hold)*
 
 ## Proposed
 
 Issues carrying `loom:curated`.
 
-- **#1**: Draft the target specification: supply, corner matrix and clock for the GF180 port *(curated)*
+- **#1**: Ratify the target specification: bring it up to date and take one head through review *(curated)*
+- **#17**: Check the routed modexp layout with power-aware LVS and a klt erc supply specification *(curated)*
+- **#18**: Time the routed modexp layout at five views and record the six port-timing numbers *(curated)*
+- **#20**: Add a block manifest and a graded klt signoff baseline for modexp, with an offline drift check *(curated)*
 
 ## Proposed (Architect / Hermit)
 
@@ -74,15 +80,15 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 0 |
+| Operator merge-risk holds | 1 |
 | Very important | 0 |
-| Important | 1 |
+| Important | 2 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 0 |
+| In Progress (`loom:building`) | 3 |
 | Held, no other bucket | 1 |
-| PRs awaiting review | 0 |
-| Approved PRs awaiting merge | 0 |
-| Curated | 1 |
+| PRs awaiting review | 1 |
+| Approved PRs awaiting merge | 1 |
+| Curated | 4 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->

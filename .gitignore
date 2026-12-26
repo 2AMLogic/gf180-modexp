@@ -7,6 +7,7 @@ __pycache__/
 
 # synthesis / P&R scratch
 flow/build/
+layout/build/
 .klt/
 # local klt install, created by the setup script
 .venv/

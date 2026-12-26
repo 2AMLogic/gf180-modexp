@@ -29,6 +29,7 @@ one also runs directly:
 | `npm run test` | `python3 verification/cross_check.py` | 2000/2000 match, 500 at each of `WIDTH` 4, 6, 8 and 16 |
 | `npm run test:interface` | `python3 verification/interface_check.py` | 10 tests pass at the default `WIDTH` and at 4, 6, 8 and 16 |
 | `npm run test:interface:mutants` | `python3 verification/interface_check.py --mutants` | 14 of 14 mutants killed, each by the test it names |
+| `npm run test:signoff` | `python3 signoff/check_signoff.py`, then `python3 signoff/test_check_signoff.py` | The signoff record reproduces; the self-test passes ([what it checks](../signoff/README.md)) |
 | `npm run test:mutation` | `python3 verification/mutation_check.py` | 11 mutants: 10 killed, 1 documented equivalent, 0 survived |
 
 Every script exits 0 only on the expected result. These results were obtained
@@ -87,6 +88,15 @@ The request names the PDK install `$PDK_ROOT` points to, so klt does not stop wh
 the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` checks
 that, and with klt installed also hands the block to klt's own validator
 (`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
+
+## Signoff-timing extraction
+
+`test_signoff_sta.py` tests `flow/signoff_sta.py`, which reads a `klt sta` response
+of the routed layout, on a small made-up response: a negative input-port hold slack
+with a passing register-to-register result, setup and hold misses, and responses
+that must be rejected (`npm run test:signoff-sta`, part of `check:ci`). It needs no
+PDK and says nothing about the layout; the real run is
+[`flow/run_signoff_sta.py`](../flow/README.md#signoff-timing).
 
 ## Interface-contract regression
 
@@ -147,6 +157,37 @@ Comments in the copied files still refer to upstream's issue numbers, decision
 records and scripts. Look those up in `sky130-modexp` at the pinned commit. The
 self-tests of the copied scripts stay upstream.
 
+## Formal equivalence of the mapped netlist
+
+```bash
+python3 verification/formal/equiv_check.py   # about two minutes
+```
+
+It proves the committed `40ns` netlist of the synthesis baseline equivalent to
+`rtl/modexp.v` at `WIDTH=16`, and prints the number of proven and unproven
+points. It needs Yosys (the record used 0.67) and the PDK that `flow/pdk.env`
+pins, and fails when either is missing. It does not need `.venv`. `--report
+FILE` writes the JSON report, with the SHA-256 of the inputs.
+
+Synthesis recoded the 3-bit `state` as six one-hot bits, so registers cannot be
+paired by name there. `formal/state-map.json` states which netlist bit stands
+for which RTL state. Every flip-flop of both designs is cut, and Yosys `sat`
+proves that the relation between the two register sets holds at reset, is kept
+by every step and gives equal outputs. The script's docstring lists the points.
+
+`klt equiv` has no input for a state map
+([klayout-tools#10176](https://github.com/2AMLogic/klayout-tools/issues/10176)).
+The same issue shows that Yosys `equiv_make -encfile` without undef modelling
+can report a netlist with a two-hot state as proven. Here the netlist's six
+state bits are compared one by one with the encoded RTL state, and no decoder
+stands between them.
+
+The run ends with three controls: one gate changed, two states swapped in the
+map, and a deadline too short to finish. The first two must be
+`not_equivalent` and the third `inconclusive`. CI runs only the self-test of
+the verdict logic (`npm run test:formal-check`), which needs neither Yosys nor
+the PDK. It does not run the proof.
+
 ## Records
 
 Records follow the
@@ -158,7 +199,11 @@ it and says why.
 
 | Kind | What it holds |
 |---|---|
+| `formal-equivalence` | The proof of the mapped netlist against the RTL, from `formal/equiv_check.py` |
 | `synthesis-baseline` | Synthesis, pre-layout timing and the netlist check from `flow/run_prelayout.py` |
+| `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
+| `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
+| `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.

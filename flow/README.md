@@ -46,6 +46,46 @@ other than the commit in `layout/toolchain.json`.
 - **These are estimates before layout.** They have no wire load and an ideal
   clock.
 
+## Place and route, and DRC
+
+```bash
+./scripts/setup-env.sh     # once, as above
+python3 flow/run_par.py    # about five minutes
+```
+
+`run_par.py` writes the `40ns` netlist with `synthesize-modexp.json`, routes it
+with `request-par.json` and runs `klt drc --deck gf180mcu` on the routed GDS. It
+needs the PDK, Yosys, OpenROAD and Icarus listed above. It checks the netlist
+before and after place-and-route bit for bit against `pow`, and runs the same
+DRC command on a copy of the GDS with one Metal1 spacing violation drawn in,
+which has to be reported. The GDS, DEF, as-built Verilog, SPEF and reports land
+in `flow/build/par/evidence/`, which git ignores. Recorded results are in
+[`verification/records/place-and-route/`](../verification/records/place-and-route/).
+
+## Signoff timing
+
+```bash
+./scripts/setup-env.sh             # once, as above
+python3 flow/run_signoff_sta.py    # about a minute
+```
+
+`sta-signoff.json` is the constraint set of `spec/target-spec.md` §5.2 at 40 ns on
+the committed DEF and SPEF of
+[place-and-route record `20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md).
+After a new layout, point its `def` and `spef` at the new artifacts. The script
+adds `report_instances` (every flip-flop of the as-built netlist) to a staged
+copy, and `signoff_sta.py` turns the response into the §5 table. Recorded results
+are in
+[`verification/records/signoff-sta/`](../verification/records/signoff-sta/).
+
+- **Register-to-register hold is not `worst_hold_slack_ns`.** With the ports
+  constrained that is an input port's slack, which §5.3 does not count. The table
+  takes the minimum over every register's `instance_paths.out_of.hold`, and the
+  script checks it against a second run with only the clock constrained.
+- **Three more requests run as controls**: 5 ns has to miss setup, a run without
+  the SPEF has to be rejected, and the clock-only run has to agree on hold.
+- The script exits non-zero if a view misses, after writing the evidence.
+
 ## Structural power delivery (T1 item 11)
 
 **Every `klt place-and-route` request in this directory carries a `power`
@@ -84,8 +124,8 @@ Its `power` block takes the grid from the pinned `klt`:
 gate 3 reads. `klt` echoes the expansion in its response: `power.straps[]`
 gives each strap's layer and spacing, and `power.connects[]` the via tuning.
 Strap width, pitch and offset are not in the response. They are in the
-`add_pdn_stripe` lines of `.klt/place-and-route/pnr_modexp_floorplan.tcl`,
-which the run writes next to the request. A `klt` pin bump can change the
+`add_pdn_stripe` lines of `flow/build/par/run/pnr_modexp_floorplan.tcl`,
+which the run writes; `run_par.py` keeps a copy with the evidence. A `klt` pin bump can change the
 preset, so compare those lines after one.
 
 A block that needs its own via tuning can set `power.connects` next to the
@@ -94,8 +134,30 @@ klayout-tools
 [measured that setting as DRC-dirty](https://github.com/2AMLogic/klayout-tools/blob/af4268097dde4c1abbd3bc862dd3fa95b6c5e952/docs/cli/place-and-route.md#split-cut-pitch-and-deck-checks-issue-9239)
 on this library.
 
-The netlist path, top-level module, utilization, IO layers and clock period
-are starting values for `modexp` at 3.3 V; none has been run yet. Gates 2
-and 3 still need their own requests — a `klt lvs` request with
-`reference.form: "gate-level-verilog"` and `options.power_connectivity`,
-and a `klt erc` supply spec — once there is a routed layout to check.
+The utilization, IO layers, clock period and power preset are the starting
+values, unchanged by the first routed run. Gates 2
+and 3 are `klt lvs` and `klt erc` requests in [`layout/`](../layout/README.md).
+
+## LVS and supply check
+
+```bash
+./scripts/setup-env.sh        # once, as above
+python3 layout/run_checks.py  # about two minutes
+```
+
+It needs the pinned PDK and the committed place-and-route record; it needs no
+Yosys, OpenROAD or Icarus. It runs these two commands on the committed GDS:
+
+```bash
+klt lvs <layout/lvs-request.json, with $PDK_ROOT and $PDK filled in>
+klt erc <modexp.gds> layout/erc-supply.json --top modexp --deck gf180mcu --findings-only --compact
+```
+
+`klt erc` exits 4 on a clean run here, because `--findings-only` leaves the
+antenna half `not_checked`. Read `erc_status` and `erc_coverage`, not the exit
+code. `klt lvs` exits 0 on a signal match even when power mismatches, so read
+`power_connectivity.status` too.
+
+The script then breaks scratch copies of the GDS, one fault each, and fails
+unless each fault is reported. Recorded results are in
+[`verification/records/lvs-supply/`](../verification/records/lvs-supply/).

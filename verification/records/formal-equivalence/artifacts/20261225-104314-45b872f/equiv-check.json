@@ -1,0 +1,132 @@
+{
+  "schema": "gf180-modexp.formal-equivalence/1",
+  "width": 16,
+  "inputs": {
+    "rtl": {
+      "path": "rtl/modexp.v",
+      "sha256": "109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+    },
+    "netlist": {
+      "path": "verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d/modexp-40ns.v",
+      "sha256": "3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6"
+    },
+    "liberty": {
+      "file": "gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib",
+      "sha256": "1157d0aa147dba75a214708197d7a046f970175d723cdec108025f6f06727c12"
+    },
+    "state_map": {
+      "file": "state-map.json",
+      "sha256": "b7235791e1fedc16b796706d810ec5b5931b50c0f2dc968bad3bbd97096ebca2"
+    },
+    "script_sha256": "c65b2db14cb5eddfb65c9c61601a3e86f20affeda535a11537cb9dd4e4955db3"
+  },
+  "yosys": "Yosys 0.67+post (git sha1 b8e7da6f40ae8f552c116bf6c359b07c6533e159, Release, GNU /usr/bin/c++ 13.3.0)",
+  "state_bit_of_rtl_code": {
+    "0": 0,
+    "1": 3,
+    "2": 2,
+    "3": 5,
+    "4": 1,
+    "5": 4
+  },
+  "verdict": "equivalent",
+  "points": 793,
+  "proven": 793,
+  "unproven": {},
+  "controls": [
+    {
+      "control": "gate _0579_ NAND2 to NOR2",
+      "expected": "not_equivalent",
+      "as_expected": true,
+      "verdict": "not_equivalent",
+      "points": 793,
+      "proven": 785,
+      "unproven": {
+        "next_state_3": "refuted",
+        "next_state_4": "refuted",
+        "next_mm_phase_0": "refuted",
+        "next_outer_0": "refuted",
+        "next_outer_1": "refuted",
+        "next_outer_2": "refuted",
+        "next_outer_3": "refuted",
+        "next_outer_4": "refuted"
+      }
+    },
+    {
+      "control": "S_MM_LOAD and S_MM_RUN swapped in the map",
+      "expected": "not_equivalent",
+      "as_expected": true,
+      "verdict": "not_equivalent",
+      "points": 793,
+      "proven": 737,
+      "unproven": {
+        "next_state_2": "refuted",
+        "next_state_3": "refuted",
+        "next_state_5": "refuted",
+        "next_mm_a_0": "refuted",
+        "next_mm_a_1": "refuted",
+        "next_mm_a_2": "refuted",
+        "next_mm_a_3": "refuted",
+        "next_mm_a_4": "refuted",
+        "next_mm_a_5": "refuted",
+        "next_mm_a_6": "refuted",
+        "next_mm_a_7": "refuted",
+        "next_mm_a_8": "refuted",
+        "next_mm_a_9": "refuted",
+        "next_mm_a_10": "refuted",
+        "next_mm_a_11": "refuted",
+        "next_mm_a_12": "refuted",
+        "next_mm_a_13": "refuted",
+        "next_mm_a_14": "refuted",
+        "next_mm_a_15": "refuted",
+        "next_mm_b_0": "refuted",
+        "next_mm_b_1": "refuted",
+        "next_mm_b_2": "refuted",
+        "next_mm_b_3": "refuted",
+        "next_mm_b_4": "refuted",
+        "next_mm_b_5": "refuted",
+        "next_mm_b_6": "refuted",
+        "next_mm_b_7": "refuted",
+        "next_mm_b_8": "refuted",
+        "next_mm_b_9": "refuted",
+        "next_mm_b_10": "refuted",
+        "next_mm_b_11": "refuted",
+        "next_mm_b_12": "refuted",
+        "next_mm_b_13": "refuted",
+        "next_mm_b_14": "refuted",
+        "next_mm_b_15": "refuted",
+        "next_mm_p_0": "refuted",
+        "next_mm_p_1": "refuted",
+        "next_mm_p_2": "refuted",
+        "next_mm_p_3": "refuted",
+        "next_mm_p_4": "refuted",
+        "next_mm_p_5": "refuted",
+        "next_mm_p_6": "refuted",
+        "next_mm_p_7": "refuted",
+        "next_mm_p_8": "refuted",
+        "next_mm_p_9": "refuted",
+        "next_mm_p_10": "refuted",
+        "next_mm_p_11": "refuted",
+        "next_mm_p_12": "refuted",
+        "next_mm_p_13": "refuted",
+        "next_mm_p_14": "refuted",
+        "next_mm_p_15": "refuted",
+        "next_j_0": "refuted",
+        "next_j_1": "refuted",
+        "next_j_2": "refuted",
+        "next_j_3": "refuted",
+        "next_j_4": "refuted"
+      }
+    },
+    {
+      "control": "deadline of 0.01 s",
+      "expected": "inconclusive",
+      "as_expected": true,
+      "verdict": "inconclusive",
+      "points": 0,
+      "proven": 0,
+      "unproven": {},
+      "reason": "yosys exceeded the 0.01 s deadline"
+    }
+  ]
+}

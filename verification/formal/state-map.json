@@ -1,0 +1,13 @@
+{
+  "register": "state",
+  "rtl_width": 3,
+  "gate_width": 6,
+  "gate_bit_of_rtl_state": {
+    "S_IDLE": 0,
+    "S_STEP": 1,
+    "S_MM_RUN": 2,
+    "S_MM_LOAD": 3,
+    "S_FINISH": 4,
+    "S_AFTER": 5
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "modexp",
+  "testbench": "cross_check_tb",
+  "status": "pass",
+  "test_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_cross_check",
+      "status": "passed",
+      "sim_time_ns": 2264710.0,
+      "real_time_s": 20.555
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:feda402c4f2255a38823ee19da4be88191c885df792f5ec667fbf1b580aca96b"
+    },
+    "test_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:6c693f18456baab065e3d883029f366962c875c6e976cb75849a8c00f417327d"
+    },
+    "build_log": {
+      "path": null,
+      "scope": "external",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "random_seed": 20260807016,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16"
+      }
+    ]
+  },
+  "from_synthesize": {
+    "report": {
+      "path": null,
+      "scope": "external"
+    },
+    "netlist": {
+      "path": null,
+      "scope": "external"
+    },
+    "netlist_sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "hash_check": {
+      "field": "netlist_sha256",
+      "expected": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+      "actual": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+      "match": true
+    }
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "gf180mcuD",
+      "source": "--pdk-root flag",
+      "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "install": {
+        "sha256": "307fa030469edc6d1f7b3b8fa42d10dc41d19525bad49cb26a8572bf45fa4918",
+        "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+        "via": "artifact-broker",
+        "synced": "2026-11-23T07:17:56Z"
+      },
+      "store_layout": "manager_family"
+    },
+    "deck": null,
+    "input": null,
+    "request_sha256": "dfd56fddbf8d8378da18d81e48c6d03f06c521469072a50bb43bb3b8b262dd38"
+  }
+}

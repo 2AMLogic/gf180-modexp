@@ -1,0 +1,983 @@
+{
+  "schema_version": 2,
+  "file": {
+    "path": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.gds",
+    "scope": "repo"
+  },
+  "top": "modexp",
+  "spec": "layout/erc-supply.json",
+  "pdk": null,
+  "findings_only": true,
+  "gate_role": "Poly2",
+  "gate_count": 1919,
+  "antenna_tables_omitted": false,
+  "gates": [],
+  "nets": [
+    {
+      "name": "VDD",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null,
+      "expected_conductor_boxes": {
+        "Metal5": [
+          [
+            4.48,
+            271.6,
+            278.88,
+            276.08
+          ],
+          [
+            4.48,
+            182.0,
+            278.88,
+            186.48
+          ],
+          [
+            4.48,
+            92.4,
+            278.88,
+            96.88
+          ]
+        ],
+        "Metal4": [
+          [
+            253.68,
+            9.63,
+            258.16,
+            276.08
+          ],
+          [
+            208.88,
+            9.63,
+            213.36,
+            276.08
+          ],
+          [
+            164.08,
+            9.63,
+            168.56,
+            276.08
+          ],
+          [
+            119.28,
+            9.63,
+            123.76,
+            276.08
+          ],
+          [
+            74.48,
+            9.63,
+            78.96,
+            276.08
+          ],
+          [
+            29.68,
+            9.63,
+            34.16,
+            276.08
+          ]
+        ],
+        "Metal1": [
+          [
+            4.48,
+            271.71,
+            278.88,
+            272.61
+          ],
+          [
+            4.48,
+            261.63,
+            278.88,
+            262.53
+          ],
+          [
+            4.48,
+            251.55,
+            278.88,
+            252.45
+          ],
+          [
+            4.48,
+            241.47,
+            278.88,
+            242.37
+          ],
+          [
+            4.48,
+            231.39,
+            278.88,
+            232.29
+          ],
+          [
+            4.48,
+            221.31,
+            278.88,
+            222.21
+          ],
+          [
+            4.48,
+            211.23,
+            278.88,
+            212.13
+          ],
+          [
+            4.48,
+            201.15,
+            278.88,
+            202.05
+          ],
+          [
+            4.48,
+            191.07,
+            278.88,
+            191.97
+          ],
+          [
+            4.48,
+            180.99,
+            278.88,
+            181.89
+          ],
+          [
+            4.48,
+            170.91,
+            278.88,
+            171.81
+          ],
+          [
+            4.48,
+            160.83,
+            278.88,
+            161.73
+          ],
+          [
+            4.48,
+            150.75,
+            278.88,
+            151.65
+          ],
+          [
+            4.48,
+            140.67,
+            278.88,
+            141.57
+          ],
+          [
+            4.48,
+            130.59,
+            278.88,
+            131.49
+          ],
+          [
+            4.48,
+            120.51,
+            278.88,
+            121.41
+          ],
+          [
+            4.48,
+            110.43,
+            278.88,
+            111.33
+          ],
+          [
+            4.48,
+            100.35,
+            278.88,
+            101.25
+          ],
+          [
+            4.48,
+            90.27,
+            278.88,
+            91.17
+          ],
+          [
+            4.48,
+            80.19,
+            278.88,
+            81.09
+          ],
+          [
+            4.48,
+            70.11,
+            278.88,
+            71.01
+          ],
+          [
+            4.48,
+            60.03,
+            278.88,
+            60.93
+          ],
+          [
+            4.48,
+            49.95,
+            278.88,
+            50.85
+          ],
+          [
+            4.48,
+            39.87,
+            278.88,
+            40.77
+          ],
+          [
+            4.48,
+            29.79,
+            278.88,
+            30.69
+          ],
+          [
+            4.48,
+            19.71,
+            278.88,
+            20.61
+          ],
+          [
+            4.48,
+            9.63,
+            278.88,
+            10.53
+          ]
+        ]
+      }
+    },
+    {
+      "name": "VSS",
+      "matched_islands": 1,
+      "expected_islands": 1,
+      "roles": [],
+      "unlabelled_islands": null,
+      "unlabelled_area_um2": null,
+      "unlabelled_bbox": null,
+      "unlabelled_allowed_islands": null,
+      "expected_conductor_boxes": {
+        "Metal5": [
+          [
+            4.48,
+            226.8,
+            278.88,
+            231.28
+          ],
+          [
+            4.48,
+            137.2,
+            278.88,
+            141.68
+          ],
+          [
+            4.48,
+            47.6,
+            278.88,
+            52.08
+          ]
+        ],
+        "Metal4": [
+          [
+            248.64,
+            4.59,
+            253.12,
+            277.65
+          ],
+          [
+            203.84,
+            4.59,
+            208.32,
+            277.65
+          ],
+          [
+            159.04,
+            4.59,
+            163.52,
+            277.65
+          ],
+          [
+            114.24,
+            4.59,
+            118.72,
+            277.65
+          ],
+          [
+            69.44,
+            4.59,
+            73.92,
+            277.65
+          ],
+          [
+            24.64,
+            4.59,
+            29.12,
+            277.65
+          ]
+        ],
+        "Metal1": [
+          [
+            4.48,
+            276.75,
+            278.88,
+            277.65
+          ],
+          [
+            4.48,
+            266.67,
+            278.88,
+            267.57
+          ],
+          [
+            4.48,
+            256.59,
+            278.88,
+            257.49
+          ],
+          [
+            4.48,
+            246.51,
+            278.88,
+            247.41
+          ],
+          [
+            4.48,
+            236.43,
+            278.88,
+            237.33
+          ],
+          [
+            4.48,
+            226.35,
+            278.88,
+            227.25
+          ],
+          [
+            4.48,
+            216.27,
+            278.88,
+            217.17
+          ],
+          [
+            4.48,
+            206.19,
+            278.88,
+            207.09
+          ],
+          [
+            4.48,
+            196.11,
+            278.88,
+            197.01
+          ],
+          [
+            4.48,
+            186.03,
+            278.88,
+            186.93
+          ],
+          [
+            4.48,
+            175.95,
+            278.88,
+            176.85
+          ],
+          [
+            4.48,
+            165.87,
+            278.88,
+            166.77
+          ],
+          [
+            4.48,
+            155.79,
+            278.88,
+            156.69
+          ],
+          [
+            4.48,
+            145.71,
+            278.88,
+            146.61
+          ],
+          [
+            4.48,
+            135.63,
+            278.88,
+            136.53
+          ],
+          [
+            4.48,
+            125.55,
+            278.88,
+            126.45
+          ],
+          [
+            4.48,
+            115.47,
+            278.88,
+            116.37
+          ],
+          [
+            4.48,
+            105.39,
+            278.88,
+            106.29
+          ],
+          [
+            4.48,
+            95.31,
+            278.88,
+            96.21
+          ],
+          [
+            4.48,
+            85.23,
+            278.88,
+            86.13
+          ],
+          [
+            4.48,
+            75.15,
+            278.88,
+            76.05
+          ],
+          [
+            4.48,
+            65.07,
+            278.88,
+            65.97
+          ],
+          [
+            4.48,
+            54.99,
+            278.88,
+            55.89
+          ],
+          [
+            4.48,
+            44.91,
+            278.88,
+            45.81
+          ],
+          [
+            4.48,
+            34.83,
+            278.88,
+            35.73
+          ],
+          [
+            4.48,
+            24.75,
+            278.88,
+            25.65
+          ],
+          [
+            4.48,
+            14.67,
+            278.88,
+            15.57
+          ],
+          [
+            4.48,
+            4.59,
+            278.88,
+            5.49
+          ]
+        ]
+      }
+    }
+  ],
+  "erc_findings": [],
+  "erc_finding_count": 0,
+  "erc_status": "clean",
+  "status": "not_checked",
+  "coverage": {
+    "scope": "antenna",
+    "schema_version": 1,
+    "known": true,
+    "checked": [],
+    "skipped": [
+      {
+        "id": "antenna:[\"levels\"]",
+        "reason": "findings_only",
+        "count": 9595
+      }
+    ],
+    "inapplicable": [
+      {
+        "id": "antenna:[\"gate_reference_levels\"]",
+        "reason": "gate_reference_level",
+        "count": 1919
+      }
+    ],
+    "unknown": [],
+    "nothing_checked": true,
+    "nothing_checked_reasons": [
+      "findings_only",
+      "gate_reference_level"
+    ]
+  },
+  "erc_coverage": {
+    "scope": "connectivity",
+    "schema_version": 1,
+    "known": true,
+    "checked": [
+      "erc.floating_gate:[]",
+      "erc.missing_tie:[\"nwell_tie\"]",
+      "erc.missing_tie:[\"substrate_tie\"]",
+      "erc.net_connectivity:[\"VDD\"]",
+      "erc.net_connectivity:[\"VSS\"]",
+      "erc.supply_short",
+      "erc.supply_short.substrate"
+    ],
+    "skipped": [],
+    "inapplicable": [],
+    "unknown": [],
+    "nothing_checked": false,
+    "nothing_checked_reasons": [],
+    "missing_tie_checked": true,
+    "checked_by_assertion": [],
+    "checked_by_well_assertion": [],
+    "layers_in_stream_without_declaration": [
+      "21/10",
+      "63/63",
+      "204/10"
+    ],
+    "well_assertion_coverage": [],
+    "well_selection_coverage": []
+  },
+  "ties_disclosure": null,
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": {
+      "name": "gf180mcu",
+      "content_hash": "sha256:7c0dac6079468624089ff27ed55de0b45b9718653d7798c26fff1833df1f848c",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+      "role": "layout"
+    },
+    "spec": {
+      "content_hash": "sha256:f3e1fe6eee5573efd1e9c2347dbb1eb612280e6bb241c4ba18a7b9b9b6830fe8"
+    },
+    "devices": [],
+    "net_exclusions": [],
+    "label_layers": [
+      {
+        "name": "Metal1",
+        "label_layer": "34/10",
+        "label_text_count": 9512
+      },
+      {
+        "name": "Metal2",
+        "label_layer": "36/10",
+        "label_text_count": 68
+      },
+      {
+        "name": "Metal5",
+        "label_layer": "81/10",
+        "label_text_count": 2
+      }
+    ],
+    "substrate_bodies": [
+      {
+        "kind": "well",
+        "id": "3100,106350,563620,115410",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,115410,563620,126510",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,126510,563620,135570",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,135570,563620,146670",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,14610,563620,25710",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,146670,563620,155730",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,155730,563620,166830",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,166830,563620,175890",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,175890,563620,186990",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,186990,563620,196050",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,196050,563620,207150",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,207150,563620,216210",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,216210,563620,227310",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,227310,563620,236370",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,236370,563620,247470",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,247470,563620,256530",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,256530,563620,267630",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,25710,563620,34770",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,267630,563620,276690",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,276690,563620,287790",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,287790,563620,296850",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,296850,563620,307950",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,307950,563620,317010",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,317010,563620,328110",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,328110,563620,337170",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,337170,563620,348270",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,34770,563620,45870",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,348270,563620,357330",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,357330,563620,368430",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,368430,563620,377490",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,377490,563620,388590",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,388590,563620,397650",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,397650,563620,408750",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,408750,563620,417810",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,417810,563620,428910",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,428910,563620,437970",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,437970,563620,449070",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,449070,563620,458130",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,458130,563620,469230",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,45870,563620,54930",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,469230,563620,478290",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,478290,563620,489390",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,489390,563620,498450",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,498450,563620,509550",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,509550,563620,518610",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,518610,563620,529710",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,529710,563620,538770",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,538770,563620,549870",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,54930,563620,66030",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,549870,563620,555260",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,66030,563620,75090",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,75090,563620,86190",
+        "ties": [
+          "nwell_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,86190,563620,95250",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,9220,563620,14610",
+        "ties": [
+          "substrate_tie"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "3100,95250,563620,106350",
+        "ties": [
+          "nwell_tie"
+        ]
+      }
+    ]
+  },
+  "compact": {
+    "gate_count": 1919,
+    "antenna_levels_skipped": 9595,
+    "antenna_reference_levels": 1919,
+    "floating_gate_checked": 1919,
+    "skipped_reason": "findings_only"
+  }
+}

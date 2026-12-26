@@ -1,0 +1,79 @@
+{
+  "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "openroad": "26Q3-1510-g6cb3f2b704",
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "inputs": {
+    "rtl/modexp.v": "109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93",
+    "flow/synthesize-modexp.json": "243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372",
+    "flow/request-par.json": "43cb38a172db9d8434600238c72cc8ca655644f8be6b6d49ed6f790a197a7515"
+  },
+  "outputs": {
+    "modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "modexp.gds": "c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+    "modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "modexp_synth.v": "3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6",
+    "place-and-route.json": "6303480df6a53fffeab9574e5ea435b6b1c62f330157c7fe6f7c3a3c58b6137b",
+    "pnr_modexp_floorplan.tcl": "3fa2b94144bb3b87b4cc095179470a1232460228ea05b0deacddea8f484fcdda"
+  },
+  "area": {
+    "core_area_um2": 74680.7,
+    "die_area_um2": 80055,
+    "utilization_pct": 41.3001
+  },
+  "power": {
+    "pdn": true,
+    "tapcell_master": "gf180mcu_fd_sc_mcu9t5v0__filltie"
+  },
+  "route_drc_violation_count": 0,
+  "antenna_violation_count": 0,
+  "spef_annotation": {
+    "annotation_complete": true,
+    "annotation_warning": null
+  },
+  "bit_exact": {
+    "synthesized": {
+      "cases": 500,
+      "seed": 20260807016,
+      "matched": 500,
+      "mismatches": 0
+    },
+    "as_built": {
+      "cases": 500,
+      "seed": 20260807016,
+      "matched": 500,
+      "mismatches": 0
+    }
+  },
+  "drc": {
+    "exit_code": 0,
+    "status": "clean",
+    "violation_count": 0,
+    "deck_content_hash": "sha256:7c0dac6079468624089ff27ed55de0b45b9718653d7798c26fff1833df1f848c"
+  },
+  "drc_control": {
+    "drawn": {
+      "layer": "34/0",
+      "boxes_um": [
+        [
+          -20.0,
+          0.0,
+          -19.0,
+          1.0
+        ],
+        [
+          -18.9,
+          0.0,
+          -17.9,
+          1.0
+        ]
+      ]
+    },
+    "exit_code": 3,
+    "status": "violations",
+    "violation_count": 1,
+    "rule_counts": {
+      "metal1.space.1": 1
+    }
+  }
+}

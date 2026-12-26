@@ -1,0 +1,437 @@
+{
+  "period_ns": 40,
+  "views": {
+    "tt_025C_3v30": {
+      "timing_status": "constrained",
+      "constraint_completeness": "complete",
+      "setup_slack_ns": 23.6901,
+      "setup_violation_count": 0,
+      "clock_sinks": 130,
+      "max_clock_latency_ns": 1.162357,
+      "register_hold": {
+        "slack_ns": 0.92178,
+        "ends_on_register": true,
+        "from": "reg state[4]",
+        "to": "reg done",
+        "pins": [
+          "_1283_/Q",
+          "_1285_/D"
+        ]
+      },
+      "ports": {
+        "input_setup": {
+          "value_ns": 3.02137,
+          "slack_ns": 36.97863,
+          "port": "start",
+          "from": "start",
+          "to": "reg mm_phase",
+          "pins": [
+            "start",
+            "_1204_/D"
+          ]
+        },
+        "input_hold": {
+          "value_ns": 0.94923,
+          "slack_ns": -0.94923,
+          "port": "exp_in[0]",
+          "from": "exp_in[0]",
+          "to": "reg exp_r[0]",
+          "pins": [
+            "exp_in[0]",
+            "_1237_/D"
+          ]
+        },
+        "removal": {
+          "value_ns": 1.75142,
+          "slack_ns": -1.75142,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg mm_b[1]",
+          "pins": [
+            "rst_n",
+            "_1157_/RN"
+          ]
+        },
+        "recovery": {
+          "value_ns": -1.22931,
+          "slack_ns": 41.22931,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg state[0]",
+          "pins": [
+            "rst_n",
+            "_1279_/SETN"
+          ]
+        },
+        "clock_to_output_latest": {
+          "value_ns": 2.39563,
+          "slack_ns": 37.60437,
+          "port": "result[10]",
+          "from": "reg result[10]",
+          "to": "result[10]",
+          "pins": [
+            "_1215_/Q",
+            "result[10]"
+          ]
+        },
+        "clock_to_output_earliest": {
+          "value_ns": 2.07237,
+          "slack_ns": 2.07237,
+          "port": "done",
+          "from": "reg done",
+          "to": "done",
+          "pins": [
+            "_1285_/Q",
+            "done"
+          ]
+        }
+      }
+    },
+    "ss_125C_3v00": {
+      "timing_status": "constrained",
+      "constraint_completeness": "complete",
+      "setup_slack_ns": 7.38602,
+      "setup_violation_count": 0,
+      "clock_sinks": 130,
+      "max_clock_latency_ns": 2.200627,
+      "register_hold": {
+        "slack_ns": 1.83844,
+        "ends_on_register": true,
+        "from": "reg state[4]",
+        "to": "reg done",
+        "pins": [
+          "_1283_/Q",
+          "_1285_/D"
+        ]
+      },
+      "ports": {
+        "input_setup": {
+          "value_ns": 6.14236,
+          "slack_ns": 33.85764,
+          "port": "start",
+          "from": "start",
+          "to": "reg mm_phase",
+          "pins": [
+            "start",
+            "_1204_/D"
+          ]
+        },
+        "input_hold": {
+          "value_ns": 1.76336,
+          "slack_ns": -1.76336,
+          "port": "exp_in[0]",
+          "from": "exp_in[0]",
+          "to": "reg exp_r[0]",
+          "pins": [
+            "exp_in[0]",
+            "_1237_/D"
+          ]
+        },
+        "removal": {
+          "value_ns": 3.36666,
+          "slack_ns": -3.36666,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg mm_b[1]",
+          "pins": [
+            "rst_n",
+            "_1157_/RN"
+          ]
+        },
+        "recovery": {
+          "value_ns": -2.34344,
+          "slack_ns": 42.34344,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg state[0]",
+          "pins": [
+            "rst_n",
+            "_1279_/SETN"
+          ]
+        },
+        "clock_to_output_latest": {
+          "value_ns": 4.63319,
+          "slack_ns": 35.36681,
+          "port": "result[10]",
+          "from": "reg result[10]",
+          "to": "result[10]",
+          "pins": [
+            "_1215_/Q",
+            "result[10]"
+          ]
+        },
+        "clock_to_output_earliest": {
+          "value_ns": 3.99858,
+          "slack_ns": 3.99858,
+          "port": "done",
+          "from": "reg done",
+          "to": "done",
+          "pins": [
+            "_1285_/Q",
+            "done"
+          ]
+        }
+      }
+    },
+    "ss_n40C_3v00": {
+      "timing_status": "constrained",
+      "constraint_completeness": "complete",
+      "setup_slack_ns": 17.8682,
+      "setup_violation_count": 0,
+      "clock_sinks": 130,
+      "max_clock_latency_ns": 1.571898,
+      "register_hold": {
+        "slack_ns": 1.27984,
+        "ends_on_register": true,
+        "from": "reg state[4]",
+        "to": "reg done",
+        "pins": [
+          "_1283_/Q",
+          "_1285_/D"
+        ]
+      },
+      "ports": {
+        "input_setup": {
+          "value_ns": 3.91278,
+          "slack_ns": 36.08722,
+          "port": "start",
+          "from": "start",
+          "to": "reg mm_phase",
+          "pins": [
+            "start",
+            "_1204_/D"
+          ]
+        },
+        "input_hold": {
+          "value_ns": 1.30237,
+          "slack_ns": -1.30237,
+          "port": "exp_in[0]",
+          "from": "exp_in[0]",
+          "to": "reg exp_r[0]",
+          "pins": [
+            "exp_in[0]",
+            "_1237_/D"
+          ]
+        },
+        "removal": {
+          "value_ns": 2.37253,
+          "slack_ns": -2.37253,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg mm_b[1]",
+          "pins": [
+            "rst_n",
+            "_1157_/RN"
+          ]
+        },
+        "recovery": {
+          "value_ns": -1.72245,
+          "slack_ns": 41.72245,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg state[0]",
+          "pins": [
+            "rst_n",
+            "_1279_/SETN"
+          ]
+        },
+        "clock_to_output_latest": {
+          "value_ns": 3.25973,
+          "slack_ns": 36.74027,
+          "port": "result[10]",
+          "from": "reg result[10]",
+          "to": "result[10]",
+          "pins": [
+            "_1215_/Q",
+            "result[10]"
+          ]
+        },
+        "clock_to_output_earliest": {
+          "value_ns": 2.85391,
+          "slack_ns": 2.85391,
+          "port": "done",
+          "from": "reg done",
+          "to": "done",
+          "pins": [
+            "_1285_/Q",
+            "done"
+          ]
+        }
+      }
+    },
+    "ff_125C_3v60": {
+      "timing_status": "constrained",
+      "constraint_completeness": "complete",
+      "setup_slack_ns": 26.2017,
+      "setup_violation_count": 0,
+      "clock_sinks": 130,
+      "max_clock_latency_ns": 0.967006,
+      "register_hold": {
+        "slack_ns": 0.74911,
+        "ends_on_register": true,
+        "from": "reg state[4]",
+        "to": "reg done",
+        "pins": [
+          "_1283_/Q",
+          "_1285_/D"
+        ]
+      },
+      "ports": {
+        "input_setup": {
+          "value_ns": 2.67737,
+          "slack_ns": 37.32263,
+          "port": "start",
+          "from": "start",
+          "to": "reg mm_phase",
+          "pins": [
+            "start",
+            "_1204_/D"
+          ]
+        },
+        "input_hold": {
+          "value_ns": 0.79346,
+          "slack_ns": -0.79346,
+          "port": "exp_in[0]",
+          "from": "exp_in[0]",
+          "to": "reg exp_r[0]",
+          "pins": [
+            "exp_in[0]",
+            "_1237_/D"
+          ]
+        },
+        "removal": {
+          "value_ns": 1.44716,
+          "slack_ns": -1.44716,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg mm_b[1]",
+          "pins": [
+            "rst_n",
+            "_1157_/RN"
+          ]
+        },
+        "recovery": {
+          "value_ns": -0.98384,
+          "slack_ns": 40.98384,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg state[0]",
+          "pins": [
+            "rst_n",
+            "_1279_/SETN"
+          ]
+        },
+        "clock_to_output_latest": {
+          "value_ns": 2.00999,
+          "slack_ns": 37.99001,
+          "port": "result[10]",
+          "from": "reg result[10]",
+          "to": "result[10]",
+          "pins": [
+            "_1215_/Q",
+            "result[10]"
+          ]
+        },
+        "clock_to_output_earliest": {
+          "value_ns": 1.7172,
+          "slack_ns": 1.7172,
+          "port": "done",
+          "from": "reg done",
+          "to": "done",
+          "pins": [
+            "_1285_/Q",
+            "done"
+          ]
+        }
+      }
+    },
+    "ff_n40C_3v60": {
+      "timing_status": "constrained",
+      "constraint_completeness": "complete",
+      "setup_slack_ns": 30.6069,
+      "setup_violation_count": 0,
+      "clock_sinks": 130,
+      "max_clock_latency_ns": 0.711978,
+      "register_hold": {
+        "slack_ns": 0.53204,
+        "ends_on_register": true,
+        "from": "reg state[4]",
+        "to": "reg done",
+        "pins": [
+          "_1283_/Q",
+          "_1285_/D"
+        ]
+      },
+      "ports": {
+        "input_setup": {
+          "value_ns": 1.70746,
+          "slack_ns": 38.29254,
+          "port": "start",
+          "from": "start",
+          "to": "reg mm_phase",
+          "pins": [
+            "start",
+            "_1204_/D"
+          ]
+        },
+        "input_hold": {
+          "value_ns": 0.59015,
+          "slack_ns": -0.59015,
+          "port": "exp_in[0]",
+          "from": "exp_in[0]",
+          "to": "reg exp_r[0]",
+          "pins": [
+            "exp_in[0]",
+            "_1237_/D"
+          ]
+        },
+        "removal": {
+          "value_ns": 1.04848,
+          "slack_ns": -1.04848,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg mm_b[1]",
+          "pins": [
+            "rst_n",
+            "_1157_/RN"
+          ]
+        },
+        "recovery": {
+          "value_ns": -0.74914,
+          "slack_ns": 40.74914,
+          "port": "rst_n",
+          "from": "rst_n",
+          "to": "reg state[0]",
+          "pins": [
+            "rst_n",
+            "_1279_/SETN"
+          ]
+        },
+        "clock_to_output_latest": {
+          "value_ns": 1.43407,
+          "slack_ns": 38.56593,
+          "port": "result[10]",
+          "from": "reg result[10]",
+          "to": "result[10]",
+          "pins": [
+            "_1215_/Q",
+            "result[10]"
+          ]
+        },
+        "clock_to_output_earliest": {
+          "value_ns": 1.2436,
+          "slack_ns": 1.2436,
+          "port": "done",
+          "from": "reg done",
+          "to": "done",
+          "pins": [
+            "_1285_/Q",
+            "done"
+          ]
+        }
+      }
+    }
+  },
+  "problems": [],
+  "misses": []
+}
