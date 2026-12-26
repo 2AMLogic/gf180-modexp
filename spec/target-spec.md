@@ -78,7 +78,7 @@ temperature.
 | 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
 | 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
 | 8 | `klt sta` on the routed layout (§5) | Routed `DEF`, extracted `SPEF`, the constraint set of §5.2 | the five views | At each view: setup slack ≥ 0 with 0 setup violations, and hold slack ≥ 0 on every register-to-register path |
-| 9 | `klt drc`, `klt lvs`, `klt erc` (§7) | The GDS of one place-and-route run, `WIDTH=16` | none | `clean`, with its coverage gaps listed; `match` with power connectivity `match` and all four cell supply and bias pins checked; one island per supply and 0 missing ties |
+| 9 | `klt drc`, `klt lvs`, `klt erc` (§7) | The GDS of one place-and-route run, `WIDTH=16` | none | `clean`, with its coverage gaps listed; `match` with power connectivity `match` and all four cell supply and bias pins checked; supply check `clean` with 0 findings, one island per supply, both ties checked and nothing skipped (§7) |
 | 10 | `klt place-and-route` response (§8) | The routed layout of row 9 | none | No pass condition. The value is recorded |
 
 ## 2. Operation, width and input domain
@@ -471,7 +471,11 @@ Python's `pow(base, exp, mod)`, for every vector of a stimulus set.
 | Exhaustive at `WIDTH=4` | cocotb + Icarus | Every in-domain vector: 119 `(base, mod)` pairs times 16 exponents, 1,904 in all (derived) | none | 0 mismatches |
 | Seeded mutants | The bit-exact checks and the interface check on one-line changes of the RTL | The committed mutant set | none | Every mutant that is not proven equivalent fails at least one check. An equivalent one carries its argument |
 | Pin | sha256 of `rtl/modexp.v` against the lock file | The pinned file | none | The hashes are equal, and a one-byte change fails the check |
-| Stretch: formal equivalence | Yosys sequential equivalence: `equiv_make -encfile`, then `equiv_simple` and `equiv_induct` | The mapped GF180 netlist against the pinned RTL, `WIDTH=16`, with the FSM state-encoding map of that mapping. Yosys recodes `state` as one-hot, so without the map the state registers do not correspond | none | 0 unproven |
+| Stretch: formal equivalence | [`verification/formal/equiv_check.py`](../verification/formal/equiv_check.py): every flip-flop of both designs is cut and Yosys `sat` proves each point, including the clock and reset wiring, the reset values, preservation of the state encoding and output equality | The mapped GF180 netlist against the pinned RTL, `WIDTH=16`, with the FSM state-encoding map of that mapping (`verification/formal/state-map.json`). Yosys recodes `state` as one-hot, so without the map the state registers do not correspond | none | Every point proven, 0 unproven |
+
+The [2026-12-25 equivalence record](../verification/records/formal-equivalence/records/20261225-104314-45b872f.md)
+reports this proof, with its controls, for the `40ns` mapped netlist only. It
+does not cover the `speed` netlist or a routed netlist. The row stays optional.
 
 "Randomized, on every commit" means CI runs the random leg on every pull
 request and every push to `main`. The exhaustive leg is the only one that
@@ -492,7 +496,15 @@ verified against anything but itself.
 |---|---|---|---|---|
 | DRC | `klt drc`, deck `gf180mcu` | The routed GDS | none | `status` is `clean` and `violation_count` is 0. The deck's content hash is recorded, and so are `coverage.layers_in_stream_without_rules`, `coverage.rules_skipped` and `coverage.deck_scope`, each in full |
 | LVS with power connectivity | `klt lvs`, reference form `gate-level-verilog`, library `gf180mcu_fd_sc_mcu9t5v0`, `options.power_connectivity.expected_nets` set to `VDD`: `VDD`, `VNW`: `VDD`, `VSS`: `VSS`, `VPW`: `VSS` | The routed GDS as `layout.file`, which this `klt lvs` run extracts itself with the standard cells abstracted from the library LEF (`layout.abstract_cell_lef`), against the as-built netlist of the same run | none | `status` is `match` with 0 errors, **and** `power_connectivity.status` is `match`; both are required, since the exit code carries the signal verdict only. `power_connectivity.excluded_pins` and `power_connectivity.unchecked_expected_pins` are both empty |
-| Supply islands and ties | `klt erc` with a supply spec that declares `VDD` and `VSS` as `kind: supply` over every strap layer, one island each, and the well and substrate ties | The routed GDS | none | Each supply resolves to one electrical island, with no `erc.unconnected_net` and no `erc.supply_short`; 0 `erc.missing_tie` |
+| Supply islands and ties | `klt erc --deck gf180mcu` with the supply spec `layout/erc-supply.json`, which [`layout/make_supply_spec.py`](../layout/make_supply_spec.py) writes from the `DEF` of the same run. It declares `VDD` and `VSS` as `kind: supply`, an expected conductor box for every wire segment of each in the `DEF`'s `SPECIALNETS`, and the well and substrate ties, each `through` `Contact` | The routed GDS | none | `erc_status` is `clean` and `erc_finding_count` is 0; `VDD` and `VSS` each resolve to one island; both `erc.missing_tie` checks, `nwell_tie` and `substrate_tie`, are in `erc_coverage.checked`; `erc_coverage.skipped`, `inapplicable` and `unknown` are all empty |
+
+The supply check needs the expected boxes and `through`. Island counts see
+labelled metal only, so a severed strap with no label still leaves one island
+per supply, and without the boxes that damaged layout reports `clean`. Without
+`through`, a tap with no contact passes. The
+[recorded controls](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md#negative-controls)
+show both. The row reads `erc_status`, not the exit code, because the antenna
+half is not run.
 
 A `clean` DRC verdict covers only the rules the deck has and ran. The three
 `coverage` fields say what it did not look at, so every statement that the
