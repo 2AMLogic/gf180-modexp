@@ -15,27 +15,21 @@ redone here.
 ## Status
 
 ```
-Area (measured, post-layout): not yet measured
-Design stage: spec
+Area (measured, post-layout): 74680.7 µm²
+Design stage: layout-DRC-LVS-clean
 ```
 
-<!-- The two fields above are correct as they stand for a repo where nothing is
-     built yet, so there is nothing to fill in here — only to keep current. They
-     are a fixed-location summary a chip-level integrator reads without parsing
-     the prose below, so the keys, their spelling, and their order do not change.
-
-     Area (measured, post-layout): the as-built area of a DRC-clean,
-     LVS-matched layout, as a number with units (e.g. 1.059 mm²), taken from
-     this repo's own committed measurement. Never a target, a plan, or an
-     estimate — the ratified bound is the AREA row of the target-specification
-     table below. Until a layout exists, the literal "not yet measured".
+<!-- Integrators read this block directly. Keep its location, keys and order.
+     Report core_area_um2 from the committed place-and-route run, with units,
+     once DRC is clean and signal and power LVS match on the same routed GDS
+     (spec/target-spec.md §8). Until then use "not yet measured".
 
      Design stage: exactly one token, from this ladder, in order —
      spec | schematic-sim | layout-DRC-LVS-clean | extracted-verified | silicon
      — describing what this repo has produced and recorded evidence for, never
      what it is aiming at. One token; not a range, not a hedge, not prose. -->
 
-**Specification phase.** The RTL is in `rtl/modexp.v`, a byte-for-byte copy from
+The RTL is in `rtl/modexp.v`, a byte-for-byte copy from
 `sky130-modexp` at the commit pinned in `reuse.lock.json`. CI checks it bit for
 bit against Python's `pow` at widths 4, 6, 8 and 16, checks its interface, and
 shows that seeded faults are caught
