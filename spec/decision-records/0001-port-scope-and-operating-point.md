@@ -5,9 +5,9 @@
   ratified on merge of the pull request that carries this status line,
   after the EE review, the market review and the operator's ratification
   are recorded against its head (`CLAUDE.md`). Decision 3, the clock
-  target, is `proposed`: it has pre-layout evidence only, and its pass
-  condition is post-route.
-- **Date**: 2026-12-23. Updated 2026-12-24
+  target, is `proposed`. The routed run used the earlier constraints.
+  Decision 3 records what still needs measuring.
+- **Date**: 2026-12-23. Updated 2026-12-24 and 2026-12-26
 - **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
   so it needs the EE review and the market review, and then the operator's
   ratification (`CLAUDE.md`).
@@ -19,6 +19,10 @@ record was written, and the first GF180 timing exists. The sections below
 keep their wording of 2026-12-23, in which both issues are open and no GF180
 timing number exists. Dated updates in the Context and in Decisions 1 and 3
 say what changed.
+
+**Update, 2026-12-26.** The 2026-12-25 records cover the first routed
+layout, its physical checks and timing. The Context and Decision 3 below
+distinguish those results from the requirements of Decision 4.
 
 ## Context
 
@@ -46,6 +50,15 @@ shortest period there is 25.66 ns on the `40ns` netlist, a margin of +14.34
 ns, and 25 MHz fits at all five views. At 50 MHz (20 ns) it is 22.04 ns on
 the `speed` netlist, a margin of −2.04 ns, so 50 MHz misses at
 `ss_125C_3v00`. It is a feasibility reading, not signoff.
+
+**Update, 2026-12-26.** Issues #16, #17 and #18 closed on 2026-12-25.
+The [place-and-route record](../../verification/records/place-and-route/records/20261225-121815-f3160b0.md)
+reports 74680.7 µm² of core area and a `clean` DRC result with the deck's
+coverage gaps listed. The [LVS and supply record](../../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)
+reports matching signal and power connectivity on that GDS and one
+electrical island per supply with no missing ties. The
+[routed timing record](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md)
+uses the same layout and the five 3.3 V views of Decision 2.
 
 Checked on 2026-12-23:
 
@@ -169,8 +182,22 @@ Rejected:
 It says the target is plausible. Before layout, 25 MHz fits at all five
 views, with a margin of +14.34 ns at `ss_125C_3v00`, the slowest. The
 stretch misses there: on the netlist mapped for speed, 50 MHz is 2.04 ns
-short. A pass is not closure. Run 2, signoff, does not exist, so this
-decision stays `proposed` and no clock number is ratified as measured.
+short. A pass is not closure. As of 2026-12-24, run 2 was still pending,
+so this decision stayed `proposed` and no clock number was ratified as
+measured.
+
+**Update, 2026-12-26.** Run 2 is recorded in
+[`20261225-142941-fdb66d4`](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md).
+At 25 MHz the routed layout met setup with zero violations and met
+register-to-register hold at all five views. The worst setup slack was
+7.386 ns and the smallest register-to-register hold slack was 0.532 ns.
+The run reported all six port timings per view and made no claim about
+50 MHz.
+
+The [constraint set](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#constraint-set)
+was §5.2 on `main` at `8a9d46e`. It omitted the 0.25 ns clock uncertainty
+and the 0.95 early and 1.05 late derates of Decision 4. Decision 3 and
+row 8 stay `proposed` pending a run with those margins.
 
 ### 4. What the timing rows time
 
@@ -316,3 +343,7 @@ would need a new record here.
   pinned file. It changes when a pin bump changes the file, by record.
 - The port-timing numbers will be what the layout measures. If an integrator
   cannot meet them, the fix is an RTL change in the source block first.
+
+**Update, 2026-12-26.** The [port timing table](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
+gives the first routed readings. The clock and port timings under Decision 4
+remain unverified.

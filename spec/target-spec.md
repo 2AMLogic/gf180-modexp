@@ -3,8 +3,8 @@
 - **Status: Partially Ratified**
 - **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`, in their
   Target column only. No Stretch cell is ratified or required. Row 8, the
-  clock, is `proposed`: it has pre-layout evidence only (§5.1), and its pass
-  condition is post-route.
+  clock, is `proposed`. The routed run used the constraints on `main` at
+  the time. The target still needs a run with the margins of §5.2 (§5.1).
 - **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
 - **Issue**: #1
@@ -24,13 +24,16 @@ operator's ratification are recorded against its head. Row 8 stays
 result pass.
 
 Every row states how it is measured: the tool, the input, the corner set and
-the pass condition. So far one record exists for GF180, the pre-layout
-timing of §5.1 (2026-12-23); nothing is laid out. No number from another
-process stands in for a measurement here. Three kinds of value appear:
+the pass condition. The GF180 records cover pre-layout timing (2026-12-23)
+and, on 2026-12-25, [place and route, DRC and area](../verification/records/place-and-route/records/20261225-121815-f3160b0.md),
+[LVS and supply ERC](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)
+and [routed timing](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md).
+No number from another process stands in for a measurement here. Three
+kinds of value appear:
 
 - **Specified**: a requirement, checked by the named tool.
 - **Derived**: arithmetic from a stated formula, reproducible from this page.
-- **Not yet measured**: a value this repo will read from its own run.
+- **Measured**: a value from a cited run, subject to that run's constraints.
 
 The RTL has one source: the pinned file, used unchanged. It does not depend
 on the process, so what the source block established about its function
@@ -174,10 +177,14 @@ STA can measure it, and §3.3 gives its pass condition.
 | R1 | `rst_n` low forces the core idle, with `done = 0` and `result = 0`, and clears every internal register. It acts at once, independent of `clk` | T1 |
 | R2 | A computation in progress is abandoned. It produces no `done` and leaves no `result` | T4 |
 | R3 | After `rst_n` rises the core is idle and takes a `start` on the first `clk` edge | T1, T4 |
-| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. Signoff has not measured those windows; §5.1 gives a provisional pre-layout removal figure | §5.4, by STA; not by simulation |
+| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. See §5.4 for the routed readings under the earlier constraints | §5.4, by STA; not by simulation |
 
-R4 is part of row 4 and is measured on the layout, so it has no result until
-the signoff run.
+R4 is part of row 4 and is measured on the layout. The
+[2026-12-25 run](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
+reported both checks at all five views. With the recorded signs, the
+largest removal (3.367 ns) plus the largest recovery (−0.749 ns) is
+2.618 ns, less than 40 ns. This comparison uses the earlier constraints.
+The windows for R4 under §5.2 still need to be measured.
 
 - **Tool**: `klt sta` with per-port path reporting on `rst_n`.
 - **Input**: as §5.2, `WIDTH=16`.
@@ -213,8 +220,8 @@ equal the formula for every exponent tried.
 
 Over exponents chosen uniformly at random the average at `WIDTH=16` is 450
 cycles (derived). The times follow from the clock row: 25 MHz is the
-provisional target and 50 MHz the stretch. Each has a pre-layout reading
-only (§5.1), so the times move with that row.
+provisional target and 50 MHz the stretch. Both have pre-layout readings.
+The routed run timed 25 MHz only (§5.1). The times move with the clock row.
 
 ### 3.5 What the ports expose
 
@@ -308,9 +315,9 @@ All timing rows are for `WIDTH=16`, on the library and views of §4.
 ### 5.1 Clock
 
 **Provisional.** The target is 25 MHz, a 40 ns period, with setup and hold
-met at every view. The stretch is 50 MHz, 20 ns. The row is `proposed`: its
-only GF180 evidence is the pre-layout reading below, and its pass condition
-is the post-route run of §5.2 to §5.4.
+met at every view. The stretch is 50 MHz, 20 ns. The row is `proposed`.
+The pre-layout and routed readings below cover different constraints.
+In §1.1, "not yet measured" refers to the full post-route run of §5.2 to §5.4.
 
 Two runs settle the row:
 
@@ -352,9 +359,20 @@ Two runs settle the row:
 2. **Signoff**. The run of §5.2 to §5.4 on the routed layout. This is the
    row's pass condition.
 
-When the signoff run exists, its measured result is the number later work
-is held to. If it does not support 25 MHz, the row changes by decision
-record. A check is never relaxed to keep the number.
+   **Result, recorded 2026-12-25**: [record `20261225-142941-fdb66d4`](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md)
+   timed the routed `DEF` with extracted `SPEF` and a propagated clock.
+   At 40 ns all five views met setup with zero violations and every
+   register-to-register path met hold. The worst setup slack was 7.386 ns
+   at `ss_125C_3v00` and the smallest register-to-register hold slack was
+   0.532 ns at `ff_n40C_3v60`. The run made no claim about 50 MHz.
+
+   The run used §5.2 as it stood on `main` at `8a9d46e`. It applied neither
+   clock uncertainty nor timing derate. Row 8 needs a repeat with 0.25 ns
+   uncertainty and the 0.95 early and 1.05 late derates specified below.
+
+The result under §5.2 is the number later work is held to. If it does not
+support 25 MHz, the row changes by decision record. A check is never
+relaxed to keep the number.
 
 ### 5.2 Setup
 
@@ -398,10 +416,15 @@ read:
 
 ### 5.4 Port timing
 
-**Not yet measured.** The pre-layout removal reading of §5.1 is provisional
-and does not stand in for any of these. The signoff run also yields six
-numbers per view.
-They are the contract an integrator designs to, and no value is required of
+The [2026-12-25 port timing table](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
+reports all six numbers at each view under the earlier constraints (§5.1).
+At `ss_125C_3v00`, removal was 3.367 ns and recovery was −2.343 ns.
+Recovery was negative at all five views because the routed clock reaches
+the registers after the port edge. At this view the recovery limit falls
+2.343 ns after that edge. The pre-layout removal reading is provisional.
+
+The signoff run under §5.2 yields six numbers per view. They are the
+contract an integrator designs to, and no value is required of
 them by row 8: that row passes when they are recorded for all five views.
 Row 4 (R4, §3.3) does require that the largest removal window over the five
 views plus the largest recovery window over the five views is less than the
@@ -493,7 +516,9 @@ power claim on.
 
 ## 8. Area
 
-**Not yet measured, and no target.**
+**Measured, with no target.** The [2026-12-25 place-and-route record](../verification/records/place-and-route/records/20261225-121815-f3160b0.md#area)
+reports a core area of 74680.7 µm², a die area of 80055 µm² and utilization
+of 41.3001%.
 
 - **Tool**: the `klt place-and-route` response.
 - **Input**: the routed layout of §7.
@@ -502,9 +527,12 @@ power claim on.
 - **Pass condition**: none. `core_area_um2` is the area, recorded with
   `die_area_um2` and `utilization_pct` beside it.
 
-The README status line `Area (measured, post-layout)` takes its value from
-this repo's own committed record, once that record exists and its layout is
-DRC-clean and LVS-matched. A bound on area would be a later decision record.
+The README status line `Area (measured, post-layout)` takes the core area
+from that record. The [DRC result and coverage](../verification/records/place-and-route/records/20261225-121815-f3160b0.md)
+show `clean` with zero violations and list the layers without rules, skipped
+rules and deck scope. On the same GDS, [LVS and supply ERC](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)
+report signal and power matches, one island per supply and no missing ties.
+A bound on area would be a later decision record.
 
 ## 9. Not claimed in this version
 
@@ -518,14 +546,19 @@ DRC-clean and LVS-matched. A bound on area would be a later decision record.
 - No power target and no power measurement.
 - No pass condition on antenna ratio, maximum transition or maximum
   capacitance. The tools report them; this spec does not grade them.
-- No functional check of a routed netlist. The pre-layout run of §5.1
-  includes one on each mapped netlist; it has no row here.
+- No functional check of a routed netlist with SDF annotation. The
+  pre-layout run of §5.1 includes a check on each mapped netlist; it has
+  no row here.
+  The [as-built check](../verification/records/place-and-route/records/20261225-121815-f3160b0.md#bit-exact-check)
+  used zero-delay cell models.
 
 ## 10. Who measures what
 
-| Measurement | Owner | State on 2026-12-24 |
+| Measurement | Owner | State on 2026-12-26 |
 |---|---|---|
 | RTL pin, bit-exact check, interface check, mutants, CI | Issue #2 | Closed 2026-12-23. The checks run in CI (§6) |
 | Pre-layout timing at the five views | Issue #3 | Closed 2026-12-23. Recorded, pre-layout only (§5.1) |
-| Place and route, signoff timing, DRC, LVS, ERC, area | No issue filed yet | Nothing measured |
+| Place and route, DRC, area | Issue #16 | Closed 2026-12-25. [Layout, deck coverage and area](../verification/records/place-and-route/records/20261225-121815-f3160b0.md) (§7, §8) |
+| LVS and supply ERC | Issue #17 | Closed 2026-12-25. [Signal, power, islands and ties](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md) (§7) |
+| Routed timing | Issue #18 | Closed 2026-12-25. [Five views at 40 ns](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md) under the earlier constraints (§5.1) |
 | PDK pin (`flow/pdk.env`) | Issue #3 | Closed 2026-12-23. `flow/pdk.env` is committed |

@@ -16,5 +16,7 @@ decision record, not an edit.
 The partial ratification covers the Target column of rows 1 to 7, 9 and 10 of
 the spec's §1.1 (no Stretch cell) and
 Decisions 1, 2, 4 and 5 of record 0001. Row 8 of the spec, the clock, and
-Decision 3 of record 0001, the clock target, are `proposed`: each has
-pre-layout evidence only, and its pass condition is post-route.
+Decision 3 of record 0001, the clock target, are `proposed`. The
+[routed timing record](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md)
+uses the earlier constraints. The clock target still needs a run with the
+uncertainty and derate of §5.2.
