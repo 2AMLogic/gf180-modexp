@@ -316,7 +316,7 @@
         "testbench": "verification/test_signoff_sta.py",
         "path": "flow/run_signoff_sta.py",
         "passed": true,
-        "content_hash": "sha256:a81f42ea30903aae50c3d9cf0d98056bdf2b18c13754636297d882771423a7bb"
+        "content_hash": "sha256:3c51e760b90eae83ac13ed5b168fe144a1a619a38999b0c35db48faa6fe7f4ee"
       },
       {
         "check": "present",

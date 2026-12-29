@@ -53,10 +53,113 @@
       }
     }
   },
+  "require_coverage_disclosure": true,
   "evidence": {
     "1": {
       "file": "signoff/envelopes/item1.json",
       "content_hash": "sha256:1411391e055995bff00329ac67e986aee1e3799b4805c04fb3353e06947fb8ad"
+    },
+    "2": {
+      "file": "signoff/envelopes/item2.json",
+      "content_hash": "sha256:0fc3064fcf4b5618d21fef7b40c3ca094c4f579cfa80d9f07536349f0fecedba"
+    },
+    "3": {
+      "file": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/drc.json",
+      "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+      "coverage_disclosed": {
+        "layers_in_stream_without_rules": [
+          "0/0",
+          "21/10",
+          "34/10",
+          "36/10",
+          "63/63",
+          "81/10",
+          "204/10"
+        ],
+        "rules_skipped": [
+          "bjt.separation.comp.1",
+          "cap_mk.ongrid.1",
+          "comp.separation.guard_ring_mk.1",
+          "comp.tap_distance.nwell.lv.1",
+          "comp.tap_distance.psub.lv.1",
+          "comp.width.moscap.1",
+          "diode_mk.ongrid.1",
+          "dnwell.ongrid.1",
+          "drc_bjt.ongrid.1",
+          "efuse_mk.enclosing.lvs_source.1",
+          "efuse_mk.ongrid.1",
+          "efuse_mk.space.1",
+          "esd.area.1",
+          "esd.holes_area.1",
+          "esd.overlap.comp.1",
+          "esd.separation.nplus.1",
+          "esd.separation.pplus.1",
+          "esd.space.1",
+          "esd.width.1",
+          "fusetop.ongrid.1",
+          "ldmos_xtor.enclosing.mvpsd.1",
+          "metal1.separation.guard_ring_mk.1",
+          "metal2.separation.guard_ring_mk.1",
+          "metal3.separation.guard_ring_mk.1",
+          "metal4.separation.guard_ring_mk.1",
+          "metal5.separation.guard_ring_mk.1",
+          "metaltop.ongrid.1",
+          "metaltop.separation.guard_ring_mk.1",
+          "metaltop.space.1",
+          "metaltop.width.1",
+          "mim.enclosing.fusetop.1",
+          "mim.enclosing.via4.1",
+          "mim.space.1",
+          "mim_l_mk.ongrid.1",
+          "mvpsd.ongrid.1",
+          "mvsd.ongrid.1",
+          "mvsd.separation.dnwell.1",
+          "mvsd.width.1",
+          "nwell.separation.guard_ring_mk.1",
+          "pad.enclosing.metal5.1",
+          "pad.ongrid.1",
+          "plfuse.ongrid.1",
+          "plfuse.separation.comp.1",
+          "plfuse.separation.esd.1",
+          "plfuse.separation.nplus.1",
+          "plfuse.separation.resistor.1",
+          "plfuse.separation.sab.1",
+          "poly2.enclosing.sab.1",
+          "poly2.separation.guard_ring_mk.1",
+          "res_mk.ongrid.1",
+          "resistor.ongrid.1",
+          "sab.area.1",
+          "sab.ongrid.1",
+          "sab.separation.contact.1",
+          "sab.space.1",
+          "sab.width.1"
+        ],
+        "deck_scope": [
+          "10.4.2 MIM Option B",
+          "10.7 DRC_BJT Mark Layer",
+          "7.12 Contact",
+          "7.13 Metaln",
+          "7.14 Vian",
+          "7.15 MetalTop",
+          "7.4 Nwell",
+          "7.5 Comp",
+          "7.7 Poly2",
+          "7.8 Nplus",
+          "7.9 Pplus",
+          "9.1 Bond Pad",
+          "EF",
+          "ESD",
+          "GR",
+          "MDN",
+          "MDP",
+          "OFFGRID",
+          "SB"
+        ]
+      }
+    },
+    "4": {
+      "file": "verification/records/lvs-supply/artifacts/20261225-153438-368d7b6/lvs.json",
+      "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec"
     },
     "9": {
       "file": "signoff/envelopes/item9.json",
@@ -65,6 +168,20 @@
     "10": {
       "file": "signoff/envelopes/item10.json",
       "content_hash": "sha256:ea0bbeb9462f619c65f973d1401ed1da811072e07ab6ad229ae2a05d54085ad8"
-    }
+    },
+    "11": [
+      {
+        "file": "verification/records/lvs-supply/artifacts/20261225-153438-368d7b6/erc.json",
+        "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec"
+      },
+      {
+        "file": "verification/records/lvs-supply/artifacts/20261225-153438-368d7b6/lvs.json",
+        "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec"
+      },
+      {
+        "file": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/place-and-route.json",
+        "content_hash": "sha256:3bbd1966a3a0e465a52f0d3c826f10fb9ff4963bdad83277268dbf98cdb59db6"
+      }
+    ]
   }
 }
