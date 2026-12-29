@@ -86,6 +86,36 @@ are in
   the SPEF has to be rejected, and the clock-only run has to agree on hold.
 - The script exits non-zero if a view misses, after writing the evidence.
 
+## 20 ns stretch experiment
+
+Run from the repository root with the same pinned environment and OpenROAD on
+`PATH`. Generate the native klt requests once, then select a pair by name.
+For example, these commands run attempt A.
+
+```bash
+./scripts/setup-env.sh
+python3 flow/stretch_requests.py
+speed=verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d
+run=a
+python3 flow/run_par.py --request "flow/build/stretch-requests/par/$run.json" \
+    --synth-report "$speed/synthesize-modexp-speed.json"
+python3 flow/run_signoff_sta.py --request "flow/build/stretch-requests/sta/$run.json"
+```
+
+Repeat the last two commands with `run=b`, `run=c` and `run=d`. Each P&R request
+reads the same committed speed netlist. The synthesis report binds that
+netlist by SHA-256 for the bit-exact check. Each STA request points at the DEF
+and SPEF from its own route. The runner reads the adjacent as-built Verilog
+to select the register instances. The five views, port constraints, propagated
+clock, and all three signoff controls come from the 40 ns flow. A measured
+timing miss produces a nonzero exit after the controls and summary are written.
+
+For a selected request `<name>.json`, the runners keep scratch and evidence in
+`flow/build/par-runs/<name>/` and `flow/build/sta-runs/<name>/`. Give distinct
+runs distinct filenames. The P&R request's `outputs.dir` points to the `run/`
+directory of its scratch tree, relative to the request file. With no arguments
+the runners use the 40 ns requests and their original directories.
+
 ## Structural power delivery (T1 item 11)
 
 **Every `klt place-and-route` request in this directory carries a `power`

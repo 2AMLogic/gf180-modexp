@@ -4,7 +4,7 @@
     ./scripts/setup-env.sh     # once
     python3 flow/run_par.py    # about five minutes
 
-Synthesizes with `flow/synthesize-modexp.json`, routes that netlist with
+By default, synthesizes with `flow/synthesize-modexp.json`, routes that netlist with
 `flow/request-par.json`, and runs `klt drc --deck gf180mcu` on the GDS. It also
 checks the netlist before and after place-and-route bit for bit against `pow`,
 and shows that the same DRC command reports a violation drawn into a copy of
@@ -18,6 +18,7 @@ The evidence written up to that point stays where it is.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import shutil
@@ -36,8 +37,6 @@ from run_prelayout import (  # also puts verification/ on sys.path
 from _repo_utils import KltInvocationError, reexec_into_venv_if_needed, sha256_of
 from netlist_check import check_netlist
 
-BUILD = FLOW / "build" / "par"
-EVIDENCE = BUILD / "evidence"
 REQUEST = FLOW / "request-par.json"
 
 # The control: two Metal1 squares 0.1 um apart, well clear of the routed die.
@@ -63,31 +62,30 @@ def klt_json(klt: str, args: list[str], report: Path) -> tuple[int, dict]:
     return done.returncode, document
 
 
-def bit_exact(klt: str, synth_report: Path, netlist: Path, name: str) -> dict:
-    out_dir = BUILD / f"check-{name}"
+def bit_exact(klt: str, synth_report: Path, netlist: Path, name: str, evidence: Path) -> dict:
+    out_dir = evidence.parent / f"check-{name}"
     result = check_netlist(klt, synth_report, netlist, out_dir)
-    shutil.copy(out_dir / "transcript.jsonl", EVIDENCE / f"netlist-check-{name}.jsonl")
-    shutil.copy(out_dir / "report.json", EVIDENCE / f"netlist-check-{name}.json")
+    shutil.copy(out_dir / "transcript.jsonl", evidence / f"netlist-check-{name}.jsonl")
+    shutil.copy(out_dir / "report.json", evidence / f"netlist-check-{name}.json")
     if result.pop("problems"):
         raise FlowError(f"the {name} netlist is not bit-exact: see {out_dir}")
     return result
 
 
-def synthesize(klt: str) -> tuple[Path, Path]:
-    netlist = netlist_path("40ns")
-    if (FLOW / load(REQUEST)["netlist"]).resolve() != netlist.resolve():
-        raise FlowError(f"{REQUEST.name} does not read the netlist synthesis writes")
+def synthesize(klt: str, netlist: Path, evidence: Path) -> Path:
+    if netlist != netlist_path("40ns").resolve():
+        raise FlowError("supply --synth-report for a previously synthesized netlist")
     shutil.rmtree(netlist.parent, ignore_errors=True)
-    report = EVIDENCE / "synthesize-modexp.json"
+    report = evidence / "synthesize-modexp.json"
     code, _ = klt_json(klt, ["synthesize", rel(FLOW / "synthesize-modexp.json")], report)
     if code != 0:
         raise FlowError(f"klt synthesize exited {code}")
-    return report, netlist
+    return report
 
 
-def place_and_route(klt: str, netlist: Path) -> tuple[dict, dict[str, Path]]:
+def place_and_route(klt: str, request: Path, netlist: Path, evidence: Path) -> tuple[dict, dict[str, Path]]:
     """Run the request and copy the run's own output files to the evidence."""
-    code, response = klt_json(klt, ["place-and-route", rel(REQUEST)], EVIDENCE / "place-and-route.json")
+    code, response = klt_json(klt, ["place-and-route", rel(request)], evidence / "place-and-route.json")
     if code != 0 or response.get("status") != "ok" or response.get("stage_reached") != "route":
         raise FlowError(f"place-and-route did not finish: exit {code}, see place-and-route.json")
     power = response["power"]
@@ -109,12 +107,12 @@ def place_and_route(klt: str, netlist: Path) -> tuple[dict, dict[str, Path]]:
     kept = {}
     for kind, source in outputs.items():
         source = ROOT / source
-        kept[kind] = EVIDENCE / source.name
+        kept[kind] = evidence / source.name
         shutil.copy(source, kept[kind])
     return response, kept
 
 
-def check_as_built(klt: str, synth_report: Path, verilog: Path) -> dict:
+def check_as_built(klt: str, synth_report: Path, verilog: Path, evidence: Path) -> dict:
     """The bit-exact check on the netlist place-and-route wrote.
 
     `check_netlist` takes a synthesis report and refuses a netlist with another
@@ -122,9 +120,9 @@ def check_as_built(klt: str, synth_report: Path, verilog: Path) -> dict:
     """
     report = load(synth_report)
     report["netlist_sha256"] = sha256_of(verilog, prefix=False)
-    staged = BUILD / "as-built-synthesize.json"
+    staged = evidence.parent / "as-built-synthesize.json"
     staged.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    return bit_exact(klt, staged, verilog, "as-built")
+    return bit_exact(klt, staged, verilog, "as-built", evidence)
 
 
 def run_drc(klt: str, gds: Path, report: Path) -> tuple[int, dict]:
@@ -132,7 +130,7 @@ def run_drc(klt: str, gds: Path, report: Path) -> tuple[int, dict]:
     return klt_json(klt, args, report)
 
 
-def drc_control(klt: str, gds: Path) -> dict:
+def drc_control(klt: str, gds: Path, evidence: Path) -> dict:
     """The same DRC command on a copy with one spacing violation drawn in."""
     import klayout.db as kdb  # installed with klt, so only inside .venv
 
@@ -141,10 +139,10 @@ def drc_control(klt: str, gds: Path) -> dict:
     shapes = layout.cell("modexp").shapes(layout.layer(*CONTROL_LAYER))
     for box in CONTROL_BOXES_UM:
         shapes.insert(kdb.DBox(*box))
-    scratch = BUILD / "drc-control" / gds.name
+    scratch = evidence.parent / "drc-control" / gds.name
     scratch.parent.mkdir()
     layout.write(str(scratch))
-    code, report = run_drc(klt, scratch, EVIDENCE / "drc-control.json")
+    code, report = run_drc(klt, scratch, evidence / "drc-control.json")
     result = {
         "drawn": {"layer": "/".join(map(str, CONTROL_LAYER)), "boxes_um": CONTROL_BOXES_UM},
         "exit_code": code,
@@ -158,20 +156,45 @@ def drc_control(klt: str, gds: Path) -> dict:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Route and check a WIDTH=16 netlist.")
+    parser.add_argument("--request", type=Path, default=REQUEST, help="klt place-and-route request")
+    parser.add_argument("--synth-report", type=Path, help="synthesis report matching the request's netlist")
+    args = parser.parse_args()
+    request = args.request.resolve()
+    config = load(request)
+    netlist = (request.parent / config["netlist"]).resolve()
+    build = FLOW / "build" / "par"
+    if request != REQUEST:
+        if request.stem in (".", ".."):
+            parser.error("choose a request filename with a run name before its extension")
+        build = FLOW / "build" / "par-runs" / request.stem
+    output = (request.parent / config["outputs"]["dir"]).resolve()
+    if not output.is_relative_to(build / "run"):
+        expected = os.path.relpath(build / "run", request.parent)
+        raise FlowError(f"{request}: set outputs.dir to {expected} or a subdirectory")
+    synth_report = args.synth_report.resolve() if args.synth_report else None
+    if any(p.is_relative_to(build) for p in (request, netlist, synth_report) if p):
+        raise FlowError(f"place inputs outside the scratch directory {build}")
+    evidence = build / "evidence"
     use_pinned_pdk()
     klt = pinned_klt()
-    shutil.rmtree(BUILD, ignore_errors=True)
-    EVIDENCE.mkdir(parents=True)
+    shutil.rmtree(build, ignore_errors=True)
+    evidence.mkdir(parents=True)
 
-    synth_report, netlist = synthesize(klt)
-    shutil.copy(netlist, EVIDENCE / "modexp_synth.v")
-    checks = {"synthesized": bit_exact(klt, synth_report, netlist, "synthesized")}
-    response, kept = place_and_route(klt, netlist)
-    checks["as_built"] = check_as_built(klt, synth_report, kept["verilog"])
-    drc_code, drc = run_drc(klt, kept["gds"], EVIDENCE / "drc.json")
-    control = drc_control(klt, kept["gds"])
+    if synth_report is None:
+        synth_report = synthesize(klt, netlist, evidence)
+    shutil.copy(netlist, evidence / "modexp_synth.v")
+    checks = {"synthesized": bit_exact(klt, synth_report, netlist, "synthesized", evidence)}
+    response, kept = place_and_route(klt, request, netlist, evidence)
+    checks["as_built"] = check_as_built(klt, synth_report, kept["verilog"], evidence)
+    drc_code, drc = run_drc(klt, kept["gds"], evidence / "drc.json")
+    control = drc_control(klt, kept["gds"], evidence)
 
-    inputs = [ROOT / "rtl" / "modexp.v", FLOW / "synthesize-modexp.json", REQUEST]
+    inputs = [
+        ROOT / "rtl" / "modexp.v",
+        synth_report if args.synth_report else FLOW / "synthesize-modexp.json",
+        request,
+    ]
     spef = response["spef_sta"]
     summary = {
         "klt_git_commit": response["provenance"]["klt_git_commit"],
@@ -180,7 +203,7 @@ def main() -> int:
         "inputs": {rel(path): sha256_of(path, prefix=False) for path in inputs},
         "outputs": {
             path.name: sha256_of(path, prefix=False)
-            for path in sorted([EVIDENCE / "modexp_synth.v", EVIDENCE / "place-and-route.json", *kept.values()])
+            for path in sorted([evidence / "modexp_synth.v", evidence / "place-and-route.json", *kept.values()])
         },
         "area": {key: response[key] for key in ("core_area_um2", "die_area_um2", "utilization_pct")},
         "power": {key: response["power"][key] for key in ("pdn", "tapcell_master")},
@@ -197,9 +220,9 @@ def main() -> int:
         "drc_control": control,
     }
     text = json.dumps(summary, indent=2) + "\n"
-    (EVIDENCE / "summary.json").write_text(text, encoding="utf-8")
+    (evidence / "summary.json").write_text(text, encoding="utf-8")
     print(text)
-    print(f"Evidence: {rel(EVIDENCE)}")
+    print(f"Evidence: {rel(evidence)}")
     if drc["status"] != "clean" or drc["violation_count"] != 0:
         raise FlowError(f"DRC is not clean: {drc['violation_count']} violations")
     return 0
