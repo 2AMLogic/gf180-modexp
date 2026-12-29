@@ -72,7 +72,8 @@ python3 flow/run_signoff_sta.py    # about a minute
 `sta-signoff.json` is the constraint set of `spec/target-spec.md` §5.2 at 40 ns on
 the committed DEF and SPEF of
 [place-and-route record `20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md).
-After a new layout, point its `def` and `spef` at the new artifacts. The script
+To time another layout, copy the request, set `def` and `spef` relative to the
+copy, and pass it with `--request`. The script
 adds `report_instances` (every flip-flop of the as-built netlist) to a staged
 copy, and `signoff_sta.py` turns the response into the §5 table. Recorded results
 are in
@@ -90,7 +91,8 @@ are in
 
 Run from the repository root with the same pinned environment and OpenROAD on
 `PATH`. Generate the native klt requests once, then select a pair by name.
-For example, these commands run attempt A.
+For example, these commands run attempt A. The
+[comparison record](../verification/records/stretch-20ns/records/20261229-200223-beb58eb.md) gives the settings and measurements for A through E.
 
 ```bash
 ./scripts/setup-env.sh
