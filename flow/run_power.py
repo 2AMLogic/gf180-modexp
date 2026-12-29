@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Estimate the power of the committed routed layout from simulated activity.
 
-    python3 flow/run_power.py     # a few minutes, one process at a time
+    python3 flow/run_power.py     # one process at a time; many minutes
+    python3 flow/run_power.py --parasitics-only   # the SPEF coverage check alone
 
 Simulates the as-built netlist with the PDK's cell models (zero delay) in three
 cases, writes a VCD of each capture window, and runs OpenROAD `report_power` on
@@ -16,7 +17,10 @@ Controls, all of which have to behave:
   with every value padded; the unpadded one is run too and has to disagree);
 - an 80 ns analysis of the 40 ns VCD leaves the logic's dynamic power as it
   was, so it is not a frequency scaling;
-- a wrong VCD scope leaves pins unannotated.
+- a wrong VCD scope leaves pins unannotated;
+- a SPEF holding only the supply nets is rejected.
+
+Every accepted analysis also needs parasitics on every driver that has a load.
 
 Files to keep land in `flow/build/power/evidence/`. Exits non-zero if a tool or
 the PDK is not the pinned one, a result differs from `pow`, or a check fails.
@@ -31,6 +35,7 @@ import platform
 import random
 import shutil
 import subprocess
+import sys
 from collections import Counter
 from pathlib import Path
 
@@ -42,7 +47,10 @@ from power_report import (
     annotation,
     check_results,
     pad_vectors,
+    parasitic_coverage,
     power_table,
+    supply_only_spef,
+    tcl_word,
     vcd_port_transitions,
 )
 
@@ -148,34 +156,56 @@ foreach pin $pins {
 """
 
 
-def analyse(name: str, view: str, period: int, vcd: Path, *, scope: str = "activity_tb/dut", dump: bool = False) -> str:
-    """One OpenROAD process: one view, one period, one VCD."""
+CONNECTIONS = """
+set block [ord::get_db_block]
+foreach term [concat [$block getBTerms] [$block getITerms]] {
+    set net [$term getNet]
+    set others [expr {$net eq "NULL" ? 0 : [llength [$net getBTerms]] + [llength [$net getITerms]] - 1}]
+    puts "CONN [$term getName] $others"
+}
+"""
+
+
+def analyse(
+    name: str, view: str, period: int, vcd: Path | None, *,
+    scope: str = "activity_tb/dut", dump: bool = False, spef: Path = SPEF,
+) -> str:
+    """One OpenROAD process: one view, one period, one VCD.
+
+    Fails when the SPEF leaves a driver that has a load without parasitics.
+    """
     cells = cell_dir()
     script = BUILD / f"{name}.tcl"
-    script.write_text(f"""read_liberty {cells}/lib/{CELLS}__{view}.lib
-read_lef {cells}/techlef/{CELLS}__nom.tlef
-read_lef {cells}/lef/{CELLS}.lef
-read_def {DEF}
+    power = "" if vcd is None else f"""read_vcd -scope {tcl_word(scope)} {tcl_word(vcd)}
+report_activity_annotation
+report_power -digits 6
+{DUMP if dump else ""}"""
+    script.write_text(f"""read_liberty {tcl_word(cells / "lib" / f"{CELLS}__{view}.lib")}
+read_lef {tcl_word(cells / "techlef" / f"{CELLS}__nom.tlef")}
+read_lef {tcl_word(cells / "lef" / f"{CELLS}.lef")}
+read_def {tcl_word(DEF)}
 create_clock -name clk -period {period} [get_ports clk]
 set_propagated_clock [get_clocks clk]
 set_input_delay 0 -clock clk [all_inputs -no_clocks]
 set_output_delay 0 -clock clk [all_outputs]
-read_spef {SPEF}
+read_spef {tcl_word(spef)}
 puts "=== REPORT {name}"
-read_vcd -scope {scope} {vcd}
-report_activity_annotation
-report_power -digits 6
-{DUMP if dump else ""}""")
-    log = run(["openroad", "-no_splash", "-no_init", "-exit", str(script)])
+report_parasitic_annotation -report_unannotated
+{CONNECTIONS}{power}""")
+    log = run(["openroad", "-no_splash", "-no_init", "-exit", script.relative_to(ROOT).as_posix()])
     _, marker, report = log.partition(f"=== REPORT {name}\n")
     if not marker or "\nError" in report:
         raise FlowError(f"{name}: OpenROAD gave no report:\n{log[-3000:]}")
+    try:
+        parasitic_coverage(report)
+    except Unreadable as exc:
+        raise Unreadable(f"{name}: {exc}") from None
     return report
 
 
 def keep(name: str, report: str) -> None:
     """Keep the report without the per-pin lines."""
-    kept = [line for line in report.splitlines() if not line.startswith("ACT ")]
+    kept = [line for line in report.splitlines() if not line.startswith(("ACT ", "CONN "))]
     (EVIDENCE / "reports" / f"{name}.txt").write_text("\n".join(kept) + "\n")
 
 
@@ -258,7 +288,36 @@ def tables(results: dict, views: list[str]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def main() -> int:
+def supply_only_control(view: str, vcd: Path | None) -> str:
+    """The error that rejects a SPEF holding only the supply nets."""
+    supply = BUILD / "supply-only.spef"
+    supply.write_text(supply_only_spef(SPEF.read_text()))
+    try:
+        analyse("control-supply-only-spef", view, 40, vcd, spef=supply)
+    except Unreadable as exc:
+        return str(exc)
+    raise FlowError("a SPEF with only the supply nets was accepted")
+
+
+def check_parasitics(views: list[str]) -> int:
+    """The SPEF coverage at every view and its control, with no activity."""
+    result = {
+        "parasitics": {view: parasitic_coverage(analyse(f"parasitics-{view}", view, 40, None)) for view in views},
+        "control_supply_only_spef": {"rejected_with": supply_only_control(views[0], None)},
+        "inputs": {
+            p.relative_to(ROOT).as_posix(): sha256_of(p, prefix=False)
+            for p in (NETLIST, DEF, SPEF, FLOW / "run_power.py", FLOW / "power_report.py")
+        },
+    }
+    text = json.dumps(result, indent=2) + "\n"
+    (EVIDENCE / "parasitics.json").write_text(text)
+    print(text)
+    return 0
+
+
+def main(argv: list[str]) -> int:
+    if argv not in ([], ["--parasitics-only"]):
+        raise FlowError(f"unknown arguments: {argv}")
     use_pinned_pdk()
     openroad = run(["openroad", "-version"]).split()[0]
     if openroad != OPENROAD_VERSION:
@@ -266,8 +325,10 @@ def main() -> int:
     views = load(FLOW / "sta-signoff.json")["pdk"]["corners"]
     shutil.rmtree(BUILD, ignore_errors=True)
     (EVIDENCE / "reports").mkdir(parents=True)
+    if argv:
+        return check_parasitics(views)
 
-    captures, power, use = {}, {}, {}
+    captures, power, use, coverage = {}, {}, {}, {}
     for period in PERIODS_NS:
         simulation = compile_testbench(period)
         for case in CASES:
@@ -279,6 +340,7 @@ def main() -> int:
                 keep(name, report)
                 if annotation(report)["unannotated"]:
                     raise FlowError(f"{name}: unannotated pins")
+                coverage[name] = parasitic_coverage(report)
                 if first:
                     use[f"{case}-{period}ns"] = activity_use(name, report, captured)
                 power.setdefault(case, {}).setdefault(str(period), {})[view] = power_table(report)
@@ -308,6 +370,8 @@ def main() -> int:
         misread = str(exc)
     else:
         raise FlowError("the unpadded VCD was read correctly: the padding can go")
+
+    rejected = supply_only_control(views[0], vcd)
 
     ratios = {}
     for view in views:
@@ -363,11 +427,13 @@ def main() -> int:
             for (case, period), c in captures.items()
         },
         "activity": use,
+        "parasitics": coverage,
         "power_w": power,
         "energy_random_40ns": energy,
         "ratios": ratios,
         "control_sdc_period_only": {"logic_dynamic_ratio": logic_ratio, "power_w": only_sdc},
         "control_wrong_scope": wrong,
+        "control_supply_only_spef": {"rejected_with": rejected},
         "control_unpadded_vcd": {"first_disagreement": misread, "power_w": unpadded},
     }
     (EVIDENCE / "summary.json").write_text(json.dumps(results, indent=2) + "\n")
@@ -380,6 +446,6 @@ def main() -> int:
 
 if __name__ == "__main__":
     try:
-        raise SystemExit(main())
+        raise SystemExit(main(sys.argv[1:]))
     except (FlowError, Unreadable) as exc:
         raise SystemExit(f"FATAL: {exc}")

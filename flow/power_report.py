@@ -60,6 +60,53 @@ def power_table(text: str) -> dict[str, dict[str, float]]:
     return table
 
 
+def tcl_word(value) -> str:
+    """The value as one literal Tcl word, whatever spaces or `$[]{}` it holds."""
+    text = str(value)
+    if "\n" in text:
+        raise Unreadable(f"a newline in {text!r}")
+    return re.sub(r"([^A-Za-z0-9_./+-])", r"\\\1", text)
+
+
+def supply_only_spef(text: str) -> str:
+    """The SPEF with only the VDD and VSS net sections, for the control."""
+    head = text.partition("*D_NET")[0]
+    names = dict(re.findall(r"^(\*\d+) (\S+)$", head, re.M))
+    kept = [
+        block for block in re.findall(r"^\*D_NET.*?^\*END\n", text, re.M | re.S)
+        if names.get(block.split()[1], block.split()[1]) in ("VDD", "VSS")
+    ]
+    if len(kept) != 2:
+        raise Unreadable(f"{len(kept)} supply net sections in the SPEF, not 2")
+    return head + "\n".join(kept)
+
+
+def parasitic_coverage(text: str) -> dict[str, list[str]]:
+    """The drivers `read_spef` left without parasitics, once none has a load.
+
+    Takes `report_parasitic_annotation -report_unannotated` and, for every port
+    and instance pin, a `CONN <pin> <other pins on its net>` line. A driver
+    with nothing else on its net, such as the output of a dummy `clkload` cell,
+    has no wire to annotate. Activity annotation says nothing about this.
+    """
+    loads = {pin: int(n) for pin, n in re.findall(r"^CONN (\S+) (\d+)$", text, re.M)}
+    found = {}
+    for key, kind in (("unannotated", "unannotated"), ("partially_unannotated", "partially unannotated")):
+        head = re.search(rf"^Found (\d+) {kind} drivers\.\n((?:[ \t]+\S+\n)*)", text, re.M)
+        if not head:
+            raise Unreadable(f"no count of {kind} drivers")
+        pins = head[2].split()
+        if len(pins) != int(head[1]):
+            raise Unreadable(f"{len(pins)} {kind} drivers listed, {head[1]} counted")
+        connected = [pin for pin in pins if loads.get(pin) != 0]
+        if connected:
+            raise Unreadable(
+                f"{len(connected)} connected drivers are {kind} by the SPEF, such as {connected[:5]}"
+            )
+        found[key] = pins
+    return found
+
+
 def annotation(text: str) -> dict[str, int]:
     """The pin counts of `report_activity_annotation`.
 

@@ -89,7 +89,8 @@ are in
 ## Power from simulated activity
 
 ```bash
-python3 flow/run_power.py                # a few minutes, one process at a time
+python3 flow/run_power.py                # one process at a time; many minutes
+python3 flow/run_power.py --parasitics-only   # SPEF coverage check alone
 python3 verification/test_power_report.py   # self-test, no PDK or tools
 ```
 
