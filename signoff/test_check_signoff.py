@@ -18,6 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "signoff" / "check_signoff.py"
 REPORT = "signoff/tier-report.json"
+PAR = "verification/records/place-and-route/artifacts/20261225-121815-f3160b0"
+LVS = "verification/records/lvs-supply/artifacts/20261225-153438-368d7b6"
 
 
 def one_byte(path: Path) -> None:
@@ -55,8 +57,14 @@ CASES = [
     ("netlist, one byte",
      "verification/records/synthesis-baseline/artifacts/"
      "20261223-082806-7495a2d/modexp-40ns.v", one_byte, "modexp-40ns.v"),
+    ("layout, one byte", f"{PAR}/modexp.gds", one_byte, f"{PAR}/modexp.gds"),
+    ("DRC report, one byte", f"{PAR}/drc.json", one_byte, f"{PAR}/drc.json"),
+    ("P&R report, one byte", f"{PAR}/place-and-route.json", one_byte,
+     f"{PAR}/place-and-route.json"),
+    ("LVS report, one byte", f"{LVS}/lvs.json", one_byte, f"{LVS}/lvs.json"),
+    ("ERC report, one byte", f"{LVS}/erc.json", one_byte, f"{LVS}/erc.json"),
     ("license, one byte", "LICENSE", one_byte, "LICENSE"),
-    ("report: unmet item marked met", REPORT, set_status(3, "met"), "items.2.status"),
+    ("report: unmet item marked met", REPORT, set_status(5, "met"), "items.4.status"),
     ("report: met item marked unmet", REPORT, set_status(1, "unmet"), "items.0.status"),
     ("report missing", REPORT, Path.unlink, "could not check"),
     ("spec status changed", "spec/target-spec.md",

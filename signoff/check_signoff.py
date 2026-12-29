@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Check that the committed signoff record still follows from the tree.
 
-Four things have to hold:
+Five things have to hold:
 
 - each attestation envelope reproduces from its inventory
   (`klt signoff --attest N --check`), which names a changed file;
+- each run report the manifest cites under `verification/records/` has the
+  sha256 its run record lists. `klt` pins a report's layout or netlist, not the
+  report's own bytes;
 - the tier report reproduces from the block manifest
   (`klt signoff --manifest ... --check`), which catches a hand-edited status
   and a stale manifest pin;
@@ -22,13 +25,14 @@ Exits 0 when everything holds, 1 otherwise, including when `klt` itself fails.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
-ITEMS = (1, 9, 10)
+ITEMS = (1, 2, 9, 10)
 MANIFEST = "signoff/block-manifest.json"
 REPORT = "signoff/tier-report.json"
 SPEC = "spec/target-spec.md"
@@ -52,11 +56,10 @@ def klt_json(klt: str, root: Path, args: list[str]) -> tuple[int, dict]:
 def attestation_problems(klt: str, root: Path, item: int) -> list[str]:
     inventory = f"signoff/item{item}-inventory.json"
     envelope = f"signoff/envelopes/item{item}.json"
-    code, result = klt_json(
-        klt,
-        root,
-        ["--attest", str(item), "--inventory", inventory, "--check", envelope],
-    )
+    args = ["--attest", str(item), "--inventory", inventory, "--check", envelope]
+    if item == 2:  # the layout stream is not an inventory field
+        args += ["--input", json.loads((root / envelope).read_text(encoding="utf-8"))["source"]]
+    code, result = klt_json(klt, root, args)
     if code == 0 and result["status"] == "match":
         return []
     problems = []
@@ -88,6 +91,30 @@ def report_problems(klt: str, root: Path) -> list[str]:
                 path = path["path"] if isinstance(path, dict) else path
                 problems.append(f"item {item['id']}: {member['status']}: {path}")
     return problems or [f"{REPORT}: {result['status']} (exit {code})"]
+
+
+def cited_files(entry) -> list[str]:
+    """The files one manifest evidence entry cites, compound entries included."""
+    if isinstance(entry, list):
+        return [name for part in entry for name in cited_files(part)]
+    return [entry["file"]]
+
+
+def record_problems(root: Path) -> list[str]:
+    """Cited run reports whose bytes differ from what their run record lists."""
+    manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
+    cited = {name for entry in manifest["evidence"].values() for name in cited_files(entry)}
+    problems = []
+    for name in sorted(cited):
+        path = Path(name)
+        if path.parts[:2] != ("verification", "records"):
+            continue
+        # verification/records/<experiment>/artifacts/<id>/<file>
+        record = path.parents[2] / "records" / f"{path.parent.name}.md"
+        row = f"| `{path.name}` | `{hashlib.sha256((root / path).read_bytes()).hexdigest()}` |"
+        if row not in (root / record).read_text(encoding="utf-8").splitlines():
+            problems.append(f"{name}: changed: not the sha256 {record.as_posix()} lists")
+    return problems
 
 
 def spec_rows(text: str) -> tuple[str, dict]:
@@ -125,6 +152,7 @@ def check(klt: str, root: Path) -> list[str]:
     problems = []
     try:
         problems += manifest_problems(root)
+        problems += record_problems(root)
         for item in ITEMS:
             problems += attestation_problems(klt, root, item)
         problems += report_problems(klt, root)
