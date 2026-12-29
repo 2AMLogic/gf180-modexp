@@ -8,7 +8,8 @@ Two things the simulator cannot take as they are:
   second replaces the first. `merge_iopaths` writes one unconditional entry per
   arc with, per output transition, the largest (`max`) or smallest (`min`) of
   all the values. State and input-edge dependence is lost; every delay of the
-  export lies between the `min` and the `max` file.
+  export lies between the `min` and the `max` file, except that a negative one
+  is written as 0.
 - **Cell models.** Icarus discards `ifnone` paths that are edge sensitive, which
   is how the gf180mcu models declare XOR, XNOR and mux-select arcs, so those
   would run with no delay. `fix_cell_models` turns each such posedge/negedge
@@ -29,7 +30,21 @@ def _merge(values: list[str], pick) -> str:
     triples = [v.split(":") for v in values if v]
     if not triples:
         return "()"
-    return "(" + ":".join(f"{pick(float(t[k]) for t in triples):.3f}" for k in range(3)) + ")"
+    # A simulator cannot apply a negative delay and uses 0; write that here, so
+    # that the file holds what runs. `negative_values` counts what this changes.
+    return "(" + ":".join(f"{max(0.0, pick(float(t[k]) for t in triples)):.3f}" for k in range(3)) + ")"
+
+
+def negative_values(arcs: dict, pick) -> tuple[int, float]:
+    """How many merged `typ` values are below 0, and the lowest one."""
+    found = [
+        low
+        for entries in arcs.values()
+        for k in (0, 1)
+        if (values := [float(e[k].split(":")[1]) for e in entries if e[k]])
+        and (low := pick(values)) < 0
+    ]
+    return len(found), min(found, default=0.0)
 
 
 def cell_arcs(sdf: str) -> dict:

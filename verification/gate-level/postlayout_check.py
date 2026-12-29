@@ -164,7 +164,12 @@ def account(exports: dict, netlist_text: str) -> dict:
     typed = {n: c for c, n in re.findall(r'\(CELLTYPE "gf180mcu_fd_sc_mcu9t5v0__(\w+)"\)\s*\(INSTANCE ([^\s)]+)\)', exports["arcs"])}
     need(in_sdf == in_netlist.keys(), f"instances differ: {sorted(in_sdf ^ in_netlist.keys())[:5]}")
     need(all(typed[n] == c for n, c in in_netlist.items()), "cell types differ between SDF and netlist")
+    clamped = {
+        variant: dict(zip(("values", "lowest_ns"), postlayout_sdf.negative_values(arcs, pick)))
+        for variant, pick in (("max", max), ("min", min))
+    }
     return {
+        "negative_delays_written_as_zero": clamped,
         "netlist_instances": len(in_netlist),
         "sdf_instances": len(in_sdf),
         "instance_map": "identity: SDF instance names and cell types equal the netlist's",
