@@ -102,7 +102,7 @@ python3 flow/run_par.py --request "flow/build/stretch-requests/par/$run.json" \
 python3 flow/run_signoff_sta.py --request "flow/build/stretch-requests/sta/$run.json"
 ```
 
-Repeat the last two commands with `run=b`, `run=c` and `run=d`. Each P&R request
+Repeat the last two commands with `run=b`, `run=c`, `run=d` and `run=e`. Each P&R request
 reads the same committed speed netlist. The synthesis report binds that
 netlist by SHA-256 for the bit-exact check. Each STA request points at the DEF
 and SPEF from its own route. The runner reads the adjacent as-built Verilog

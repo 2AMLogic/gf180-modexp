@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the four 20 ns P&R and five-view STA requests under flow/build/."""
+"""Write the 20 ns P&R and five-view STA requests under flow/build/."""
 
 import json
 import os
@@ -23,6 +23,7 @@ def main() -> None:
         ("b", 30, 1, 0.0),
         ("c", 30, 7, 0.0),
         ("d", 30, 7, 1.0),
+        ("e", 40, 7, 1.0),
     ):
         route = load(FLOW / "request-par.json")
         route["netlist"] = os.path.relpath(speed, requests / "par")
