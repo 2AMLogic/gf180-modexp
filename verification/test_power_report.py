@@ -103,6 +103,18 @@ class PowerReportTest(unittest.TestCase):
             with self.assertRaises(Unreadable):
                 parasitic_coverage(bad)
 
+    def test_partially_unannotated_driver_lists_its_loads(self):
+        # As OpenROAD prints it: the missing load sits under its driver.
+        text = (
+            "Found 0 unannotated drivers.\nFound 1 partially unannotated drivers.\n"
+            " _0578_/ZN\n  _0579_/A2\n"
+            "CONN _0578_/ZN 2\nCONN _0579_/A2 2\n"
+        )
+        with self.assertRaises(Unreadable) as caught:
+            parasitic_coverage(text)
+        self.assertIn("1 connected drivers are partially unannotated", str(caught.exception))
+        self.assertIn("_0578_/ZN (missing loads: _0579_/A2)", str(caught.exception))
+
     def test_supply_only_spef(self):
         head = "*NAME_MAP\n*1 VDD\n*2 VSS\n*3 a\n"
         nets = [f"*D_NET *{i} 0\n*END\n" for i in (1, 2, 3)]

@@ -88,6 +88,8 @@ def parasitic_coverage(text: str) -> dict[str, list[str]]:
     and instance pin, a `CONN <pin> <other pins on its net>` line. A driver
     with nothing else on its net, such as the output of a dummy `clkload` cell,
     has no wire to annotate. Activity annotation says nothing about this.
+    Under a partially unannotated driver, one level deeper, are the loads it
+    misses; they are not drivers, and the error names them with their driver.
     """
     loads = {pin: int(n) for pin, n in re.findall(r"^CONN (\S+) (\d+)$", text, re.M)}
     found = {}
@@ -95,13 +97,25 @@ def parasitic_coverage(text: str) -> dict[str, list[str]]:
         head = re.search(rf"^Found (\d+) {kind} drivers\.\n((?:[ \t]+\S+\n)*)", text, re.M)
         if not head:
             raise Unreadable(f"no count of {kind} drivers")
-        pins = head[2].split()
+        lines = head[2].splitlines()
+        missed: dict[str, list[str]] = {}  # driver -> the loads listed under it
+        for line in lines:
+            if len(line) - len(line.lstrip()) > len(lines[0]) - len(lines[0].lstrip()):
+                missed[driver].append(line.strip())
+            else:
+                driver = line.strip()
+                missed[driver] = []
+        pins = list(missed)
         if len(pins) != int(head[1]):
             raise Unreadable(f"{len(pins)} {kind} drivers listed, {head[1]} counted")
         connected = [pin for pin in pins if loads.get(pin) != 0]
         if connected:
+            named = [
+                f"{pin} (missing loads: {', '.join(missed[pin][:5])})" if missed[pin] else pin
+                for pin in connected[:5]
+            ]
             raise Unreadable(
-                f"{len(connected)} connected drivers are {kind} by the SPEF, such as {connected[:5]}"
+                f"{len(connected)} connected drivers are {kind} by the SPEF, such as {named}"
             )
         found[key] = pins
     return found

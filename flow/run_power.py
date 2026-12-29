@@ -22,7 +22,8 @@ Controls, all of which have to behave:
 
 Every accepted analysis also needs parasitics on every driver that has a load.
 
-Files to keep land in `flow/build/power/evidence/`. Exits non-zero if a tool or
+Files to keep land in `flow/build/power/evidence/`, and those of
+`--parasitics-only` in `flow/build/power-parasitics/evidence/`. Exits non-zero if a tool or
 the PDK is not the pinned one, a result differs from `pow`, or a check fails.
 """
 
@@ -56,6 +57,8 @@ from power_report import (
 
 BUILD = FLOW / "build" / "power"
 EVIDENCE = BUILD / "evidence"
+# `--parasitics-only` cleans its own directory, never the full run's evidence.
+PARASITICS_BUILD = FLOW / "build" / "power-parasitics"
 ARTIFACTS = ROOT / "verification" / "records" / "place-and-route" / "artifacts" / "20261225-121815-f3160b0"
 NETLIST, DEF, SPEF = (ARTIFACTS / n for n in ("modexp.v", "modexp.def", "modexp_route.spef"))
 TESTBENCH = ROOT / "verification" / "power" / "modexp_activity_tb.v"
@@ -158,9 +161,17 @@ foreach pin $pins {
 
 CONNECTIONS = """
 set block [ord::get_db_block]
+# A supply net has thousands of pins: list each net's once, not once per pin.
+array set pins_on {}
 foreach term [concat [$block getBTerms] [$block getITerms]] {
     set net [$term getNet]
-    set others [expr {$net eq "NULL" ? 0 : [llength [$net getBTerms]] + [llength [$net getITerms]] - 1}]
+    set others 0
+    if {$net ne "NULL"} {
+        if {![info exists pins_on($net)]} {
+            set pins_on($net) [expr {[llength [$net getBTerms]] + [llength [$net getITerms]]}]
+        }
+        set others [expr {$pins_on($net) - 1}]
+    }
     puts "CONN [$term getName] $others"
 }
 """
@@ -316,6 +327,7 @@ def check_parasitics(views: list[str]) -> int:
 
 
 def main(argv: list[str]) -> int:
+    global BUILD, EVIDENCE
     if argv not in ([], ["--parasitics-only"]):
         raise FlowError(f"unknown arguments: {argv}")
     use_pinned_pdk()
@@ -323,6 +335,8 @@ def main(argv: list[str]) -> int:
     if openroad != OPENROAD_VERSION:
         raise FlowError(f"openroad is {openroad}, not {OPENROAD_VERSION}")
     views = load(FLOW / "sta-signoff.json")["pdk"]["corners"]
+    if argv:
+        BUILD, EVIDENCE = PARASITICS_BUILD, PARASITICS_BUILD / "evidence"
     shutil.rmtree(BUILD, ignore_errors=True)
     (EVIDENCE / "reports").mkdir(parents=True)
     if argv:

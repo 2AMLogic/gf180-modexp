@@ -101,6 +101,8 @@ cell models (zero delay) in three cases, idle, random exponentiations and
 committed DEF and SPEF, at the five views of `sta-signoff.json`, at 40 ns and
 80 ns. It needs Icarus Verilog, OpenROAD 26Q3-1510 and the pinned PDK, not klt:
 `klt sta` takes no VCD ([klayout-tools#12032](https://github.com/2AMLogic/klayout-tools/issues/12032)).
+The full run writes to `flow/build/power/` and `--parasitics-only` to
+`flow/build/power-parasitics/`, so neither removes the other's evidence.
 The results are **simulated estimates**, recorded in
 [`verification/records/power/`](../verification/records/power/). The spec has no
 power target.
