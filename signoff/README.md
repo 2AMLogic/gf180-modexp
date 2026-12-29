@@ -105,7 +105,7 @@ them.
 | 5 Corner verification vs a ratified spec | The spec is not ratified. Neither the routed timing record (#18) nor the pre-layout timing is cited | Ratification (#1), then cite the five-view `klt sta` report and a committed `klt functional-verification` report |
 | 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
 | 7 Post-layout verification | No run with the extracted delays as exported. [Record `20261229-194947-977ae0f`](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md) is a bounded-delay experiment and is not cited: each cell arc was merged to its largest or smallest value, so its transitions differ from the conditional and edge-specific delays of the export | A run whose simulated transitions are verified against that export (#33) |
-| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. No issue covers it yet |
+| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. Power is recorded as a simulated estimate ([`20261229-190644-4d724b0`](../verification/records/power/records/20261229-190644-4d724b0.md), #36) and not cited. No issue covers the report yet |
 
 The equivalence proof of #19 would strengthen item 1's netlists; it closes no
 item by itself.
