@@ -3,7 +3,7 @@
 The block manifest for `modexp` and the tier report `klt signoff` grades from
 it, with the `klt` pinned in `layout/toolchain.json` (0.10.9).
 
-**The report says `tier: none`, with 8 of 11 T1 items met. No tier is claimed.**
+**The report says `tier: none`, with 7 of 11 T1 items met. No tier is claimed.**
 `spec/target-spec.md` is `Status: proposed`: every row of it is recorded in the
 manifest as not ratified.
 
@@ -28,7 +28,6 @@ npm run test:signoff                                           # the drift check
 | 2 Layout | The routed `modexp.gds` of record [`20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md) (sha256 `c975f88a…9eec`) and the eight files `python3 flow/run_par.py` reads, by sha256. A local rerun on 2026-12-29 gave a byte-identical GDS | `klt` and CI do not re-run place-and-route. OpenROAD and Yosys are not pinned by the bound files. What is drawn is left to items 3, 4 and 11 |
 | 3 DRC clean | `drc.json` of that record: `gf180mcu` deck `sha256:7c0dac60…f848c`, `clean`, 0 violations, on the GDS above | Everything under [DRC coverage gaps](#drc-coverage-gaps) |
 | 4 LVS clean | [`lvs.json`](../verification/records/lvs-supply/artifacts/20261225-153438-368d7b6/lvs.json), KLayout engine, the GDS above against the routed `modexp.v`: `status` `match`, `power_connectivity.status` `match` | The inside of a standard cell; cells are black boxes. `body_verification` is `unchecked` |
-| 7 Post-layout verification | The eight passing reports of [record `20261229-194947-977ae0f`](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md): 500 vectors and ten interface checks at 40 ns on the routed netlist with SDF, two views, `max` and `min` delays. Cited with `require_sdf_delay_complete`, so a report that left a delay out would not count | Timing checks (Icarus enforces none; see the signoff STA record). Delays per input state or edge: each cell arc was merged to its largest or smallest value. The grader reports `input_verified: null` for these citations: it re-hashes no input of a `functional-verification` report. The drift check compares each report with the sha256 its record lists, and the record ties the runs to the layout |
 | 9 Testbenches shipped | The bit-exact, interface, mutation, netlist-check, formal-equivalence and signoff-timing benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run. The equivalence proof needs Yosys and the PDK. Its attested cold start only tests the verdict logic; `python3 verification/formal/equiv_check.py` is the proof. Signoff timing needs the PDK. Its attested cold start only tests the extraction on a made-up fixture; `python3 flow/run_signoff_sta.py` times the layout |
 | 10 Repo hygiene | `LICENSE` by content, the README, spec and reproduction pages by presence, the `signoff` CI job, and the pin check with its failing cases | What the pages say. An edit to them is not drift |
 | 11 Power delivery | The [`erc.json`](../verification/records/lvs-supply/artifacts/20261225-153438-368d7b6/erc.json), the `lvs.json` of item 4 and the routed `place-and-route.json`; see [below](#power-delivery) | IR drop, electromigration and antenna. A tie passes with one connected tap per well shape |
@@ -98,14 +97,15 @@ check that the taps connect to `VDD` and `VSS`; both are in
 
 ## Unmet items
 
-The tool's reason is `no_evidence` for all three: the manifest cites nothing for
+The tool's reason is `no_evidence` for all four: the manifest cites nothing for
 them.
 
 | Item | Why it is unmet | Work that would close it |
 |---|---|---|
 | 5 Corner verification vs a ratified spec | The spec is not ratified. Neither the routed timing record (#18) nor the pre-layout timing is cited | Ratification (#1), then cite the five-view `klt sta` report and a committed `klt functional-verification` report |
 | 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
-| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after item 5. No issue covers it yet |
+| 7 Post-layout verification | No run with the extracted delays as exported. [Record `20261229-194947-977ae0f`](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md) is a bounded-delay experiment and is not cited: each cell arc was merged to its largest or smallest value, so its transitions differ from the conditional and edge-specific delays of the export | A run whose simulated transitions are verified against that export (#33) |
+| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. No issue covers it yet |
 
 The equivalence proof of #19 would strengthen item 1's netlists; it closes no
 item by itself.

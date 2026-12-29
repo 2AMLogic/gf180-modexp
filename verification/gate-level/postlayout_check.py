@@ -24,6 +24,10 @@ For each view (`ss_125C_3v00`, `ff_n40C_3v60`):
 Then two controls on the `ss_125C_3v00` `max` file: a clock the layout cannot
 meet, and a copy of the netlist with one NAND2 turned into a NOR2.
 
+This is a bounded-delay experiment. The merge of step 2 drops the dependence of
+a delay on the input state and edge, so the runs do not show the transitions of
+the extracted export, and signoff item 7 does not cite them.
+
 Exits 0 only when every run and both controls behave.
 """
 
@@ -38,6 +42,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -55,15 +60,19 @@ from _repo_utils import (  # noqa: E402
 )
 import postlayout_arcs  # noqa: E402
 import postlayout_sdf  # noqa: E402
+import postlayout_timing  # noqa: E402
 
 VIEWS = ("ss_125C_3v00", "ff_n40C_3v60")
 ROUTED = ROOT / "verification/records/place-and-route/artifacts/20261225-121815-f3160b0"
 DEF, SPEF, NETLIST = (ROUTED / n for n in ("modexp.def", "modexp_route.spef", "modexp.v"))
 STA = ROOT / "verification/records/signoff-sta/artifacts/20261225-142941-fdb66d4"
-BUILD = ROOT / "flow/build/post-layout"
+BUILD_ROOT = ROOT / "flow/build/post-layout"
+# `main` replaces this with a new directory of its own under BUILD_ROOT, the only
+# thing it ever deletes.
+BUILD = BUILD_ROOT
 CASES = 500
 SEED = 20260807016
-PERIOD_NS = 40
+PERIOD_NS = postlayout_timing.DEFAULT_PERIOD_NS
 CONTROL_PERIOD_NS = 20
 CONTROL_CASES = 100
 INTERFACE_TESTS = 10
@@ -203,6 +212,12 @@ def request_for(out: Path, module: str, sources: list[Path], top: str, sdf: Path
     return request
 
 
+def new_scratch() -> Path:
+    """A scratch directory that no other invocation uses."""
+    BUILD_ROOT.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix="run-", dir=BUILD_ROOT))
+
+
 def simulate(klt: str, out: Path, name: str, request: dict, env: dict | None = None) -> dict:
     """One run; its request, report and logs are kept in `out` under `name`."""
     path = out / f"{name}.request.json"
@@ -210,7 +225,8 @@ def simulate(klt: str, out: Path, name: str, request: dict, env: dict | None = N
     run_dir = BUILD / "run" / name
     run_dir.mkdir(parents=True)
     report, stderr = run_klt_functional_verification(
-        klt, path, run_dir, env=dict(os.environ, **(env or {}))
+        klt, path, run_dir,
+        env={**os.environ, "POSTLAYOUT_PERIOD_NS": str(PERIOD_NS), **(env or {})},
     )
     (out / f"{name}.json").write_text(json.dumps(report, indent=2) + "\n")
     for log in ("test_icarus.log", "build_icarus.log"):
@@ -309,22 +325,21 @@ def check_arcs(klt, out, view, variant, sdf_text, netlist_text, cells) -> dict:
 
 def check_offsets(view: str) -> dict:
     """The bench's offsets against the STA record's port figures of `view`."""
-    from postlayout_timing import DRIVE_NS, RESET_RELEASE_NS, RESET_SETTLE_NS, SAMPLE_NS
-
+    offsets = postlayout_timing.offsets(PERIOD_NS)
+    drive, release, sample = (offsets[k] for k in ("drive_ns", "reset_release_ns", "sample_ns"))
     ports = load(STA / "signoff.table.json")["views"][view]["ports"]
     value = {k: v["value_ns"] for k, v in ports.items()}
     margins = {
-        "drive_after_input_hold_ns": DRIVE_NS - value["input_hold"],
-        "drive_before_input_setup_ns": PERIOD_NS - value["input_setup"] - DRIVE_NS,
-        "release_after_removal_ns": RESET_RELEASE_NS - value["removal"],
-        "release_before_recovery_ns": PERIOD_NS - value["recovery"] - RESET_RELEASE_NS,
-        "sample_after_clock_to_output_ns": SAMPLE_NS - value["clock_to_output_latest"],
-        "sample_before_next_change_ns": PERIOD_NS + value["clock_to_output_earliest"] - SAMPLE_NS,
+        "drive_after_input_hold_ns": drive - value["input_hold"],
+        "drive_before_input_setup_ns": PERIOD_NS - value["input_setup"] - drive,
+        "release_after_removal_ns": release - value["removal"],
+        "release_before_recovery_ns": PERIOD_NS - value["recovery"] - release,
+        "sample_after_clock_to_output_ns": sample - value["clock_to_output_latest"],
+        "sample_before_next_change_ns": PERIOD_NS + value["clock_to_output_earliest"] - sample,
     }
     need(all(m > 0 for m in margins.values()), f"{view}: an offset misses the STA figure: {margins}")
     return {
-        "period_ns": PERIOD_NS, "drive_ns": DRIVE_NS, "reset_release_ns": RESET_RELEASE_NS,
-        "sample_ns": SAMPLE_NS, "reset_settle_ns": RESET_SETTLE_NS,
+        "period_ns": PERIOD_NS, **offsets, "reset_settle_ns": postlayout_timing.RESET_SETTLE_NS,
         "sta_ns": value, "margins_ns": {k: round(v, 3) for k, v in margins.items()},
     }
 
@@ -429,8 +444,8 @@ def main() -> int:
     klt = pinned_klt()
     need(ROOT in out.parents, "--out has to be inside the repository")
     out.mkdir(parents=True)
-    shutil.rmtree(BUILD, ignore_errors=True)
-    BUILD.mkdir(parents=True)
+    global BUILD
+    BUILD = new_scratch()
 
     recorded = load(STA / "summary.json")["inputs"]
     inputs = {rel(p): sha256_of(p, prefix=False) for p in (DEF, SPEF, NETLIST)}
@@ -476,6 +491,8 @@ def main() -> int:
         f"{sha256_of(p, prefix=False)}  {p.name}\n"
         for p in sorted(out.iterdir()) if p.name != "sha256sums.txt"
     ))
+    # A failed run keeps its scratch directory for inspection.
+    shutil.rmtree(BUILD)
     print("RESULT: PASS")
     return 0
 

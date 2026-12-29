@@ -1,7 +1,9 @@
 """Clock period and port offsets of the post-layout benches.
 
-The same values serve both views. `$POSTLAYOUT_PERIOD_NS` replaces the period,
-for the short-period control only; the offsets stay at half of it. `postlayout_check.py` checks them against the
+The same values serve both views. `postlayout_check.py`
+sets `$POSTLAYOUT_PERIOD_NS` for every run it starts (the default period, or the
+short one of the control), so a value from the caller's environment never reaches
+a bench. The offsets stay at half the period. The runner checks them against the
 input setup/hold, removal/recovery and clock-to-output figures of the signoff
 STA record for each view, and records the margins. All offsets are in ns after
 a rising `clk` edge; the falling edge is at 20 ns.
@@ -9,12 +11,22 @@ a rising `clk` edge; the falling edge is at 20 ns.
 
 import os
 
-PERIOD_NS = int(os.environ.get("POSTLAYOUT_PERIOD_NS", "40"))
-# Inputs change here.
-DRIVE_NS = PERIOD_NS / 2
-# `rst_n` is released here.
-RESET_RELEASE_NS = PERIOD_NS / 2
-# Outputs are read here.
-SAMPLE_NS = PERIOD_NS / 2
+DEFAULT_PERIOD_NS = 40
+
+
+def offsets(period_ns: int) -> dict:
+    """Where the bench drives, releases reset and samples at `period_ns`."""
+    return {
+        # Inputs change here.
+        "drive_ns": period_ns / 2,
+        # `rst_n` is released here.
+        "reset_release_ns": period_ns / 2,
+        # Outputs are read here.
+        "sample_ns": period_ns / 2,
+    }
+
+
+PERIOD_NS = int(os.environ.get("POSTLAYOUT_PERIOD_NS", DEFAULT_PERIOD_NS))
+DRIVE_NS, RESET_RELEASE_NS, SAMPLE_NS = offsets(PERIOD_NS).values()
 # Time from an asynchronous `rst_n` fall to reading the outputs.
 RESET_SETTLE_NS = 10

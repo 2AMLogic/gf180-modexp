@@ -89,7 +89,7 @@ the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` ch
 that, and with klt installed also hands the block to klt's own validator
 (`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
 
-## Post-layout run with extracted delays
+## Post-layout bounded-delay experiment
 
 ```bash
 ./scripts/setup-env.sh
@@ -105,9 +105,14 @@ OpenROAD, so CI does not run it.
 
 Two adaptations are made for Icarus, both in `gate-level/postlayout_sdf.py`: the
 entries of each cell arc are merged to one (a `max` and a `min` file, so the
-delays are bounded and not kept per state), and edge-sensitive `ifnone` paths of
+delays are not kept per input state or edge), and edge-sensitive `ifnone` paths of
 the cell models become plain paths. The result and its limits are in
 [record `post-layout-functional`](records/post-layout-functional/).
+
+Because of that merge the runs do not show the transitions of the extracted
+export, and signoff item 7 is unmet: the manifest does not cite them.
+`npm run test:postlayout-check` tests the runner's clock period and scratch
+handling without the PDK or a simulator.
 
 Icarus enforces no timing check. Setup, hold, recovery and removal are the
 evidence of the [signoff STA](#records), not of this run.
