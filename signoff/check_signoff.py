@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Check that the committed signoff record still follows from the tree.
 
-Five things have to hold:
+Six things have to hold:
 
 - each attestation envelope reproduces from its inventory
   (`klt signoff --attest N --check`), which names a changed file;
 - each run report the manifest cites under `verification/records/` has the
   sha256 its run record lists. `klt` pins a report's layout or netlist, not the
   report's own bytes;
+- each cited place-and-route report comes from a run whose record lists the
+  layout stream item 2 attests. The report's manifest pin is its input netlist,
+  which two routes with different streams can share;
 - the tier report reproduces from the block manifest
   (`klt signoff --manifest ... --check`), which catches a hand-edited status
   and a stale manifest pin;
@@ -94,16 +97,38 @@ def report_problems(klt: str, root: Path) -> list[str]:
 
 
 def cited_files(entry) -> list[str]:
-    """The files one manifest evidence entry cites, compound entries included."""
+    """The files one manifest evidence entry cites, compound entries included.
+
+    An entry is a path, a `file` citation or a list of them. A command-backed
+    citation or a `not_applicable` declaration cites no file here; `klt` grades
+    those.
+    """
     if isinstance(entry, list):
         return [name for part in entry for name in cited_files(part)]
+    if isinstance(entry, str):
+        return [entry]
+    if "command" in entry or "file" not in entry:
+        return []
     return [entry["file"]]
 
 
 def record_problems(root: Path) -> list[str]:
-    """Cited run reports whose bytes differ from what their run record lists."""
+    """Cited run reports that their run records do not bear out.
+
+    Each must have the sha256 its record lists. A place-and-route report's
+    record must also list the layout stream item 2 attests.
+    """
     manifest = json.loads((root / MANIFEST).read_text(encoding="utf-8"))
     cited = {name for entry in manifest["evidence"].values() for name in cited_files(entry)}
+    envelope = json.loads(
+        (root / "signoff/envelopes/item2.json").read_text(encoding="utf-8")
+    )
+    stream = Path(envelope["source"]).name
+    stream_digest = next(
+        check["content_hash"].removeprefix("sha256:")
+        for check in envelope["attestation"]["checks"]
+        if check.get("role") == "layout" and "content_hash" in check
+    )
     problems = []
     for name in sorted(cited):
         path = Path(name)
@@ -111,9 +136,18 @@ def record_problems(root: Path) -> list[str]:
             continue
         # verification/records/<experiment>/artifacts/<id>/<file>
         record = path.parents[2] / "records" / f"{path.parent.name}.md"
-        row = f"| `{path.name}` | `{hashlib.sha256((root / path).read_bytes()).hexdigest()}` |"
-        if row not in (root / record).read_text(encoding="utf-8").splitlines():
+        data = (root / path).read_bytes()
+        rows = (root / record).read_text(encoding="utf-8").splitlines()
+        if f"| `{path.name}` | `{hashlib.sha256(data).hexdigest()}` |" not in rows:
             problems.append(f"{name}: changed: not the sha256 {record.as_posix()} lists")
+        # `stage_reached` marks a place-and-route report.
+        if "stage_reached" in json.loads(data) and (
+            f"| `{stream}` | `{stream_digest}` |" not in rows
+        ):
+            problems.append(
+                f"{name}: {record.as_posix()} does not list the {stream} "
+                "item 2 attests"
+            )
     return problems
 
 
@@ -156,7 +190,7 @@ def check(klt: str, root: Path) -> list[str]:
         for item in ITEMS:
             problems += attestation_problems(klt, root, item)
         problems += report_problems(klt, root)
-    except (OSError, ValueError, KeyError, IndexError, RuntimeError) as exc:
+    except (OSError, ValueError, KeyError, IndexError, StopIteration, RuntimeError) as exc:
         problems.append(f"could not check: {type(exc).__name__}: {exc}")
     return problems
 

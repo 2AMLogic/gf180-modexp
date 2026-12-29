@@ -3,12 +3,15 @@
 
 Each case changes a temporary copy of the tracked files and runs the check on
 it. The unchanged copy has to pass, and each changed one has to fail and name
-what changed. Needs the pinned `klt` (`./scripts/setup-env.sh`).
+what changed. The exception is a manifest that only uses another citation form
+`klt` grades: that copy has to pass too. Needs the pinned `klt` (`./scripts/setup-env.sh`).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -17,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "signoff" / "check_signoff.py"
+MANIFEST = "signoff/block-manifest.json"
 REPORT = "signoff/tier-report.json"
 PAR = "verification/records/place-and-route/artifacts/20261225-121815-f3160b0"
 LVS = "verification/records/lvs-supply/artifacts/20261225-153438-368d7b6"
@@ -47,8 +51,77 @@ def set_status(item: int, status: str):
     return edit
 
 
-# (name, file to change, change, text the failure must contain)
+def regenerate(root: Path, manifest: dict) -> dict:
+    """Write `manifest` and the tier report `klt` grades from it, staged."""
+    (root / MANIFEST).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    subprocess.run(["git", "-C", str(root), "add", "--all", "--force"], check=True)
+    klt = os.environ.get("KLT") or str(ROOT / ".venv" / "bin" / "klt")
+    run = subprocess.run(
+        [klt, "signoff", "--manifest", MANIFEST, "-o", REPORT],
+        cwd=root,
+        capture_output=True,
+        text=True,
+    )
+    assert run.returncode in (0, 3), run.stderr
+    return json.loads((root / REPORT).read_text(encoding="utf-8"))
+
+
+def edit_manifest(change):
+    def edit(path: Path) -> None:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+        change(manifest["evidence"])
+        regenerate(path.parents[1], manifest)
+
+    return edit
+
+
+def shorthand(evidence: dict) -> None:
+    """Cite the LVS report as a bare path everywhere."""
+    evidence["4"] = f"{LVS}/lvs.json"
+    evidence["11"][1] = f"{LVS}/lvs.json"
+
+
+def shorthand_then_one_byte(path: Path) -> None:
+    edit_manifest(shorthand)(path)
+    one_byte(path.parents[1] / LVS / "lvs.json")
+
+
+def not_applicable(evidence: dict) -> None:
+    pin = {"file": "spec/target-spec.md", "content_hash": "sha256:" + "0" * 64}
+    evidence["6"] = {"not_applicable": {"spec": pin, "statement": pin}}
+
+
+def mixed_run(path: Path) -> None:
+    """Cite, for item 11, a route of the same netlist with another stream.
+
+    `klt` still grades item 11 `met`, so only the record check can refuse it.
+    """
+    root = path.parents[1]
+    run_id = Path(PAR).name
+    other = f"{Path(PAR).parent.as_posix()}/other-run"
+    shutil.copytree(root / PAR, root / other)
+    records = root / Path(PAR).parents[1] / "records"
+    record = (records / f"{run_id}.md").read_text(encoding="utf-8")
+    digest = hashlib.sha256((root / PAR / "modexp.gds").read_bytes()).hexdigest()
+    (records / "other-run.md").write_text(
+        record.replace(digest, "2" * 64), encoding="utf-8"
+    )
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    manifest["evidence"]["11"][2]["file"] = f"{other}/place-and-route.json"
+    report = regenerate(root, manifest)
+    assert next(r for r in report["items"] if r["id"] == 11)["status"] == "met"
+
+
+# (name, file to change, change, text the output must contain)
+PASSING = [
+    ("non-file declaration", MANIFEST, edit_manifest(not_applicable), "PASS"),
+    ("report cited by path", MANIFEST, edit_manifest(shorthand), "PASS"),
+]
 CASES = [
+    ("P&R report of another route", MANIFEST, mixed_run,
+     "other-run.md does not list the modexp.gds item 2 attests"),
+    ("report cited by path, one byte", MANIFEST, shorthand_then_one_byte,
+     f"{LVS}/lvs.json: changed"),
     ("RTL, one byte", "rtl/modexp.v", one_byte, "rtl/modexp.v"),
     ("testbench, one byte", "verification/cross_check.py", one_byte,
      "verification/cross_check.py"),
@@ -95,14 +168,15 @@ def main() -> int:
     ).stdout
     files = [name for name in listed.split("\0") if name and (ROOT / name).is_file()]
     failed = 0
-    for name, target, change, expected in [("unchanged copy", None, None, "PASS"), *CASES]:
+    cases = [("unchanged copy", None, None, "PASS"), *PASSING, *CASES]
+    for name, target, change, expected in cases:
         code, output = run_case(files, target, change)
-        good = code == (1 if target else 0) and expected in output
+        good = code == (0 if expected == "PASS" else 1) and expected in output
         failed += not good
         print(f"{'ok' if good else 'FAIL'}: {name} (exit {code})")
         if not good:
             print(output, file=sys.stderr)
-    print("RESULT:", "FAIL" if failed else f"PASS ({len(CASES) + 1} cases)")
+    print("RESULT:", "FAIL" if failed else f"PASS ({len(cases)} cases)")
     return 1 if failed else 0
 
 

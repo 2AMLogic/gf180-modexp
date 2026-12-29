@@ -130,6 +130,9 @@ fails when:
 - a cited run report (`drc.json`, `lvs.json`, `erc.json`,
   `place-and-route.json`) no longer has the sha256 its run record lists, and
   names it. `klt` pins what a report was run on, not the report's own bytes;
+- a cited `place-and-route.json` comes from a run whose record does not list the
+  `modexp.gds` item 2 attests. Its manifest pin is the input netlist, which two
+  routes with different layouts can share;
 - an envelope or the tier report no longer reproduces, including a status
   edited by hand;
 - the manifest disagrees with the spec's status or rows, or with
