@@ -11,7 +11,10 @@ from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, ReadOnly
 
 import cross_check_tb
-from postlayout_timing import DRIVE_NS, PERIOD_NS, RESET_RELEASE_NS, SAMPLE_NS
+from postlayout_timing import bench_period_ns, offsets
+
+PERIOD_NS = bench_period_ns()
+DRIVE_NS, RESET_RELEASE_NS, SAMPLE_NS = offsets(PERIOD_NS).values()
 
 # Everything below happens at the falling edge.
 assert DRIVE_NS == RESET_RELEASE_NS == SAMPLE_NS == PERIOD_NS / 2

@@ -14,9 +14,10 @@ from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, ReadOnly, RisingEdge, Timer, ValueChange
 from cocotb.utils import get_sim_time
 
-from postlayout_timing import PERIOD_NS
+from postlayout_timing import bench_period_ns
 from postlayout_vectors_tb import reset, run_modexp
 
+PERIOD_NS = bench_period_ns()
 VECTORS = ((3, 5, 13), (65534, 65535, 65535), (2, 32769, 13), (1234, 54321, 60001))
 
 

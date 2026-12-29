@@ -10,7 +10,10 @@ reset and samples at the falling edge.
 from cocotb.triggers import ReadOnly, RisingEdge, Timer
 
 import test_modexp_interface as bench_module
-from postlayout_timing import DRIVE_NS, PERIOD_NS, RESET_RELEASE_NS, RESET_SETTLE_NS, SAMPLE_NS
+from postlayout_timing import RESET_SETTLE_NS, bench_period_ns, offsets
+
+PERIOD_NS = bench_period_ns()
+DRIVE_NS, RESET_RELEASE_NS, SAMPLE_NS = offsets(PERIOD_NS).values()
 
 assert DRIVE_NS == RESET_RELEASE_NS == SAMPLE_NS == PERIOD_NS / 2
 

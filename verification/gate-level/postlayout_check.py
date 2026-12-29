@@ -237,11 +237,18 @@ def simulate(klt: str, out: Path, name: str, request: dict, env: dict | None = N
     return report
 
 
+def git_ignored(path: Path) -> bool:
+    """Whether git excludes `path`, a file in the repository."""
+    done = subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", "--", rel(path)])
+    need(done.returncode in (0, 1), f"git check-ignore failed on {path}")
+    return done.returncode == 0
+
+
 def require_annotated(name: str, report: dict, sdf: Path) -> dict:
     block = report["environment"]["sdf"]
     need(block["annotated"] is True, f"{name}: not annotated")
-    # klt gives no path for a file git ignores, as the harness's under BUILD.
-    path = None if BUILD in sdf.parents else rel(sdf)
+    # klt gives no path for a file git ignores, wherever it is.
+    path = None if git_ignored(sdf) else rel(sdf)
     need(block["file"]["path"] == path and block["file"]["sha256"] == sha256_of(sdf),
          f"{name}: another SDF: {block['file']}")
     dropped = {k: v["count"] for k, v in block.get("dropped", {}).items()}
@@ -350,10 +357,20 @@ def probe(klt, out, name, cells, sdf) -> dict:
         klt, out, name, request_for(out, "postlayout_probe_tb", [NETLIST, *cells], "modexp", sdf),
         {"POSTLAYOUT_PROBE": str(result)},
     )
+    # The bench may fail after writing its measurements: they count on a pass only.
+    require_pass(name, report, 1)
     if sdf is not None:
-        require_pass(name, report, 1)
         require_annotated(name, report, sdf)
-    return load(result) if result.is_file() else {"status": report["status"]}
+    need(result.is_file(), f"{name}: no measurements")
+    return load(result)
+
+
+def require_delayed(name: str, measured: dict) -> None:
+    """An annotated run's outputs move after their cause, unlike a zero-delay run's."""
+    need(
+        measured["clock_to_output_ns"]["min"] > 0 and measured["reset_to_result_ns"]["first"] > 0,
+        f"{name}: an output moved without delay: {measured}",
+    )
 
 
 def check_view(klt, out, view, netlist_text, cells) -> dict:
@@ -383,6 +400,7 @@ def check_view(klt, out, view, netlist_text, cells) -> dict:
         entry["interface"] = f"{report['passed_count']}/{INTERFACE_TESTS}, 0 skipped"
 
         measured = entry["probe"] = probe(klt, out, f"probe-{view}-{variant}", cells, sdf)
+        require_delayed(f"probe-{view}-{variant}", measured)
         if variant == "max":
             sta = result["offsets"]["sta_ns"]
             clock = measured["clock_to_output_ns"]

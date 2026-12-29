@@ -26,7 +26,11 @@ def offsets(period_ns: int) -> dict:
     }
 
 
-PERIOD_NS = int(os.environ.get("POSTLAYOUT_PERIOD_NS", DEFAULT_PERIOD_NS))
-DRIVE_NS, RESET_RELEASE_NS, SAMPLE_NS = offsets(PERIOD_NS).values()
+def bench_period_ns() -> int:
+    """The period the runner gave this simulator process. Only a bench calls
+    this: the runner imports the module too and must not read the variable."""
+    return int(os.environ.get("POSTLAYOUT_PERIOD_NS", DEFAULT_PERIOD_NS))
+
+
 # Time from an asynchronous `rst_n` fall to reading the outputs.
 RESET_SETTLE_NS = 10
