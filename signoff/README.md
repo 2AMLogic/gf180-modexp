@@ -3,7 +3,7 @@
 The block manifest for `modexp` and the tier report `klt signoff` grades from
 it, with the `klt` pinned in `layout/toolchain.json` (0.10.9).
 
-**The report says `tier: none`, with 3 of 11 T1 items met. No tier is claimed.**
+**The report says `tier: none`, with 4 of 11 T1 items met. No tier is claimed.**
 `spec/target-spec.md` is `Status: proposed`: every row of it is recorded in the
 manifest as not ratified.
 
@@ -25,12 +25,13 @@ npm run test:signoff                                           # the drift check
 | Item | Covers | Does not cover |
 |---|---|---|
 | 1 Design sources | `rtl/modexp.v`, the two synthesis requests and the two netlists of record `20261223-082806-7495a2d`, by recorded sha256 | Synthesis is not re-run |
+| 7 Post-layout verification | The eight passing reports of [record `20261229-194947-977ae0f`](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md): 500 vectors and ten interface checks at 40 ns on the routed netlist with SDF, two views, `max` and `min` delays. Cited with `require_sdf_delay_complete`, so a report that left a delay out would not count | Timing checks (Icarus enforces none; see the signoff STA record). Delays per input state or edge: each cell arc was merged to its largest or smallest value. The grader reports `input_verified: null` for these citations: it re-hashes no input of a `functional-verification` report. The record's hashes are what tie the runs to the layout |
 | 9 Testbenches shipped | The bit-exact, interface, mutation, netlist-check, formal-equivalence and signoff-timing benches and the files they use; each has a cold start | The netlist and timing bench needs the PDK, Yosys and OpenROAD. Its attested cold start only validates the netlist-check request; `python3 flow/run_prelayout.py` is the reproducing run. The equivalence proof needs Yosys and the PDK. Its attested cold start only tests the verdict logic; `python3 verification/formal/equiv_check.py` is the proof. Signoff timing needs the PDK. Its attested cold start only tests the extraction on a made-up fixture; `python3 flow/run_signoff_sta.py` times the layout |
 | 10 Repo hygiene | `LICENSE` by content, the README, spec and reproduction pages by presence, the `signoff` CI job, and the pin check with its failing cases | What the pages say. An edit to them is not drift |
 
 ## Unmet items
 
-The tool's reason is `no_evidence` for all eight: the manifest cites nothing
+The tool's reason is `no_evidence` for all seven: the manifest cites nothing
 for them.
 
 Several records merged while this baseline was being built: the first routed
@@ -51,8 +52,7 @@ the change that cites it.
 | 4 LVS clean | The LVS record (#17) is committed but not cited | Cite its `match` report. No issue covers it yet |
 | 5 Corner verification vs a ratified spec | The spec is not ratified. Neither the routed timing record (#18) nor the pre-layout timing is cited | Ratification (#1), then cite the five-view `klt sta` report and a committed `klt functional-verification` report |
 | 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
-| 7 Post-layout verification | No SDF-annotated run | The functional suite re-run on the routed netlist with SDF. No issue covers it yet |
-| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. No issue covers it yet |
+| 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after item 5. No issue covers it yet |
 | 11 Power delivery | The supply check (#17) is committed but not cited | Cite the `klt erc` report with the LVS of item 4. No issue covers it yet |
 
 The equivalence proof of #19 would strengthen item 1's netlists; it closes no

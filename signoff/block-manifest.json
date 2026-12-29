@@ -58,6 +58,48 @@
       "file": "signoff/envelopes/item1.json",
       "content_hash": "sha256:1411391e055995bff00329ac67e986aee1e3799b4805c04fb3353e06947fb8ad"
     },
+    "7": [
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/vectors-ss_125C_3v00-max.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/vectors-ss_125C_3v00-min.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/vectors-ff_n40C_3v60-max.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/vectors-ff_n40C_3v60-min.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/interface-ss_125C_3v00-max.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/interface-ss_125C_3v00-min.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/interface-ff_n40C_3v60-max.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      },
+      {
+        "file": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/interface-ff_n40C_3v60-min.json",
+        "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216",
+        "require_sdf_delay_complete": true
+      }
+    ],
     "9": {
       "file": "signoff/envelopes/item9.json",
       "content_hash": "sha256:56f7240b7dcdf4e63217a7b8a71be1f7b57022369d7f972be2cdb4d02bd80f9a"

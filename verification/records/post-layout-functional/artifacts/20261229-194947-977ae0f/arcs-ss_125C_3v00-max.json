@@ -1,0 +1,98 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "modexp_arcs",
+  "testbench": "postlayout_arcs_tb",
+  "status": "pass",
+  "test_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_every_arc",
+      "status": "passed",
+      "sim_time_ns": 18750.0,
+      "real_time_s": 11.533
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": "flow/build/post-layout/run/arcs-ss_125C_3v00-max/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:961747520e09374a074185c9ef2cc19b96c1a374f432c512a343908570d6ffe6"
+    },
+    "test_log": {
+      "path": "flow/build/post-layout/run/arcs-ss_125C_3v00-max/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:3b4f6ba2bcd46868ef5631317aed7272176e93206179404baa3c61624ab3de4f"
+    },
+    "build_log": {
+      "path": "flow/build/post-layout/run/arcs-ss_125C_3v00-max/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:7ec1407895817c42f35e2d9e7fa70dd52e1e23120ccc19b4c3b049da9c2f5577"
+    },
+    "random_seed": 20260807016,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": {
+      "file": {
+        "path": null,
+        "scope": "external",
+        "sha256": "sha256:85a347723956e387fabb5b378f08fc015c2e5d51e90ab0838463a4ff75fa9922"
+      },
+      "corner": "typ",
+      "entries": "all",
+      "annotated": true,
+      "partial": true,
+      "dropped": {
+        "timingcheck": {
+          "count": 129,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        }
+      },
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "6267a4527b64b521b06e5d319e03e1208889ae9331126da47db96d2cce109180"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "e652971b818cef93a4267235111fa941b03aeb68bfd421e6d9df49709517439e"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:bdb8f0d735b47e52400dfef8cd57c9c8bb8342234a8375bde5c717df53dcc064"
+    },
+    "request_sha256": "cade569a86336eee7369f76c2c3f8d78f8a61a95152590061c4009426d02c6e2",
+    "sdf_sha256": "85a347723956e387fabb5b378f08fc015c2e5d51e90ab0838463a4ff75fa9922"
+  }
+}

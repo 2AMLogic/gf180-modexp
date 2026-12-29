@@ -38,7 +38,8 @@ shows that seeded faults are caught
 ([record](verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md)). It has been placed, routed and checked for DRC
 ([record](verification/records/place-and-route/records/20261225-121815-f3160b0.md)), and the routed layout timed at the same corners (records in
 [`verification/records/signoff-sta/`](verification/records/signoff-sta/records/)). On the routed layout, LVS matches in signal and power and the supply check is clean; no antenna result is claimed
-([record](verification/records/lvs-supply/records/20261225-153438-368d7b6.md)). It is not signed off: the [signoff report](signoff/README.md) claims no tier. Nothing has been taped out.
+([record](verification/records/lvs-supply/records/20261225-153438-368d7b6.md)). The routed netlist passes the bit-exact and interface checks with extracted delays at 40 ns in two views
+([record](verification/records/post-layout-functional/records/20261229-194947-977ae0f.md)). It is not signed off: the [signoff report](signoff/README.md) claims no tier. Nothing has been taped out.
 
 **Not being built yet:**
 
