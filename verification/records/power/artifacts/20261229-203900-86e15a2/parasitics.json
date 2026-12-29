@@ -1,0 +1,114 @@
+{
+  "parasitics": {
+    "tt_025C_3v30": {
+      "unannotated": [
+        "clkload0/ZN",
+        "clkload1/ZN",
+        "clkload10/ZN",
+        "clkload11/ZN",
+        "clkload12/ZN",
+        "clkload13/ZN",
+        "clkload14/ZN",
+        "clkload2/Z",
+        "clkload3/ZN",
+        "clkload4/ZN",
+        "clkload5/ZN",
+        "clkload6/ZN",
+        "clkload7/Z",
+        "clkload8/ZN",
+        "clkload9/ZN"
+      ],
+      "partially_unannotated": []
+    },
+    "ss_125C_3v00": {
+      "unannotated": [
+        "clkload0/ZN",
+        "clkload1/ZN",
+        "clkload10/ZN",
+        "clkload11/ZN",
+        "clkload12/ZN",
+        "clkload13/ZN",
+        "clkload14/ZN",
+        "clkload2/Z",
+        "clkload3/ZN",
+        "clkload4/ZN",
+        "clkload5/ZN",
+        "clkload6/ZN",
+        "clkload7/Z",
+        "clkload8/ZN",
+        "clkload9/ZN"
+      ],
+      "partially_unannotated": []
+    },
+    "ss_n40C_3v00": {
+      "unannotated": [
+        "clkload0/ZN",
+        "clkload1/ZN",
+        "clkload10/ZN",
+        "clkload11/ZN",
+        "clkload12/ZN",
+        "clkload13/ZN",
+        "clkload14/ZN",
+        "clkload2/Z",
+        "clkload3/ZN",
+        "clkload4/ZN",
+        "clkload5/ZN",
+        "clkload6/ZN",
+        "clkload7/Z",
+        "clkload8/ZN",
+        "clkload9/ZN"
+      ],
+      "partially_unannotated": []
+    },
+    "ff_125C_3v60": {
+      "unannotated": [
+        "clkload0/ZN",
+        "clkload1/ZN",
+        "clkload10/ZN",
+        "clkload11/ZN",
+        "clkload12/ZN",
+        "clkload13/ZN",
+        "clkload14/ZN",
+        "clkload2/Z",
+        "clkload3/ZN",
+        "clkload4/ZN",
+        "clkload5/ZN",
+        "clkload6/ZN",
+        "clkload7/Z",
+        "clkload8/ZN",
+        "clkload9/ZN"
+      ],
+      "partially_unannotated": []
+    },
+    "ff_n40C_3v60": {
+      "unannotated": [
+        "clkload0/ZN",
+        "clkload1/ZN",
+        "clkload10/ZN",
+        "clkload11/ZN",
+        "clkload12/ZN",
+        "clkload13/ZN",
+        "clkload14/ZN",
+        "clkload2/Z",
+        "clkload3/ZN",
+        "clkload4/ZN",
+        "clkload5/ZN",
+        "clkload6/ZN",
+        "clkload7/Z",
+        "clkload8/ZN",
+        "clkload9/ZN"
+      ],
+      "partially_unannotated": []
+    }
+  },
+  "control_supply_only_spef": {
+    "rejected_with": "control-supply-only-spef: 755 connected drivers are unannotated by the SPEF, such as ['base_in[0]', 'base_in[10]', 'base_in[11]', 'base_in[12]', 'base_in[13]']"
+  },
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "flow/run_power.py": "d42a9cd2534e38319f346b13acbb1adfe20db7d9fb670cfbaa67c75182700922",
+    "flow/power_report.py": "2c81b453de6b73c2a92bb8c53d06e952884b2aafa82bafd0c1f3f47de1449a74"
+  }
+}
