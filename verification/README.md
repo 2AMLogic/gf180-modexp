@@ -204,6 +204,7 @@ it and says why.
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 | `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
 | `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
+| [`stretch-20ns`](records/stretch-20ns/records/20261229-200223-beb58eb.md) | Five 20 ns routes of the speed netlist, with extracted timing and controls at all five views |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.

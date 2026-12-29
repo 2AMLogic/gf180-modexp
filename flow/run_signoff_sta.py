@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Time the committed routed layout of `modexp` at the five views.
+"""Time a routed layout of `modexp` at the five views.
 
     ./scripts/setup-env.sh             # once
     python3 flow/run_signoff_sta.py    # about a minute
 
-Runs `flow/sta-signoff.json` (the constraint set of `spec/target-spec.md` §5.2)
-on the committed DEF and SPEF, writes the table of `flow/signoff_sta.py`, and
+By default, runs `flow/sta-signoff.json` (the constraint set of `spec/target-spec.md` §5.2)
+on the selected DEF and SPEF, writes the table of `flow/signoff_sta.py`, and
 runs three more requests derived from it:
 
 - `control-period`: 5 ns, which the layout cannot meet. It has to miss.
@@ -23,6 +23,7 @@ if a view misses setup or hold. In the last case the evidence is still complete.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import shutil
@@ -41,8 +42,6 @@ from run_prelayout import (  # also puts verification/ on sys.path
 from _repo_utils import KltInvocationError, reexec_into_venv_if_needed, sha256_of
 from signoff_sta import PORTS, evaluate, tables
 
-BUILD = FLOW / "build" / "sta-signoff"
-EVIDENCE = BUILD / "evidence"
 REQUEST = FLOW / "sta-signoff.json"
 CONTROL_PERIOD_NS = 5.0
 
@@ -61,22 +60,22 @@ def netlist_of(def_path: Path) -> Path:
     return def_path.with_suffix(".v")
 
 
-def stage(klt: str, name: str, request: dict) -> dict:
+def stage(klt: str, name: str, request: dict, build: Path) -> dict:
     """Run one request from a directory of its own.
 
     The pinned `klt sta` writes its scripts beside the request, and two runs in
     one directory overwrite each other's (see flow/README.md).
     """
-    run_dir = BUILD / name
+    run_dir = build / name
     run_dir.mkdir()
     staged = dict(request)
     for key in ("def", "spef"):
         if key in staged:
-            staged[key] = os.path.relpath((FLOW / staged[key]).resolve(), run_dir)
+            staged[key] = os.path.relpath(staged[key], run_dir)
     path = run_dir / "request.json"
     path.write_text(json.dumps(staged, indent=2) + "\n", encoding="utf-8")
-    shutil.copy(path, EVIDENCE / f"{name}.request.json")
-    return run_klt(klt, "sta", path, EVIDENCE / f"{name}.json")
+    shutil.copy(path, build / "evidence" / f"{name}.request.json")
+    return run_klt(klt, "sta", path, build / "evidence" / f"{name}.json")
 
 
 def check_provenance(response: dict, def_path: Path, spef_path: Path) -> None:
@@ -88,54 +87,72 @@ def check_provenance(response: dict, def_path: Path, spef_path: Path) -> None:
     if (pdk["name"], pdk["version"]) != (os.environ["PDK"], f"open_pdks {os.environ['OPEN_PDKS_REV']}"):
         raise FlowError(f"made with {pdk['name']} {pdk['version']}")
     if source["input"]["content_hash"] != sha256_of(def_path):
-        raise FlowError("the response is not of the committed DEF")
+        raise FlowError("the response is not of the selected DEF")
     if response.get("spef_content_hash") != sha256_of(spef_path):
-        raise FlowError("the response is not of the committed SPEF")
+        raise FlowError("the response is not of the selected SPEF")
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Run five-view extracted timing and controls.")
+    parser.add_argument("--request", type=Path, default=REQUEST, help="klt STA request")
+    request_path = parser.parse_args().request.resolve()
+    build = FLOW / "build" / "sta-signoff"
+    if request_path != REQUEST:
+        if request_path.stem in (".", ".."):
+            parser.error("choose a request filename with a run name before its extension")
+        build = FLOW / "build" / "sta-runs" / request_path.stem
+    evidence = build / "evidence"
     use_pinned_pdk()
     klt = pinned_klt()
-    shutil.rmtree(BUILD, ignore_errors=True)
-    EVIDENCE.mkdir(parents=True)
 
-    request = load(REQUEST)
+    request = load(request_path)
     constraints = dict(request["constraints"])
-    if constraints.pop("report_ports") != PORTS or constraints != CONSTRAINTS:
-        raise FlowError(f"{REQUEST.name} is not the constraint set of §5.2")
-    def_path = (FLOW / request["def"]).resolve()
-    spef_path = (FLOW / request["spef"]).resolve()
+    period = constraints["clock_period_ns"]
+    allowed_periods = (40,) if request_path == REQUEST else (20, 40)
+    if period not in allowed_periods:
+        raise FlowError(f"unexpected signoff period {period} ns")
+    # Extra path detail is a report selector and changes no timing constraints.
+    constraints.pop("report_path_stages", None)
+    expected = dict(CONSTRAINTS, clock_period_ns=period)
+    if constraints.pop("report_ports") != PORTS or constraints != expected:
+        raise FlowError(f"{request_path.name} is not the constraint set of §5.2")
+    def_path = (request_path.parent / request["def"]).resolve()
+    spef_path = (request_path.parent / request["spef"]).resolve()
+    if any(p.is_relative_to(build) for p in (request_path, def_path, spef_path)):
+        raise FlowError(f"place inputs outside the scratch directory {build}")
+    shutil.rmtree(build, ignore_errors=True)
+    evidence.mkdir(parents=True)
     names = registers(netlist_of(def_path))  # instance -> RTL register bit
     instances = sorted(names)
     request["constraints"]["report_instances"] = instances
-    period = CONSTRAINTS["clock_period_ns"]
+    request["def"], request["spef"] = str(def_path), str(spef_path)
 
     # One run at a time: the host is shared and each takes under a minute.
-    response = stage(klt, "signoff", request)
+    response = stage(klt, "signoff", request, build)
     check_provenance(response, def_path, spef_path)
     result = evaluate(response, period, instances, names)
-    (EVIDENCE / "signoff.table.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    (EVIDENCE / "signoff.tables.md").write_text(tables(result), encoding="utf-8")
+    (evidence / "signoff.table.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (evidence / "signoff.tables.md").write_text(tables(result), encoding="utf-8")
     print(tables(result))
     if result["problems"]:
         raise FlowError(f"not a signoff result: {result['problems']}")
 
     tight = json.loads(json.dumps(request))
     tight["constraints"]["clock_period_ns"] = CONTROL_PERIOD_NS
-    control = evaluate(stage(klt, "control-period", tight), CONTROL_PERIOD_NS, instances, names)
+    control = evaluate(stage(klt, "control-period", tight, build), CONTROL_PERIOD_NS, instances, names)
     violations = {v: row["setup_violation_count"] for v, row in control["views"].items()}
     if control["problems"] or not all(violations.values()):
         raise FlowError(f"the period control did not miss setup: {violations} {control['problems']}")
 
     bare = {k: v for k, v in request.items() if k != "spef"}
-    rejected = evaluate(stage(klt, "control-no-spef", bare), period, instances, names)["problems"]
+    rejected = evaluate(stage(klt, "control-no-spef", bare, build), period, instances, names)["problems"]
     if not any("SPEF" in p for p in rejected):
         raise FlowError(f"a run without SPEF was not rejected: {rejected}")
 
     clock_only = dict(request, constraints={
-        k: v for k, v in CONSTRAINTS.items() if k not in ("input_delay_ns", "output_delay_ns")
+        k: v for k, v in expected.items() if k not in ("input_delay_ns", "output_delay_ns")
     })
-    second = stage(klt, "clock-only", clock_only)
+    second = stage(klt, "clock-only", clock_only, build)
     cross = {c["corner"]: c["worst_hold_slack_ns"] for c in second["corners"]}
     for view, row in result["views"].items():
         if abs(cross[view] - row["register_hold"]["slack_ns"]) > 0.001:
@@ -147,7 +164,7 @@ def main() -> int:
         "pdk": f"{os.environ['PDK']}, open_pdks {os.environ['OPEN_PDKS_REV']}",
         "inputs": {
             p.relative_to(ROOT).as_posix(): sha256_of(p, prefix=False)
-            for p in (def_path, spef_path, netlist_of(def_path), REQUEST)
+            for p in (def_path, spef_path, netlist_of(def_path), request_path)
         },
         "registers": len(instances),
         "problems": result["problems"],
@@ -156,9 +173,9 @@ def main() -> int:
         "control_no_spef": rejected,
         "clock_only_hold_slack_ns": cross,
     }
-    (EVIDENCE / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+    (evidence / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2))
-    print(f"Evidence: {EVIDENCE.relative_to(ROOT)}")
+    print(f"Evidence: {evidence.relative_to(ROOT)}")
     if result["misses"]:
         raise FlowError(f"timing is not met: {result['misses']}")
     return 0

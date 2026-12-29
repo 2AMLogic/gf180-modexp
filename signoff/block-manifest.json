@@ -61,7 +61,7 @@
     },
     "2": {
       "file": "signoff/envelopes/item2.json",
-      "content_hash": "sha256:73ea5b7a00e8d281151de40a31483701b92bfd9fb4f834a8d2f45d8f31e7b523"
+      "content_hash": "sha256:0fc3064fcf4b5618d21fef7b40c3ca094c4f579cfa80d9f07536349f0fecedba"
     },
     "3": {
       "file": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/drc.json",
