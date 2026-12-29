@@ -89,6 +89,29 @@ the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` ch
 that, and with klt installed also hands the block to klt's own validator
 (`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
 
+## Post-layout run with extracted delays
+
+```bash
+./scripts/setup-env.sh
+python3 verification/gate-level/postlayout_check.py --out DIR   # about 30 to 40 minutes
+```
+
+`DIR` is a new directory inside the repository. The script exports SDF for
+`ss_125C_3v00` and `ff_n40C_3v60` from the committed DEF and SPEF, and runs the
+500 vectors and the ten interface checks on the routed netlist at 40 ns through
+`klt functional-verification`. It also times every arc of every cell instance in
+simulation against the SDF, and runs two controls. It needs the PDK and
+OpenROAD, so CI does not run it.
+
+Two adaptations are made for Icarus, both in `gate-level/postlayout_sdf.py`: the
+entries of each cell arc are merged to one (a `max` and a `min` file, so the
+delays are bounded and not kept per state), and edge-sensitive `ifnone` paths of
+the cell models become plain paths. The result and its limits are in
+[record `post-layout-functional`](records/post-layout-functional/).
+
+Icarus enforces no timing check. Setup, hold, recovery and removal are the
+evidence of the [signoff STA](#records), not of this run.
+
 ## Signoff-timing extraction
 
 `test_signoff_sta.py` tests `flow/signoff_sta.py`, which reads a `klt sta` response
@@ -204,6 +227,7 @@ it and says why.
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 | `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
 | `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
+| `post-layout-functional` | The functional suite on the routed netlist with extracted delays, and its controls, from `gate-level/postlayout_check.py` |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.
