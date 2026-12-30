@@ -1,0 +1,18 @@
+instance,celltype,source,destination,condition,output_edge,min_ps,typ_ps,max_ps
+_0965_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0967_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0969_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,33,-6,-45
+_0971_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0973_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0975_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,37,-2,-40
+_0977_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,30,-9,-48
+_0979_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0981_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,30,-10,-49
+_0983_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,32,-8,-47
+_0987_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,29,-10,-50
+_0989_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,31,-9,-48
+_0991_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,30,-9,-48
+_0994_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b1 && B2===1'b0,fall,36,-2,-39
+_0994_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,16,-25,-66
+_1095_,gf180mcu_fd_sc_mcu9t5v0__aoi22_1,A2,ZN,B1===1'b0 && B2===1'b1,fall,30,-9,-49
+_1148_,gf180mcu_fd_sc_mcu9t5v0__oai22_1,A1,ZN,B1===1'b1 && B2===1'b1,fall,-43,-43,-43

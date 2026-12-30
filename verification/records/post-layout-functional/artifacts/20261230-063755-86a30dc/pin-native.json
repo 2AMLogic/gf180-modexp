@@ -1,0 +1,462 @@
+{
+  "mode": "native",
+  "klt_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "open_pdks": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "results": [
+    {
+      "instance": "_0880_",
+      "cell": "gf180mcu_fd_sc_mcu9t5v0__xnor3_1",
+      "export": "modexp.ss_125C_3v00.klt.sdf.gz",
+      "export_sha256": "sha256:cd904b0d97bd3b00d8b351bc51b0300276526dc59c6f9498be51075fc9f21b66",
+      "pdk_model_sha256": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+      "sha256": {
+        "probe.v": "sha256:594fef7880bd415f5fb27002327d213d72e9d61c819a6613bd9930bcf643d395",
+        "primitives.v": "sha256:fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+        "gf180mcu_fd_sc_mcu9t5v0.v": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+        "cell.sdf": "sha256:c78897fb7251cdeb56a681d7190d2296bf87fee9ccaa1b9969515a4164776c31",
+        "request.json": "sha256:666bb6cc2cb6b5a9f43130f05e2db8ae12b92acba4e196717a63ff2d47227b87",
+        "cell_delay_witness_tb.py": "sha256:f37800dfe616a6764f47fc3b330be83607dd8617286b2464775dcc14f5f8a7f1"
+      },
+      "request": {
+        "schema": "klt.functional_verification.request/1",
+        "engine": "icarus",
+        "sources": [
+          "probe.v",
+          "primitives.v",
+          "gf180mcu_fd_sc_mcu9t5v0.v"
+        ],
+        "hdl_toplevel": "probe",
+        "testbench": {
+          "module": "cell_delay_witness_tb",
+          "search_path": [
+            "."
+          ]
+        },
+        "options": {
+          "timescale": [
+            "1ns",
+            "1ps"
+          ],
+          "random_seed": 7,
+          "sdf": {
+            "file": "cell.sdf",
+            "corner": "typ"
+          }
+        }
+      },
+      "conditioned_paths_compiled": [],
+      "measurements": [
+        {
+          "side": {
+            "A2": 0,
+            "A3": 0
+          },
+          "a1": 0,
+          "zn": 1,
+          "input_ps": 25000,
+          "output_ps": 27321,
+          "measured_ps": 2321,
+          "expected_ps": 2321
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 0
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 70000,
+          "output_ps": 72124,
+          "measured_ps": 2124,
+          "expected_ps": 2124
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 1
+          },
+          "a1": 1,
+          "zn": 1,
+          "input_ps": 115000,
+          "output_ps": 117321,
+          "measured_ps": 2321,
+          "expected_ps": 2744
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 1
+          },
+          "a1": 0,
+          "zn": 0,
+          "input_ps": 160000,
+          "output_ps": 162124,
+          "measured_ps": 2124,
+          "expected_ps": 2534
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 0
+          },
+          "a1": 1,
+          "zn": 1,
+          "input_ps": 205000,
+          "output_ps": 207321,
+          "measured_ps": 2321,
+          "expected_ps": 1221
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 0
+          },
+          "a1": 0,
+          "zn": 0,
+          "input_ps": 250000,
+          "output_ps": 252124,
+          "measured_ps": 2124,
+          "expected_ps": 1673
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 1
+          },
+          "a1": 0,
+          "zn": 1,
+          "input_ps": 295000,
+          "output_ps": 297321,
+          "measured_ps": 2321,
+          "expected_ps": 2289
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 1
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 340000,
+          "output_ps": 342124,
+          "measured_ps": 2124,
+          "expected_ps": 1448
+        }
+      ],
+      "report": {
+        "schema_version": 4,
+        "engine": "icarus",
+        "hdl_toplevel": "probe",
+        "testbench": "cell_delay_witness_tb",
+        "status": "fail",
+        "test_count": 1,
+        "passed_count": 0,
+        "failed_count": 1,
+        "skipped_count": 0,
+        "tests": [
+          {
+            "name": "measure",
+            "status": "failed",
+            "sim_time_ns": 360.0,
+            "real_time_s": 0.002,
+            "error_type": "AssertionError",
+            "error_message": "[{'side': {'A2': 0, 'A3': 1}, 'a1': 1, 'zn': 1, 'input_ps': 115000, ...}, {'side': {'A2': 0, 'A3': 1}, 'a1': 0, 'zn': ...}, 'a1': 0, 'zn': 1, 'input_ps': 295000, ...}, {'side': {'A2': 1, 'A3': 1}, 'a1': 1, 'zn': 0, 'input_ps': 340000, ...}]\nassert not [{'side': {'A2': 0, 'A3': 1}, 'a1': 1, 'zn': 1, 'input_ps': 115000, ...}, {'side': {'A2': 0, 'A3': 1}, 'a1': 0, 'zn': ...}, 'a1': 0, 'zn': 1, 'input_ps': 295000, ...}, {'side': {'A2': 1, 'A3': 1}, 'a1': 1, 'zn': 0, 'input_ps': 340000, ...}]"
+          }
+        ],
+        "coverage": null,
+        "trace": null,
+        "environment": {
+          "engine": "icarus",
+          "engine_version": "13.0",
+          "tools": [],
+          "cocotb_version": "2.1.0",
+          "results_xml": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:26330ee3b07afd82350d436bb7683ee04247d5d9dde66a36d7d98d5fc575cd93"
+          },
+          "test_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:9fbc0af20cfb01a793a0479b8a3581073c786d8b64a0f6dad076ac8a8b99caba"
+          },
+          "build_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:b56a72b4970844a8a775e27575638978f18a936a9512fea4323e2e2a447f1469"
+          },
+          "random_seed": 7,
+          "source_defines": [],
+          "env": {},
+          "parameters": {},
+          "plusargs": [],
+          "initial_state": null,
+          "sdf": {
+            "file": {
+              "path": null,
+              "scope": "external",
+              "sha256": "sha256:c78897fb7251cdeb56a681d7190d2296bf87fee9ccaa1b9969515a4164776c31"
+            },
+            "corner": "typ",
+            "entries": "all",
+            "annotated": true,
+            "partial": true,
+            "dropped": {
+              "iopath_cond_expression": {
+                "count": 12,
+                "reason": "Icarus Verilog's SDF parser accepts only a bare signal or a simple equality as a conditional-path condition; an operator expression (e.g. '(COND ~CLK&~D&SETN (IOPATH ...))', OpenSTA's write_sdf shape for state-dependent arcs) is 'Invalid/malformed COND' and aborts the whole annotation. Those COND-wrapped IOPATH entries were removed before annotation and counted here, and 'arcs' names every affected cell arc. The cell's unconditional arcs are kept, but the state-dependent delay detail of the dropped arcs is NOT represented in this run. A dropped arc with no unconditional IOPATH on the same from/to in the same cell would run with no delay, so the run is refused before the build (issue #9513) and a refusal's 'count' and 'arcs' cover only those arcs. Simple 'COND D' / 'COND D==1'b1' and CONDELSE entries stay in the SDF, counted as 'iopath_cond_unsupported'",
+                "arcs": [
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__xnor3_1",
+                    "from": "A1",
+                    "to": "ZN"
+                  },
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__xnor3_1",
+                    "from": "A2",
+                    "to": "ZN"
+                  },
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__xnor3_1",
+                    "from": "A3",
+                    "to": "ZN"
+                  }
+                ]
+              }
+            },
+            "timescale": "1ns",
+            "time_unit": "1ns"
+          },
+          "sources": [
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "594fef7880bd415f5fb27002327d213d72e9d61c819a6613bd9930bcf643d395"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16"
+            }
+          ]
+        },
+        "provenance": {
+          "klt_version": "0.10.9",
+          "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+          "klt_reinstall_spec": "klayout-tools==0.10.9",
+          "klayout_version": "0.30.14",
+          "pdk": null,
+          "deck": null,
+          "input": {
+            "role": "source",
+            "content_hash": "sha256:658688c566be69285c29905de83bda4a62e44b8a98d4b2f8944402061d0618b1"
+          },
+          "request_sha256": "49c81cea99d33a6432e317e3182cc52c3603b0dc3f5075ede50a6120a057d793",
+          "sdf_sha256": "c78897fb7251cdeb56a681d7190d2296bf87fee9ccaa1b9969515a4164776c31"
+        }
+      },
+      "passed": false
+    },
+    {
+      "instance": "_1148_",
+      "cell": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+      "export": "modexp.ff_n40C_3v60.klt.sdf.gz",
+      "export_sha256": "sha256:4e362b202f0980d1c78f41cc20335d4a95f1b35cab0fbac905b3ae9080e54a59",
+      "pdk_model_sha256": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+      "sha256": {
+        "probe.v": "sha256:86d63d4c0606e4b77af46e8de87ef8e605104e9eacb679ba2990f866ee850656",
+        "primitives.v": "sha256:fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+        "gf180mcu_fd_sc_mcu9t5v0.v": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+        "cell.sdf": "sha256:a610f31c6f800de132a25a5107391dcccbd8b85037d3220fbcb2b804d69edafb",
+        "request.json": "sha256:666bb6cc2cb6b5a9f43130f05e2db8ae12b92acba4e196717a63ff2d47227b87",
+        "cell_delay_witness_tb.py": "sha256:f37800dfe616a6764f47fc3b330be83607dd8617286b2464775dcc14f5f8a7f1"
+      },
+      "request": {
+        "schema": "klt.functional_verification.request/1",
+        "engine": "icarus",
+        "sources": [
+          "probe.v",
+          "primitives.v",
+          "gf180mcu_fd_sc_mcu9t5v0.v"
+        ],
+        "hdl_toplevel": "probe",
+        "testbench": {
+          "module": "cell_delay_witness_tb",
+          "search_path": [
+            "."
+          ]
+        },
+        "options": {
+          "timescale": [
+            "1ns",
+            "1ps"
+          ],
+          "random_seed": 7,
+          "sdf": {
+            "file": "cell.sdf",
+            "corner": "typ"
+          }
+        }
+      },
+      "conditioned_paths_compiled": [],
+      "measurements": [
+        {
+          "side": {
+            "A2": 0,
+            "B1": 1,
+            "B2": 0
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 25000,
+          "output_ps": 25072,
+          "measured_ps": 72,
+          "expected_ps": 5
+        },
+        {
+          "side": {
+            "A2": 0,
+            "B1": 1,
+            "B2": 1
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 70000,
+          "output_ps": 70072,
+          "measured_ps": 72,
+          "expected_ps": -43
+        }
+      ],
+      "report": {
+        "schema_version": 4,
+        "engine": "icarus",
+        "hdl_toplevel": "probe",
+        "testbench": "cell_delay_witness_tb",
+        "status": "fail",
+        "test_count": 1,
+        "passed_count": 0,
+        "failed_count": 1,
+        "skipped_count": 0,
+        "tests": [
+          {
+            "name": "measure",
+            "status": "failed",
+            "sim_time_ns": 90.0,
+            "real_time_s": 0.001,
+            "error_type": "AssertionError",
+            "error_message": "[{'side': {'A2': 0, 'B1': 1, 'B2': 0}, 'a1': 1, 'zn': 0, 'input_ps': 25000, ...}, {'side': {'A2': 0, 'B1': 1, 'B2': 1}, 'a1': 1, 'zn': 0, 'input_ps': 70000, ...}]\nassert not [{'side': {'A2': 0, 'B1': 1, 'B2': 0}, 'a1': 1, 'zn': 0, 'input_ps': 25000, ...}, {'side': {'A2': 0, 'B1': 1, 'B2': 1}, 'a1': 1, 'zn': 0, 'input_ps': 70000, ...}]"
+          }
+        ],
+        "coverage": null,
+        "trace": null,
+        "environment": {
+          "engine": "icarus",
+          "engine_version": "13.0",
+          "tools": [],
+          "cocotb_version": "2.1.0",
+          "results_xml": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:8bd7dcb532cf9e4adc0c6398edb652be1a46cecffc0c2d0173436ff3c4ca3f84"
+          },
+          "test_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:c087936b228415c75a04a760af3cd85cff1e5cc18e1130e785d289f793f3923e"
+          },
+          "build_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:bff38ec0c2923497bbeef397c32a2f1cfe14f9fe98bd10404e1f1a66f504f6a4"
+          },
+          "random_seed": 7,
+          "source_defines": [],
+          "env": {},
+          "parameters": {},
+          "plusargs": [],
+          "initial_state": null,
+          "sdf": {
+            "file": {
+              "path": null,
+              "scope": "external",
+              "sha256": "sha256:a610f31c6f800de132a25a5107391dcccbd8b85037d3220fbcb2b804d69edafb"
+            },
+            "corner": "typ",
+            "entries": "all",
+            "annotated": true,
+            "partial": true,
+            "dropped": {
+              "iopath_cond_expression": {
+                "count": 12,
+                "reason": "Icarus Verilog's SDF parser accepts only a bare signal or a simple equality as a conditional-path condition; an operator expression (e.g. '(COND ~CLK&~D&SETN (IOPATH ...))', OpenSTA's write_sdf shape for state-dependent arcs) is 'Invalid/malformed COND' and aborts the whole annotation. Those COND-wrapped IOPATH entries were removed before annotation and counted here, and 'arcs' names every affected cell arc. The cell's unconditional arcs are kept, but the state-dependent delay detail of the dropped arcs is NOT represented in this run. A dropped arc with no unconditional IOPATH on the same from/to in the same cell would run with no delay, so the run is refused before the build (issue #9513) and a refusal's 'count' and 'arcs' cover only those arcs. Simple 'COND D' / 'COND D==1'b1' and CONDELSE entries stay in the SDF, counted as 'iopath_cond_unsupported'",
+                "arcs": [
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+                    "from": "A1",
+                    "to": "ZN"
+                  },
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+                    "from": "A2",
+                    "to": "ZN"
+                  },
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+                    "from": "B1",
+                    "to": "ZN"
+                  },
+                  {
+                    "celltype": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+                    "from": "B2",
+                    "to": "ZN"
+                  }
+                ]
+              }
+            },
+            "timescale": "1ns",
+            "time_unit": "1ns"
+          },
+          "sources": [
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "86d63d4c0606e4b77af46e8de87ef8e605104e9eacb679ba2990f866ee850656"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16"
+            }
+          ]
+        },
+        "provenance": {
+          "klt_version": "0.10.9",
+          "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+          "klt_reinstall_spec": "klayout-tools==0.10.9",
+          "klayout_version": "0.30.14",
+          "pdk": null,
+          "deck": null,
+          "input": {
+            "role": "source",
+            "content_hash": "sha256:b520f6e06e9867d583c4400ca96fae80294a53545ac086405e38b02bc7f74615"
+          },
+          "request_sha256": "49c81cea99d33a6432e317e3182cc52c3603b0dc3f5075ede50a6120a057d793",
+          "sdf_sha256": "a610f31c6f800de132a25a5107391dcccbd8b85037d3220fbcb2b804d69edafb"
+        }
+      },
+      "passed": false
+    }
+  ],
+  "passed": false
+}

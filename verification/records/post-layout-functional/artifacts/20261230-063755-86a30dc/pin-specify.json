@@ -1,0 +1,647 @@
+{
+  "mode": "specify",
+  "klt_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "open_pdks": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "results": [
+    {
+      "instance": "_0880_",
+      "cell": "gf180mcu_fd_sc_mcu9t5v0__xnor3_1",
+      "export": "modexp.ss_125C_3v00.klt.sdf.gz",
+      "export_sha256": "sha256:cd904b0d97bd3b00d8b351bc51b0300276526dc59c6f9498be51075fc9f21b66",
+      "pdk_model_sha256": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+      "sha256": {
+        "probe.v": "sha256:594fef7880bd415f5fb27002327d213d72e9d61c819a6613bd9930bcf643d395",
+        "primitives.v": "sha256:fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+        "gf180mcu_fd_sc_mcu9t5v0.v": "sha256:12c5013972a8f3db5458ce500ab60771622c3535997a0f8df133d917989451c0",
+        "cell.sdf": "sha256:c78897fb7251cdeb56a681d7190d2296bf87fee9ccaa1b9969515a4164776c31",
+        "request.json": "sha256:fc41a76202f8cbcbee7e701024c309f0a97fb2a9bc67850591952155f417dff1",
+        "cell_delay_witness_tb.py": "sha256:f37800dfe616a6764f47fc3b330be83607dd8617286b2464775dcc14f5f8a7f1"
+      },
+      "request": {
+        "schema": "klt.functional_verification.request/1",
+        "engine": "icarus",
+        "sources": [
+          "probe.v",
+          "primitives.v",
+          "gf180mcu_fd_sc_mcu9t5v0.v"
+        ],
+        "hdl_toplevel": "probe",
+        "testbench": {
+          "module": "cell_delay_witness_tb",
+          "search_path": [
+            "."
+          ]
+        },
+        "options": {
+          "timescale": [
+            "1ns",
+            "1ps"
+          ],
+          "random_seed": 7,
+          "build_args": [
+            "-gspecify"
+          ]
+        }
+      },
+      "conditioned_paths_compiled": [
+        {
+          "condition": "A2===1'b1 && A3===1'b0",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "1.221",
+            "1.673"
+          ]
+        },
+        {
+          "condition": "A2===1'b0 && A3===1'b1",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.744",
+            "2.534"
+          ]
+        },
+        {
+          "condition": "A2===1'b1 && A3===1'b1",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.289",
+            "1.448"
+          ]
+        },
+        {
+          "condition": "A2===1'b0 && A3===1'b0",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.321",
+            "2.124"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A3===1'b0",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "1.314",
+            "1.991"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A3===1'b1",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.683",
+            "2.723"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A3===1'b1",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.612",
+            "1.553"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A3===1'b0",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "2.511",
+            "2.066"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b0",
+          "path": [
+            "A3",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.964",
+            "1.018"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A2===1'b1",
+          "path": [
+            "A3",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.964",
+            "1.018"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b1",
+          "path": [
+            "A3",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.641",
+            "0.368"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A2===1'b0",
+          "path": [
+            "A3",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.641",
+            "0.368"
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "side": {
+            "A2": 0,
+            "A3": 0
+          },
+          "a1": 0,
+          "zn": 1,
+          "input_ps": 25000,
+          "output_ps": 27321,
+          "measured_ps": 2321,
+          "expected_ps": 2321
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 0
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 70000,
+          "output_ps": 72124,
+          "measured_ps": 2124,
+          "expected_ps": 2124
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 1
+          },
+          "a1": 1,
+          "zn": 1,
+          "input_ps": 115000,
+          "output_ps": 117744,
+          "measured_ps": 2744,
+          "expected_ps": 2744
+        },
+        {
+          "side": {
+            "A2": 0,
+            "A3": 1
+          },
+          "a1": 0,
+          "zn": 0,
+          "input_ps": 160000,
+          "output_ps": 162534,
+          "measured_ps": 2534,
+          "expected_ps": 2534
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 0
+          },
+          "a1": 1,
+          "zn": 1,
+          "input_ps": 205000,
+          "output_ps": 206221,
+          "measured_ps": 1221,
+          "expected_ps": 1221
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 0
+          },
+          "a1": 0,
+          "zn": 0,
+          "input_ps": 250000,
+          "output_ps": 251673,
+          "measured_ps": 1673,
+          "expected_ps": 1673
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 1
+          },
+          "a1": 0,
+          "zn": 1,
+          "input_ps": 295000,
+          "output_ps": 297289,
+          "measured_ps": 2289,
+          "expected_ps": 2289
+        },
+        {
+          "side": {
+            "A2": 1,
+            "A3": 1
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 340000,
+          "output_ps": 341448,
+          "measured_ps": 1448,
+          "expected_ps": 1448
+        }
+      ],
+      "report": {
+        "schema_version": 4,
+        "engine": "icarus",
+        "hdl_toplevel": "probe",
+        "testbench": "cell_delay_witness_tb",
+        "status": "pass",
+        "test_count": 1,
+        "passed_count": 1,
+        "failed_count": 0,
+        "skipped_count": 0,
+        "tests": [
+          {
+            "name": "measure",
+            "status": "passed",
+            "sim_time_ns": 360.0,
+            "real_time_s": 0.002
+          }
+        ],
+        "coverage": null,
+        "trace": null,
+        "environment": {
+          "engine": "icarus",
+          "engine_version": "13.0",
+          "tools": [],
+          "cocotb_version": "2.1.0",
+          "results_xml": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:b9ee7fc1ed520f5581bc49ca6cc8907640917aba12e71cfef788e2152ffbc0f1"
+          },
+          "test_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:4a0dec5ef078573996bbcaba935cd3e6db14e521571ad3a7707dc49e6d3fc8b7"
+          },
+          "build_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:662e78e72d1fbc0fca6176068fc469b609ca4db10bf91709786c395e72bde26e"
+          },
+          "random_seed": 7,
+          "source_defines": [],
+          "env": {},
+          "parameters": {},
+          "plusargs": [],
+          "initial_state": null,
+          "sdf": null,
+          "sources": [
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "594fef7880bd415f5fb27002327d213d72e9d61c819a6613bd9930bcf643d395"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "12c5013972a8f3db5458ce500ab60771622c3535997a0f8df133d917989451c0"
+            }
+          ]
+        },
+        "provenance": {
+          "klt_version": "0.10.9",
+          "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+          "klt_reinstall_spec": "klayout-tools==0.10.9",
+          "klayout_version": "0.30.14",
+          "pdk": null,
+          "deck": null,
+          "input": {
+            "role": "source",
+            "content_hash": "sha256:dae6050678c1e9bc09419241c3faac89c0c3408a72be60f6e806b4e0b4a063e8"
+          },
+          "request_sha256": "633269b0439789b6542e37b99994ebd9ea1c7b6b9ec3f73905558e31bb844caf"
+        }
+      },
+      "passed": true
+    },
+    {
+      "instance": "_1148_",
+      "cell": "gf180mcu_fd_sc_mcu9t5v0__oai22_1",
+      "export": "modexp.ff_n40C_3v60.klt.sdf.gz",
+      "export_sha256": "sha256:4e362b202f0980d1c78f41cc20335d4a95f1b35cab0fbac905b3ae9080e54a59",
+      "pdk_model_sha256": "sha256:7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+      "sha256": {
+        "probe.v": "sha256:86d63d4c0606e4b77af46e8de87ef8e605104e9eacb679ba2990f866ee850656",
+        "primitives.v": "sha256:fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+        "gf180mcu_fd_sc_mcu9t5v0.v": "sha256:3c94e4e92004483d1f47c784df62301e41dbf73a89af08eb5159ad7804f82784",
+        "cell.sdf": "sha256:a610f31c6f800de132a25a5107391dcccbd8b85037d3220fbcb2b804d69edafb",
+        "request.json": "sha256:fc41a76202f8cbcbee7e701024c309f0a97fb2a9bc67850591952155f417dff1",
+        "cell_delay_witness_tb.py": "sha256:f37800dfe616a6764f47fc3b330be83607dd8617286b2464775dcc14f5f8a7f1"
+      },
+      "request": {
+        "schema": "klt.functional_verification.request/1",
+        "engine": "icarus",
+        "sources": [
+          "probe.v",
+          "primitives.v",
+          "gf180mcu_fd_sc_mcu9t5v0.v"
+        ],
+        "hdl_toplevel": "probe",
+        "testbench": {
+          "module": "cell_delay_witness_tb",
+          "search_path": [
+            "."
+          ]
+        },
+        "options": {
+          "timescale": [
+            "1ns",
+            "1ps"
+          ],
+          "random_seed": 7,
+          "build_args": [
+            "-gspecify"
+          ]
+        }
+      },
+      "conditioned_paths_compiled": [
+        {
+          "condition": "B1===1'b1 && B2===1'b1",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.471",
+            "-0.043"
+          ]
+        },
+        {
+          "condition": "B1===1'b1 && B2===1'b0",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.458",
+            "0.005"
+          ]
+        },
+        {
+          "condition": "B1===1'b0 && B2===1'b1",
+          "path": [
+            "A1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.470",
+            "0.072"
+          ]
+        },
+        {
+          "condition": "B1===1'b1 && B2===1'b1",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.264",
+            "0.116"
+          ]
+        },
+        {
+          "condition": "B1===1'b1 && B2===1'b0",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.260",
+            "0.146"
+          ]
+        },
+        {
+          "condition": "B1===1'b0 && B2===1'b1",
+          "path": [
+            "A2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.267",
+            "0.186"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b1",
+          "path": [
+            "B1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.622",
+            "0.038"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b0",
+          "path": [
+            "B1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.592",
+            "0.039"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A2===1'b1",
+          "path": [
+            "B1",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.603",
+            "0.090"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b1",
+          "path": [
+            "B2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.286",
+            "0.133"
+          ]
+        },
+        {
+          "condition": "A1===1'b1 && A2===1'b0",
+          "path": [
+            "B2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.264",
+            "0.141"
+          ]
+        },
+        {
+          "condition": "A1===1'b0 && A2===1'b1",
+          "path": [
+            "B2",
+            "ZN"
+          ],
+          "typ_ns": [
+            "0.271",
+            "0.165"
+          ]
+        }
+      ],
+      "measurements": [
+        {
+          "side": {
+            "A2": 0,
+            "B1": 1,
+            "B2": 0
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 25000,
+          "output_ps": 25005,
+          "measured_ps": 5,
+          "expected_ps": 5
+        },
+        {
+          "side": {
+            "A2": 0,
+            "B1": 1,
+            "B2": 1
+          },
+          "a1": 1,
+          "zn": 0,
+          "input_ps": 70000,
+          "output_ps": 70000,
+          "measured_ps": 0,
+          "expected_ps": -43
+        }
+      ],
+      "report": {
+        "schema_version": 4,
+        "engine": "icarus",
+        "hdl_toplevel": "probe",
+        "testbench": "cell_delay_witness_tb",
+        "status": "fail",
+        "test_count": 1,
+        "passed_count": 0,
+        "failed_count": 1,
+        "skipped_count": 0,
+        "tests": [
+          {
+            "name": "measure",
+            "status": "failed",
+            "sim_time_ns": 90.0,
+            "real_time_s": 0.001,
+            "error_type": "AssertionError",
+            "error_message": "[{'side': {'A2': 0, 'B1': 1, 'B2': 1}, 'a1': 1, 'zn': 0, 'input_ps': 70000, ...}]\nassert not [{'side': {'A2': 0, 'B1': 1, 'B2': 1}, 'a1': 1, 'zn': 0, 'input_ps': 70000, ...}]"
+          }
+        ],
+        "coverage": null,
+        "trace": null,
+        "environment": {
+          "engine": "icarus",
+          "engine_version": "13.0",
+          "tools": [],
+          "cocotb_version": "2.1.0",
+          "results_xml": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:c72e2739048bcb24bfe6139f2c1bb069d2f1c53e5c95159c747a19d93bedf926"
+          },
+          "test_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:e6051aabca649e97541a8e6ba13e31fbc6a15646910ea8d490ca28bb777a7321"
+          },
+          "build_log": {
+            "path": null,
+            "scope": "external",
+            "sha256": "sha256:1e83e2fb4e93a52971a5fc40ec28d2e8c5ecbb84fa1c6929346c434b7ac6e3d5"
+          },
+          "random_seed": 7,
+          "source_defines": [],
+          "env": {},
+          "parameters": {},
+          "plusargs": [],
+          "initial_state": null,
+          "sdf": null,
+          "sources": [
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "86d63d4c0606e4b77af46e8de87ef8e605104e9eacb679ba2990f866ee850656"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+            },
+            {
+              "path": null,
+              "scope": "external",
+              "sha256": "3c94e4e92004483d1f47c784df62301e41dbf73a89af08eb5159ad7804f82784"
+            }
+          ]
+        },
+        "provenance": {
+          "klt_version": "0.10.9",
+          "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+          "klt_reinstall_spec": "klayout-tools==0.10.9",
+          "klayout_version": "0.30.14",
+          "pdk": null,
+          "deck": null,
+          "input": {
+            "role": "source",
+            "content_hash": "sha256:ec6b64c8e6d5fd045a72e68a305bae5ac1e76e79ffaa8ab41bf01be2958fb763"
+          },
+          "request_sha256": "633269b0439789b6542e37b99994ebd9ea1c7b6b9ec3f73905558e31bb844caf"
+        }
+      },
+      "passed": false
+    }
+  ],
+  "passed": false
+}
