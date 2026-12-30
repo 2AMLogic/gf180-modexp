@@ -47,26 +47,29 @@
           "upstream": "verification/interface_check.py",
           "local": "verification/interface_check.py",
           "sha256": "1438a628f4fb8d295193c7ad1b6dc109b1562b7fc7ff274f0a1465aee48ff408",
-          "local_sha256": "3a6a2d6f88efce85d1460b7ad63809a4c9a2e760c45d09cdf74ce0267c4b0dff",
+          "local_sha256": "b48d8cdfdf296e755ee8a6f01b91bf15568460dbd88de73718cda7038b057dbf",
           "diverged": "verification/README.md"
         },
         {
           "upstream": "verification/interface-mutants.json",
           "local": "verification/interface-mutants.json",
           "sha256": "3a9c3b8541d34105736e4ca22185596b1780c414886b109b38e3eb7021563d4b",
-          "local_sha256": "3a9c3b8541d34105736e4ca22185596b1780c414886b109b38e3eb7021563d4b"
+          "local_sha256": "1dc4ec686c5dc6c55325caf0e529c5e044adaa7463608d168858da37b9bc6c79",
+          "diverged": "verification/README.md"
         },
         {
           "upstream": "verification/request-modexp-interface.json",
           "local": "verification/request-modexp-interface.json",
           "sha256": "f693d54a3c4f92f36c5c42e03bd44916fbd590d12ae8727dadb657d8ea0fb40e",
-          "local_sha256": "f693d54a3c4f92f36c5c42e03bd44916fbd590d12ae8727dadb657d8ea0fb40e"
+          "local_sha256": "b6cd128a3759d5191eaf02f70e1708955eb25c3ea4f1ab0eaf330add13a6ae6d",
+          "diverged": "verification/README.md"
         },
         {
           "upstream": "verification/test_modexp_interface.py",
           "local": "verification/test_modexp_interface.py",
           "sha256": "4c4a42bdf70f65cd4464d3f58cb1de28718ea5f59273d611e9827ea86b308f4f",
-          "local_sha256": "4c4a42bdf70f65cd4464d3f58cb1de28718ea5f59273d611e9827ea86b308f4f"
+          "local_sha256": "8412e03a7a089e6459350fbe6bccb573191bb7dbae11c30cd2169dbecf82e1c7",
+          "diverged": "verification/README.md"
         },
         {
           "upstream": "verification/mutation_check.py",

@@ -64,6 +64,7 @@ run), not a pytest module: every test takes a cocotb-injected `dut`.
 
 from __future__ import annotations
 
+import os
 import random
 from dataclasses import dataclass
 
@@ -143,7 +144,18 @@ class Bench:
 
     def __init__(self, dut):
         self.dut = dut
-        self.width = len(dut.result)
+        # The interface request supplies the expected width independently of
+        # the DUT. The routed netlist has no WIDTH parameter and is 16-bit.
+        self.width = int(os.environ.get("MODEXP_EXPECTED_WIDTH", "16"))
+        port_widths = {
+            "clk": 1, "rst_n": 1, "start": 1, "done": 1,
+            "base_in": self.width, "exp_in": self.width, "mod_in": self.width, "result": self.width,
+        }
+        for name, expected in port_widths.items():
+            actual = len(getattr(dut, name))
+            assert actual == expected, (
+                f"`{name}` is {actual} bits, expected {expected} (WIDTH={self.width})"
+            )
         self.mask = (1 << self.width) - 1
         # Bound on every wait for `done`: several times the longest latency
         # any exponent can produce, so a hung core fails the test that hung
@@ -198,13 +210,13 @@ async def bring_up(dut) -> tuple[Bench, list[Sample]]:
     Returns the bench and what it sampled: three cycles with `rst_n` low,
     then two idle cycles after the release.
     """
+    bench = Bench(dut)
     dut.rst_n.value = 0
     dut.start.value = 0
     dut.base_in.value = 0
     dut.exp_in.value = 0
     dut.mod_in.value = 0
     cocotb.start_soon(Clock(dut.clk, CLK_PERIOD_NS, unit="ns").start())
-    bench = Bench(dut)
     seen = await bench.idle(3)
     await bench.release_reset()
     seen += await bench.idle(2)

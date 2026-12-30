@@ -8,12 +8,14 @@ passing this test says nothing about the layout.
 
 from __future__ import annotations
 
+import json
 import sys
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "flow"))
 
+from run_signoff_sta import REQUEST, FlowError, check_constraints  # noqa: E402
 from signoff_sta import DATA_INPUTS, OUTPUTS, VIEWS, evaluate, tables  # noqa: E402
 
 PERIOD = 40.0
@@ -63,9 +65,9 @@ def corner(view: str) -> dict:
 def response() -> dict:
     return {
         "clock_mode": "propagated",
-        "clock_uncertainty": {"applied": False},
+        "clock_uncertainty": {"applied": True, "setup_ns": 0.25, "hold_ns": 0.25},
         "clock_transition": {"applied": False},
-        "timing_derate": {"applied": False},
+        "timing_derate": {"applied": True, "early": 0.95, "late": 1.05},
         "corners": [corner(view) for view in VIEWS],
     }
 
@@ -75,6 +77,71 @@ def run(document: dict) -> dict:
 
 
 class Extraction(unittest.TestCase):
+    def test_signoff_request_requires_both_margins(self):
+        request = json.loads(REQUEST.read_text())
+        constraints = check_constraints(request, REQUEST)
+        self.assertEqual(constraints["clock_uncertainty_ns"], 0.25)
+        self.assertEqual(constraints["timing_derate"], {"early": 0.95, "late": 1.05})
+        for key, value in (
+            ("clock_uncertainty_ns", 0.0),
+            ("timing_derate", {"early": 0.95, "late": 1.0}),
+        ):
+            with self.subTest(key):
+                incomplete = dict(request["constraints"])
+                del incomplete[key]
+                with self.assertRaises(FlowError):
+                    check_constraints({"constraints": incomplete}, REQUEST)
+                incomplete[key] = value
+                with self.assertRaises(FlowError):
+                    check_constraints({"constraints": incomplete}, REQUEST)
+
+    def test_stretch_request_preserves_the_margins(self):
+        request = json.loads(REQUEST.read_text())
+        request["constraints"].update(clock_period_ns=20, report_path_stages=True)
+        constraints = check_constraints(request, Path("stretch.json"))
+        self.assertEqual(constraints["clock_period_ns"], 20)
+        self.assertEqual(constraints["clock_uncertainty_ns"], 0.25)
+        self.assertEqual(constraints["timing_derate"], {"early": 0.95, "late": 1.05})
+
+    def test_response_requires_each_side_of_both_margins(self):
+        for effect, key in (
+            ("clock_uncertainty", "setup_ns"), ("clock_uncertainty", "hold_ns"),
+            ("timing_derate", "early"), ("timing_derate", "late"),
+        ):
+            for value in (None, 1.0):
+                with self.subTest(effect=effect, key=key, value=value):
+                    document = response()
+                    document[effect][key] = value
+                    result = run(document)
+                    self.assertTrue(any(effect in p for p in result["problems"]))
+                    self.assertNotIn("reset_release", result)
+
+    def test_r4_uses_signed_maxima_from_different_views(self):
+        document = response()
+        document["corners"][1]["port_paths"]["rst_n"]["hold"]["slack_ns"] = -3.367
+        document["corners"][4]["port_paths"]["rst_n"]["setup"]["slack_ns"] = 40.749
+        result = run(document)
+        self.assertEqual(result["misses"], [])
+        release = result["reset_release"]
+        self.assertEqual((release["removal_view"], release["recovery_view"]), (VIEWS[1], VIEWS[4]))
+        self.assertEqual(release["max_recovery_ns"], -0.749)
+        self.assertEqual(release["sum_ns"], 2.618)
+        self.assertEqual(release["window_ns"], 37.382)
+
+    def test_r4_rejects_touching_or_overlapping_windows(self):
+        # Each view passes alone. The worst removal and worst recovery
+        # together leave no common release instant at equality or above it.
+        for slack in (3.5, 3.49999):
+            with self.subTest(slack=slack):
+                document = response()
+                document["corners"][1]["port_paths"]["rst_n"]["hold"]["slack_ns"] = -3.5
+                document["corners"][4]["port_paths"]["rst_n"]["setup"]["slack_ns"] = slack
+                result = run(document)
+                self.assertEqual(result["problems"], [])
+                self.assertEqual(len(result["misses"]), 1)
+                self.assertIn("R4", result["misses"][0])
+                self.assertLessEqual(result["reset_release"]["window_ns"], 0)
+
     def test_negative_input_hold_leaves_the_internal_hold_passing(self):
         result = run(response())
         self.assertEqual((result["problems"], result["misses"]), ([], []))
@@ -128,7 +195,16 @@ class Extraction(unittest.TestCase):
             "rst_n hold: check_type": lambda d: d["corners"][0]["port_paths"]["rst_n"]["hold"].update(
                 check_type="hold"
             ),
-            "timing_derate": lambda d: d.update(timing_derate={"applied": True}),
+            "clock_uncertainty": lambda d: d["clock_uncertainty"].update(applied=False),
+            "timing_derate": lambda d: d["timing_derate"].update(applied=False),
+            "clock_transition": lambda d: d["clock_transition"].update(applied=True),
+            "rst_n setup: no `ok`": lambda d: d["corners"][4]["port_paths"]["rst_n"].pop("setup"),
+            "rst_n setup: path starts": lambda d: d["corners"][3]["port_paths"]["rst_n"]["setup"].update(
+                startpoint="start"
+            ),
+            "rst_n hold: invalid slack": lambda d: d["corners"][2]["port_paths"]["rst_n"]["hold"].update(
+                slack_ns=float("nan")
+            ),
             "views are": lambda d: d["corners"].pop(),
         }
         for expected, spoil in spoilers.items():

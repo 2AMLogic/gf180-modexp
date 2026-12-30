@@ -5,6 +5,9 @@
     "../rtl/modexp.v"
   ],
   "hdl_toplevel": "modexp",
+  "env": {
+    "MODEXP_EXPECTED_WIDTH": "16"
+  },
   "testbench": {
     "module": "test_modexp_interface",
     "testcase": null

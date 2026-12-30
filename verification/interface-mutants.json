@@ -4,6 +4,15 @@
   "source": "rtl/modexp.v",
   "mutants": [
     {
+      "id": "base-in-one-bit-wider",
+      "clause": "port-width",
+      "killed_by": "test_reset_leaves_outputs_cleared_and_the_core_ready",
+      "line": 26,
+      "original_code": "[WIDTH-1:0] base_in",
+      "mutated_code": "[WIDTH:0] base_in",
+      "why": "The extra input bit is discarded when base_in is captured. The bench must reject the declaration before driving any operands."
+    },
+    {
       "id": "done-held-two-cycles",
       "clause": "a",
       "killed_by": "test_done_is_a_single_cycle_pulse",
