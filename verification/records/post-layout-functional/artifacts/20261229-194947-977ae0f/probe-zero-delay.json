@@ -1,0 +1,79 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "modexp",
+  "testbench": "postlayout_probe_tb",
+  "status": "pass",
+  "test_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_output_delays",
+      "status": "passed",
+      "sim_time_ns": 68754.0,
+      "real_time_s": 0.245
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": "flow/build/post-layout/run/probe-zero-delay/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:fc2e6e0e60de6374a3b40e82af70af0417d65dc30db40bebc732b8a9d3a57b86"
+    },
+    "test_log": {
+      "path": "flow/build/post-layout/run/probe-zero-delay/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:a9e973f3629dfc31d34a8baca876bbd60f08d7f044cd18bb52371393aea07f8c"
+    },
+    "build_log": {
+      "path": "flow/build/post-layout/run/probe-zero-delay/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "random_seed": 20260807016,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": null,
+    "sources": [
+      {
+        "path": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v",
+        "scope": "repo",
+        "sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "e652971b818cef93a4267235111fa941b03aeb68bfd421e6d9df49709517439e"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216"
+    },
+    "request_sha256": "dba1d05a07eccf3c8592b77bb2829994e4fdbcf3562f7f545000d03ee8543bbb"
+  }
+}

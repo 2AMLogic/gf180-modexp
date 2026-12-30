@@ -1,0 +1,28 @@
+{
+  "schema": "klt.functional_verification.request/1",
+  "engine": "icarus",
+  "sources": [
+    "../../../place-and-route/artifacts/20261225-121815-f3160b0/modexp.v",
+    "../../../../../flow/build/post-layout/cells/primitives.v",
+    "../../../../../flow/build/post-layout/cells/gf180mcu_fd_sc_mcu9t5v0.v"
+  ],
+  "hdl_toplevel": "modexp",
+  "testbench": {
+    "module": "postlayout_interface_tb",
+    "search_path": [
+      "../../../../gate-level",
+      "../../../.."
+    ]
+  },
+  "options": {
+    "timescale": [
+      "1ns",
+      "1ps"
+    ],
+    "random_seed": 20260807016,
+    "sdf": {
+      "file": "modexp.ff_n40C_3v60.max.sdf",
+      "corner": "typ"
+    }
+  }
+}

@@ -1,0 +1,333 @@
+{
+  "klt": "klt 0.10.9",
+  "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+  "openroad": null,
+  "cocotb": "2.1.0",
+  "python": "3.12.3",
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+  },
+  "cell_models": {
+    "pdk": {
+      "primitives.v": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+      "gf180mcu_fd_sc_mcu9t5v0.v": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16"
+    },
+    "simulated": {
+      "primitives.v": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+      "gf180mcu_fd_sc_mcu9t5v0.v": "e652971b818cef93a4267235111fa941b03aeb68bfd421e6d9df49709517439e"
+    },
+    "ifnone_edge_pairs_rewritten": 54
+  },
+  "seed": 20260807016,
+  "views": {
+    "ss_125C_3v00": {
+      "export": {
+        "negative_delays_written_as_zero": {
+          "max": {
+            "values": 0,
+            "lowest_ns": 0.0
+          },
+          "min": {
+            "values": 0,
+            "lowest_ns": 0.0
+          }
+        },
+        "netlist_instances": 719,
+        "sdf_instances": 719,
+        "instance_map": "identity: SDF instance names and cell types equal the netlist's",
+        "cell_arcs": 1739,
+        "iopath_entries": 4174,
+        "set_reset_arcs": 130,
+        "largest_change_of_other_delays_from_enabling_set_reset_ns": 0.005,
+        "largest_state_or_edge_spread_of_one_arc_ns": 1.523,
+        "interconnect_entries": 1886,
+        "interconnect_entries_nonzero": 0,
+        "timing_checks_not_enforced": {
+          "SETUP": 260,
+          "HOLD": 260,
+          "RECOVERY": 130,
+          "REMOVAL": 130,
+          "WIDTH": 390,
+          "PERIOD": 130
+        }
+      },
+      "offsets": {
+        "period_ns": 40,
+        "drive_ns": 20.0,
+        "reset_release_ns": 20.0,
+        "sample_ns": 20.0,
+        "reset_settle_ns": 10,
+        "sta_ns": {
+          "input_setup": 6.14236,
+          "input_hold": 1.76336,
+          "removal": 3.36666,
+          "recovery": -2.34344,
+          "clock_to_output_latest": 4.63319,
+          "clock_to_output_earliest": 3.99858
+        },
+        "margins_ns": {
+          "drive_after_input_hold_ns": 18.237,
+          "drive_before_input_setup_ns": 13.858,
+          "release_after_removal_ns": 16.633,
+          "release_before_recovery_ns": 22.343,
+          "sample_after_clock_to_output_ns": 15.367,
+          "sample_before_next_change_ns": 23.999
+        }
+      },
+      "max": {
+        "sdf_sha256": "sha256:0f4207d7d2311b808d169d1ccab006bfbc0260592b74e1c7b1644f4a0321df63",
+        "arcs": {
+          "sdf_delays": 3348,
+          "measured_equal": 3348
+        },
+        "dropped": {
+          "timingcheck": 129,
+          "zero_delay_bus_port_source_interconnect": 48,
+          "zero_delay_internal_bus_net_interconnect": 431
+        },
+        "vectors": "500/500",
+        "interface": "10/10, 0 skipped",
+        "probe": {
+          "clock_to_output_ns": {
+            "min": 3.999,
+            "max": 4.633,
+            "changes": 694
+          },
+          "reset_to_result_ns": {
+            "first": 0.863,
+            "last": 1.115
+          }
+        }
+      },
+      "min": {
+        "sdf_sha256": "sha256:e8cb35b59396bf30d98c82b999c36e6970583cce13ad410cd382ae7d2395b468",
+        "arcs": {
+          "sdf_delays": 3348,
+          "measured_equal": 3348
+        },
+        "dropped": {
+          "timingcheck": 129,
+          "zero_delay_bus_port_source_interconnect": 48,
+          "zero_delay_internal_bus_net_interconnect": 431
+        },
+        "vectors": "500/500",
+        "interface": "10/10, 0 skipped",
+        "probe": {
+          "clock_to_output_ns": {
+            "min": 3.999,
+            "max": 4.633,
+            "changes": 694
+          },
+          "reset_to_result_ns": {
+            "first": 0.856,
+            "last": 1.107
+          }
+        }
+      }
+    },
+    "ff_n40C_3v60": {
+      "export": {
+        "negative_delays_written_as_zero": {
+          "max": {
+            "values": 0,
+            "lowest_ns": 0.0
+          },
+          "min": {
+            "values": 16,
+            "lowest_ns": -0.043
+          }
+        },
+        "netlist_instances": 719,
+        "sdf_instances": 719,
+        "instance_map": "identity: SDF instance names and cell types equal the netlist's",
+        "cell_arcs": 1739,
+        "iopath_entries": 4174,
+        "set_reset_arcs": 130,
+        "largest_change_of_other_delays_from_enabling_set_reset_ns": 0.002,
+        "largest_state_or_edge_spread_of_one_arc_ns": 0.414,
+        "interconnect_entries": 1886,
+        "interconnect_entries_nonzero": 0,
+        "timing_checks_not_enforced": {
+          "SETUP": 260,
+          "HOLD": 260,
+          "RECOVERY": 130,
+          "REMOVAL": 130,
+          "WIDTH": 390,
+          "PERIOD": 130
+        }
+      },
+      "offsets": {
+        "period_ns": 40,
+        "drive_ns": 20.0,
+        "reset_release_ns": 20.0,
+        "sample_ns": 20.0,
+        "reset_settle_ns": 10,
+        "sta_ns": {
+          "input_setup": 1.70746,
+          "input_hold": 0.59015,
+          "removal": 1.04848,
+          "recovery": -0.74914,
+          "clock_to_output_latest": 1.43407,
+          "clock_to_output_earliest": 1.2436
+        },
+        "margins_ns": {
+          "drive_after_input_hold_ns": 19.41,
+          "drive_before_input_setup_ns": 18.293,
+          "release_after_removal_ns": 18.952,
+          "release_before_recovery_ns": 20.749,
+          "sample_after_clock_to_output_ns": 18.566,
+          "sample_before_next_change_ns": 21.244
+        }
+      },
+      "max": {
+        "sdf_sha256": "sha256:784ca5e7041721ba189f8c723cc2ded4314b4b2ec9084159085d3a312cc76654",
+        "arcs": {
+          "sdf_delays": 3348,
+          "measured_equal": 3348
+        },
+        "dropped": {
+          "timingcheck": 129,
+          "zero_delay_bus_port_source_interconnect": 48,
+          "zero_delay_internal_bus_net_interconnect": 431
+        },
+        "vectors": "500/500",
+        "interface": "10/10, 0 skipped",
+        "probe": {
+          "clock_to_output_ns": {
+            "min": 1.243,
+            "max": 1.434,
+            "changes": 636
+          },
+          "reset_to_result_ns": {
+            "first": 0.273,
+            "last": 0.361
+          }
+        }
+      },
+      "min": {
+        "sdf_sha256": "sha256:99d47224777cb4f476b120e8097d3e62018f303a9844561c00dc76ed2b55fe99",
+        "arcs": {
+          "sdf_delays": 3348,
+          "measured_equal": 3348
+        },
+        "dropped": {
+          "timingcheck": 129,
+          "zero_delay_bus_port_source_interconnect": 48,
+          "zero_delay_internal_bus_net_interconnect": 431
+        },
+        "vectors": "500/500",
+        "interface": "10/10, 0 skipped",
+        "probe": {
+          "clock_to_output_ns": {
+            "min": 1.243,
+            "max": 1.434,
+            "changes": 636
+          },
+          "reset_to_result_ns": {
+            "first": 0.27,
+            "last": 0.357
+          }
+        }
+      }
+    }
+  },
+  "zero_delay_probe": {
+    "clock_to_output_ns": {
+      "min": 0.0,
+      "max": 0.0,
+      "changes": 85
+    },
+    "reset_to_result_ns": {
+      "first": 0.0,
+      "last": 0.0
+    }
+  },
+  "controls": {
+    "view": "ss_125C_3v00",
+    "variant": "max",
+    "short_period": {
+      "period_ns": 20,
+      "status": "fail",
+      "cases_run": 100,
+      "mismatches": 97,
+      "first_mismatches": [
+        {
+          "base": 12874,
+          "case": 0,
+          "exp": 13601,
+          "got": 3944,
+          "mod": 25804,
+          "want": 7676,
+          "width": 16
+        },
+        {
+          "base": 2086,
+          "case": 1,
+          "exp": 20063,
+          "got": 35786,
+          "mod": 50795,
+          "want": 22716,
+          "width": 16
+        },
+        {
+          "base": 11017,
+          "case": 2,
+          "exp": 5887,
+          "got": 5501,
+          "mod": 18539,
+          "want": 8594,
+          "width": 16
+        }
+      ],
+      "failures": [
+        {
+          "name": "test_cross_check",
+          "status": "failed",
+          "sim_time_ns": 910710.0,
+          "real_time_s": 88.967,
+          "error_type": "AssertionError",
+          "error_message": "97/100 mismatches at WIDTH=16: [(0, 12874, 13601, 25804, 3944, 7676), (1, 2086, 20063, 50795, 35786, 22716), (2, 11017, 5887, 18539, 5501, 8594), (3, 2015, 61641, 8991, 8671, 6074), (4, 9111, 31934, 13398, 5679, 12819)]...\nassert not [(0, 12874, 13601, 25804, 3944, 7676), (1, 2086, 20063, 50795, 35786, 22716), (2, 11017, 5887, 18539, 5501, 8594), (3, 2015, 61641, 8991, 8671, 6074), (4, 9111, 31934, 13398, 5679, 12819), (5, 46418, 1733, 51218, 47704, 37034), ...]"
+        }
+      ]
+    },
+    "seeded_fault": {
+      "fault": "nand2_1 instance _0579_ replaced by nor2_1 in a copy of the netlist",
+      "status": "fail",
+      "cases_run": 100,
+      "mismatches": 100,
+      "first_mismatches": [
+        {
+          "base": 12874,
+          "case": 0,
+          "exp": 13601,
+          "got": 16796,
+          "mod": 25804,
+          "want": 7676,
+          "width": 16
+        },
+        {
+          "base": 2086,
+          "case": 1,
+          "exp": 20063,
+          "got": 31951,
+          "mod": 50795,
+          "want": 22716,
+          "width": 16
+        },
+        {
+          "base": 11017,
+          "case": 2,
+          "exp": 5887,
+          "got": 5924,
+          "mod": 18539,
+          "want": 8594,
+          "width": 16
+        }
+      ]
+    }
+  }
+}
