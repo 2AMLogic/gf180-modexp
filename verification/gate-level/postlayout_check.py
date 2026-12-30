@@ -121,20 +121,20 @@ def export_sdf(klt: str, view: str, out: Path) -> dict:
     first = work / f"modexp.{view}.sdf"
     need(sha256_of(first) == response["sdf"]["content_hash"], "not the SDF klt reported")
     (script,) = work.glob("sta_*.tcl")
-    text, count = re.subn(
-        r"(write_sdf .*) \S+$", rf"\1 {work / 'arcs.sdf'}", script.read_text(), flags=re.M
-    )
-    need(count == 1, "no single write_sdf in klt's script")
+    # The second run is klt's script as generated, so its quoting holds: it
+    # writes the same file, whose first content is kept here.
+    zipped(first, out / f"modexp.{view}.klt.sdf.gz")
+    klt_text = first.read_text()
+    first.unlink()
     patched = work / "arcs.tcl"
-    patched.write_text("set sta_preset_clear_arcs_enabled 1\n" + text)
+    patched.write_text("set sta_preset_clear_arcs_enabled 1\n" + script.read_text())
     done = subprocess.run(
         ["openroad", "-no_splash", "-exit", str(patched)], cwd=ROOT, capture_output=True, text=True
     )
-    need(done.returncode == 0 and (work / "arcs.sdf").is_file(), f"openroad:\n{done.stdout[-2000:]}")
+    need(done.returncode == 0 and first.is_file(), f"openroad:\n{done.stdout[-2000:]}")
     shutil.copy(patched, out / f"sta-{view}.arcs.tcl")
-    zipped(first, out / f"modexp.{view}.klt.sdf.gz")
-    zipped(work / "arcs.sdf", out / f"modexp.{view}.arcs.sdf.gz")
-    return {"klt": first.read_text(), "arcs": (work / "arcs.sdf").read_text()}
+    zipped(first, out / f"modexp.{view}.arcs.sdf.gz")
+    return {"klt": klt_text, "arcs": first.read_text()}
 
 
 def account(exports: dict, netlist_text: str) -> dict:
@@ -283,6 +283,14 @@ def vectors(klt, out, name, netlist, cells, sdf, *, cases=CASES, period=PERIOD_N
     return report, seen
 
 
+def different_delays(expected: dict, measured: dict) -> dict:
+    """Arcs with a measured delay that is not the SDF's, in whole ps (one tick)."""
+    return {
+        k: (expected[k], v) for k, v in measured.items()
+        if k in expected and any(round(x * 1000) != round(expected[k] * 1000) for x in v)
+    }
+
+
 def check_arcs(klt, out, view, variant, sdf_text, netlist_text, cells) -> dict:
     name = f"arcs-{view}-{variant}"
     work = BUILD / name
@@ -314,8 +322,7 @@ def check_arcs(klt, out, view, variant, sdf_text, netlist_text, cells) -> dict:
                 expected[f"{instance} {source}>{target} {edge}"] = float(value.split(":")[1])
     missing = sorted(set(expected) - set(measured))
     extra = sorted(set(measured) - set(expected))
-    wrong = {k: (expected[k], v) for k, v in measured.items()
-             if k in expected and any(abs(x - expected[k]) > 0.0015 for x in v)}
+    wrong = different_delays(expected, measured)
     result = {
         "sdf_delays": len(expected),
         "measured_equal": len(expected) - len(missing) - len(wrong),
@@ -454,6 +461,14 @@ def controls(klt, out, netlist_text, cells) -> dict:
     return {"view": view, "variant": "max", "short_period": period, "seeded_fault": fault}
 
 
+def write_checksums(out: Path) -> None:
+    """Checksums of the evidence files in `out`, which may hold the scratch directory."""
+    (out / "sha256sums.txt").write_text("".join(
+        f"{sha256_of(p, prefix=False)}  {p.name}\n"
+        for p in sorted(out.iterdir()) if p.is_file() and p.name != "sha256sums.txt"
+    ))
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--out", type=Path, required=True, help="evidence directory, inside the repository")
@@ -505,10 +520,7 @@ def main() -> int:
         "controls": controls(klt, out, netlist_text, cells),
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (out / "sha256sums.txt").write_text("".join(
-        f"{sha256_of(p, prefix=False)}  {p.name}\n"
-        for p in sorted(out.iterdir()) if p.name != "sha256sums.txt"
-    ))
+    write_checksums(out)
     # A failed run keeps its scratch directory for inspection.
     shutil.rmtree(BUILD)
     print("RESULT: PASS")

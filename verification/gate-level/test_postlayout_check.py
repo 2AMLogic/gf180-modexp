@@ -5,6 +5,9 @@ A delay probe counts only if it passed and, with an SDF, measured delays. An
 SDF report has to name the file supplied, in or out of a git-ignored directory.
 The period every simulation gets must not come from the caller's environment,
 and one invocation must not share or delete another's scratch files.
+
+A measured arc delay one tick off the SDF's fails, the second SDF export keeps
+the quoting of `klt`'s script, and the checksums list files only.
 """
 
 from __future__ import annotations
@@ -137,6 +140,62 @@ class Scratch(unittest.TestCase):
             self.assertNotEqual(first, second)
             self.assertTrue(kept.is_file() and (first / "file").is_file())
             self.assertEqual(list(second.iterdir()), [])
+
+
+class Arcs(unittest.TestCase):
+    def test_a_delay_one_tick_off_is_different(self):
+        expected = {"a": 0.468, "b": 2.289}
+        self.assertEqual(check.different_delays(expected, {"a": [0.468], "b": [2.289]}), {})
+        for wrong in (0.469, 0.467):
+            found = check.different_delays(expected, {"a": [0.468, wrong], "b": [2.289]})
+            self.assertEqual(list(found), ["a"])
+
+
+class Export(unittest.TestCase):
+    def test_the_second_export_runs_the_script_with_its_quoting(self):
+        with tempfile.TemporaryDirectory(prefix="chip project ") as tmp:
+            out = Path(tmp)
+            work = out / "build/sta-v/.klt/sta"
+            first = work / "modexp.v.sdf"
+            command = f'write_sdf -corner v "{first}"\n'
+
+            def fake_klt(klt, sub, path, report):
+                work.mkdir(parents=True)
+                first.write_text("disabled arcs")
+                (work / "sta_v.tcl").write_text(command)
+                return {
+                    "provenance": {"input": {"content_hash": check.sha256_of(check.DEF)}},
+                    "spef_content_hash": check.sha256_of(check.SPEF),
+                    "sdf": {"content_hash": check.sha256_of(first)},
+                }
+
+            def fake_openroad(args, **kwargs):
+                self.assertEqual(
+                    Path(args[-1]).read_text(), "set sta_preset_clear_arcs_enabled 1\n" + command
+                )
+                first.write_text("enabled arcs")
+                return subprocess.CompletedProcess(args, 0, "", "")
+
+            with mock.patch.object(check, "BUILD", out / "build"), mock.patch.object(
+                check, "run_klt", fake_klt
+            ), mock.patch.object(check.subprocess, "run", fake_openroad):
+                exports = check.export_sdf("klt", "v", out)
+            self.assertEqual(exports, {"klt": "disabled arcs", "arcs": "enabled arcs"})
+
+
+class Checksums(unittest.TestCase):
+    def test_an_evidence_directory_that_holds_the_scratch_directory(self):
+        # `--out` at BUILD_ROOT and above it, and below it.
+        for root, evidence in (("e", "e"), ("e/post-layout", "e"), ("e", "e/evidence")):
+            with self.subTest(root=root, out=evidence), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / evidence
+                out.mkdir(parents=True)
+                with mock.patch.object(check, "BUILD_ROOT", Path(tmp) / root):
+                    check.new_scratch()
+                (out / "summary.json").write_text("x")
+                check.write_checksums(out)
+                lines = (out / "sha256sums.txt").read_text().splitlines()
+                self.assertEqual([line.split()[1] for line in lines], ["summary.json"])
 
 
 if __name__ == "__main__":
