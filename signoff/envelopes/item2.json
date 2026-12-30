@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "kind": "generic",
+  "status": "pass",
+  "t1_item": 2,
+  "summary": "T1 item 2 (Layout): 11/11 attestation checks passed (klt signoff --attest)",
+  "source": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.gds",
+  "attestation": {
+    "producer": "klt signoff --attest",
+    "hash_algorithm": "sha256-raw-bytes",
+    "check_count": 11,
+    "passed_count": 11,
+    "checks": [
+      {
+        "check": "stream_readable",
+        "role": "layout",
+        "passed": true,
+        "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec"
+      },
+      {
+        "check": "top_cell_non_empty",
+        "role": "layout",
+        "passed": true,
+        "top_cells": [
+          "modexp"
+        ]
+      },
+      {
+        "check": "dbu_on_grid",
+        "role": "layout",
+        "passed": true,
+        "dbu": 0.0005
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "flow/pdk.env",
+        "passed": true,
+        "content_hash": "sha256:ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "flow/request-par.json",
+        "passed": true,
+        "content_hash": "sha256:43cb38a172db9d8434600238c72cc8ca655644f8be6b6d49ed6f790a197a7515"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "flow/run_par.py",
+        "passed": true,
+        "content_hash": "sha256:35c548ac2414bf1c3fc8e3c62d673c9cf2283de8a7741b1161c1508b0d825a67"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "flow/run_prelayout.py",
+        "passed": true,
+        "content_hash": "sha256:88d7078a16b3c2851ffe8dfc392ce0fd281a9b3b9620fff2c2737e5fcd4947a3"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "flow/synthesize-modexp.json",
+        "passed": true,
+        "content_hash": "sha256:243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/toolchain.json",
+        "passed": true,
+        "content_hash": "sha256:a8ef495ccc986fc5f26473b3c204f4f40cf36647880e0c3b6fd3d77cf74914db"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "rtl/modexp.v",
+        "passed": true,
+        "content_hash": "sha256:109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "verification/_repo_utils.py",
+        "passed": true,
+        "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76"
+      }
+    ],
+    "description": "The routed GDS of place-and-route record 20261225-121815-f3160b0 and the files `python3 flow/run_par.py` reads to regenerate it. The regeneration hash is from a local run, not from CI: CI has no PDK. OpenROAD and Yosys are not pinned by these files; the record names their versions.",
+    "inventory": {
+      "path": {
+        "path": "signoff/item2-inventory.json",
+        "scope": "repo"
+      },
+      "content_hash": "sha256:f35f8e6e328a80f252f4db6ee91c874f544a72804f4abb323b6a1d69c31fc851",
+      "schema_version": 1
+    }
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "paths": [
+        {
+          "path": {
+            "path": "flow/pdk.env",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "flow/request-par.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:43cb38a172db9d8434600238c72cc8ca655644f8be6b6d49ed6f790a197a7515",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "flow/run_par.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:35c548ac2414bf1c3fc8e3c62d673c9cf2283de8a7741b1161c1508b0d825a67",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "flow/run_prelayout.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:88d7078a16b3c2851ffe8dfc392ce0fd281a9b3b9620fff2c2737e5fcd4947a3",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "flow/synthesize-modexp.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:243201971a11dad322ea9ba3f29c8b60320756f1df3d48287b78033244d65372",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/toolchain.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:a8ef495ccc986fc5f26473b3c204f4f40cf36647880e0c3b6fd3d77cf74914db",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "rtl/modexp.v",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "verification/_repo_utils.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:eb8880ded0cef09505b95230767bb371437dad6635f52e48038c4d10ee231b76",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.gds",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:c975f88a82612a393b654ce0bfcec6552f21d7754cab0301ade2c9efdf969eec",
+          "role": "stream"
+        }
+      ],
+      "content_hash": "sha256:0fc3064fcf4b5618d21fef7b40c3ca094c4f579cfa80d9f07536349f0fecedba"
+    },
+    "regeneration": {
+      "generator": "python3 flow/run_par.py",
+      "regenerated_hash": "sha256:0fc3064fcf4b5618d21fef7b40c3ca094c4f579cfa80d9f07536349f0fecedba"
+    }
+  }
+}

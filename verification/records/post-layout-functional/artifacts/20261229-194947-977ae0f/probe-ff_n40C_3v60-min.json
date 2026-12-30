@@ -1,0 +1,106 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "modexp",
+  "testbench": "postlayout_probe_tb",
+  "status": "pass",
+  "test_count": 1,
+  "passed_count": 1,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_output_delays",
+      "status": "passed",
+      "sim_time_ns": 68754.0,
+      "real_time_s": 3.485
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": "flow/build/post-layout/run/probe-ff_n40C_3v60-min/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:3d2c3246237901940a3ad71f279a25f66e450041344a3b3b1d6f66e7c4bea152"
+    },
+    "test_log": {
+      "path": "flow/build/post-layout/run/probe-ff_n40C_3v60-min/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:f4954b7911c5e13290b7ee8237165ad7b08bdbfd372812293a8973f43d18e669"
+    },
+    "build_log": {
+      "path": "flow/build/post-layout/run/probe-ff_n40C_3v60-min/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:7ec1407895817c42f35e2d9e7fa70dd52e1e23120ccc19b4c3b049da9c2f5577"
+    },
+    "random_seed": 20260807016,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": {
+      "file": {
+        "path": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/modexp.ff_n40C_3v60.min.sdf",
+        "scope": "repo",
+        "sha256": "sha256:99d47224777cb4f476b120e8097d3e62018f303a9844561c00dc76ed2b55fe99"
+      },
+      "corner": "typ",
+      "entries": "all",
+      "annotated": true,
+      "partial": true,
+      "dropped": {
+        "timingcheck": {
+          "count": 129,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        },
+        "zero_delay_bus_port_source_interconnect": {
+          "count": 48,
+          "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
+        },
+        "zero_delay_internal_bus_net_interconnect": {
+          "count": 431,
+          "reason": "Icarus Verilog fails to insert an intermodpath for EVERY INTERCONNECT entry that runs across a bit-select of an internal wire -- both endpoints are ordinary instance pins, and the entry's text is byte-identical to an entry on a scalar net that annotates cleanly, so the decision is made from the netlist the run already compiles (measured live on Icarus 13.0, issue #6075: 0-of-N entries applied at any fanout, unlike a top-level port bit's last-declared-survivor rule). Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same net is left in place and still fails loudly"
+        }
+      },
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v",
+        "scope": "repo",
+        "sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "e652971b818cef93a4267235111fa941b03aeb68bfd421e6d9df49709517439e"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216"
+    },
+    "request_sha256": "c963e1920f37c96c0ba223ba4cba3412a83717e90c286426d59755fc769c3427",
+    "sdf_sha256": "99d47224777cb4f476b120e8097d3e62018f303a9844561c00dc76ed2b55fe99"
+  }
+}

@@ -51,9 +51,12 @@ jobs:
           - test:interface:mutants
           - test:mutation
           - test:netlist-check
+          - test:postlayout-check
           - test:formal-check
           - test:signoff-sta
         include:
+          - check: test:postlayout-check
+            python-only: true
           - check: test:formal-check
             python-only: true
           - check: test:signoff-sta

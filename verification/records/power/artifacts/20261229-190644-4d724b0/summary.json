@@ -1,0 +1,1132 @@
+{
+  "kind": "simulated estimate",
+  "tools": {
+    "openroad": "26Q3-1510-g6cb3f2b704",
+    "iverilog": "Icarus Verilog version 13.0 (stable) (v13_0)",
+    "python": "3.12.3",
+    "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+  },
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "verification/power/modexp_activity_tb.v": "a4469ca41fe77c2494736051711f1f4c4fade2801844ae0ccb105a314552fd1e",
+    "flow/run_power.py": "b4444a35bf2122eff6e902b05f5939b6d9b6813e2b3debce9c4543c29b96aebd",
+    "flow/power_report.py": "6975f59982af38ac91535c68bcf7a5d15cde63a146dca073031bf14b0c8b3ecf",
+    "flow/sta-signoff.json": "7116b2a63373c91aa2ac2dce7adf8be130b070ba84caa57671fa56fcd4ea2195",
+    "flow/pdk.env": "ca1e25f0a14cc3b07ccea2dc2185c5f43cc5f3cb137b8f0a525140ae21f7a5dc"
+  },
+  "pdk_files": {
+    "lib/gf180mcu_fd_sc_mcu9t5v0__tt_025C_3v30.lib": "1157d0aa147dba75a214708197d7a046f970175d723cdec108025f6f06727c12",
+    "lib/gf180mcu_fd_sc_mcu9t5v0__ss_125C_3v00.lib": "d83917f827021eadb159f6011905bf20de632533b2953abba89266a88c2b24af",
+    "lib/gf180mcu_fd_sc_mcu9t5v0__ss_n40C_3v00.lib": "03238cd7c39382b10bd1ff526c37c9ac3c73cc92c01cd2c249cb86978bda9de3",
+    "lib/gf180mcu_fd_sc_mcu9t5v0__ff_125C_3v60.lib": "b64f32b397097f2046e66ce7f9a4aaffc9a80c4c0bfd3c77385727268e81a016",
+    "lib/gf180mcu_fd_sc_mcu9t5v0__ff_n40C_3v60.lib": "0b48b93d6800da325a2613ff6c0b998b230a1bbd28031f6da592e9ff30066602",
+    "verilog/gf180mcu_fd_sc_mcu9t5v0.v": "7dc2d6578c3580b0716c6a883a1b33c6cc7172f29c74ac1b148b0b20f981fe16",
+    "verilog/primitives.v": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c",
+    "lef/gf180mcu_fd_sc_mcu9t5v0.lef": "38afbef95529165e1d8999d5b5613c4aec9869df8c1ce6b5555e74586ba4c826",
+    "techlef/gf180mcu_fd_sc_mcu9t5v0__nom.tlef": "80bf186e7fcc2c4b1bae9b8ee0e67100acf4f643e71a58daadc3f354f0836508"
+  },
+  "captures": {
+    "idle-40ns": {
+      "period_ns": 40,
+      "cycles": 1000,
+      "window_ns": 40000,
+      "exponentiations": 0,
+      "warmup_exponentiations": 0,
+      "seed": null,
+      "vcd_sha256_after_header": "b4d66bedacecb442ed1af2d9717fc62cbea5cf200eb6821a6e1e50b4395fe281"
+    },
+    "random-40ns": {
+      "period_ns": 40,
+      "cycles": 28548,
+      "window_ns": 1141920,
+      "exponentiations": 64,
+      "warmup_exponentiations": 1,
+      "seed": 20261229001,
+      "vcd_sha256_after_header": "ce726ba348376fda0907ac6abdc1fde232758ac6cfcfca0079cf6d7b9fe4ea81"
+    },
+    "max-40ns": {
+      "period_ns": 40,
+      "cycles": 9504,
+      "window_ns": 380160,
+      "exponentiations": 16,
+      "warmup_exponentiations": 1,
+      "seed": 20261229002,
+      "vcd_sha256_after_header": "cc6e0695b39a3ce9c34a99802dff072c7b743546fce4410b764ea7a02cf4ae63"
+    },
+    "idle-80ns": {
+      "period_ns": 80,
+      "cycles": 1000,
+      "window_ns": 80000,
+      "exponentiations": 0,
+      "warmup_exponentiations": 0,
+      "seed": null,
+      "vcd_sha256_after_header": "b99a77622168043a4233fe1fea8399b8294e1011b08a9d7c11fe9a34a6f7ff26"
+    },
+    "random-80ns": {
+      "period_ns": 80,
+      "cycles": 28548,
+      "window_ns": 2283840,
+      "exponentiations": 64,
+      "warmup_exponentiations": 1,
+      "seed": 20261229001,
+      "vcd_sha256_after_header": "b4ff74e40d84fa4f1997af41c3222e2ec4d3c7f6155e90350645e6455d705237"
+    },
+    "max-80ns": {
+      "period_ns": 80,
+      "cycles": 9504,
+      "window_ns": 760320,
+      "exponentiations": 16,
+      "warmup_exponentiations": 1,
+      "seed": 20261229002,
+      "vcd_sha256_after_header": "6937f81e110628e9c219b4a04204a5358e1ff37593935f3e17d9d4d92bab7d20"
+    }
+  },
+  "activity": {
+    "idle-40ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    },
+    "random-40ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    },
+    "max-40ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    },
+    "idle-80ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    },
+    "random-80ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    },
+    "max-80ns": {
+      "share_of_pins_from_vcd": 0.9265813253012049,
+      "annotation": {
+        "vcd": 2656,
+        "unannotated": 0
+      },
+      "pins_by_activity_origin": {
+        "unknown": 2,
+        "clock": 195,
+        "vcd": 2461
+      },
+      "port_bits_checked_against_vcd": 68
+    }
+  },
+  "power_w": {
+    "idle": {
+      "40": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.000975011,
+            "switching": 0.0,
+            "leakage": 2.690908e-08,
+            "total": 0.0009750379
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 3.190328e-08,
+            "total": 3.190328e-08
+          },
+          "clock_tree": {
+            "internal": 0.0003398224,
+            "switching": 0.0003767659,
+            "leakage": 6.222452e-08,
+            "total": 0.0007166506
+          },
+          "total": {
+            "internal": 0.001314833,
+            "switching": 0.0003767659,
+            "leakage": 1.210366e-07,
+            "total": 0.00169172
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0008302824,
+            "switching": 0.0,
+            "leakage": 1.000215e-07,
+            "total": 0.0008303824
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 2.523449e-07,
+            "total": 2.523449e-07
+          },
+          "clock_tree": {
+            "internal": 0.0002707629,
+            "switching": 0.0003145991,
+            "leakage": 1.092456e-06,
+            "total": 0.0005864545
+          },
+          "total": {
+            "internal": 0.001101045,
+            "switching": 0.0003145991,
+            "leakage": 1.444819e-06,
+            "total": 0.001417089
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0007960694,
+            "switching": 0.0,
+            "leakage": 2.163652e-08,
+            "total": 0.0007960911
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 2.573648e-08,
+            "total": 2.573648e-08
+          },
+          "clock_tree": {
+            "internal": 0.0002377891,
+            "switching": 0.0003058663,
+            "leakage": 5.139973e-08,
+            "total": 0.0005437069
+          },
+          "total": {
+            "internal": 0.001033859,
+            "switching": 0.0003058663,
+            "leakage": 9.877304e-08,
+            "total": 0.001339824
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.001223084,
+            "switching": 0.0,
+            "leakage": 8.504652e-07,
+            "total": 0.001223935
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 1.404102e-06,
+            "total": 1.404102e-06
+          },
+          "clock_tree": {
+            "internal": 0.0005130765,
+            "switching": 0.0004513912,
+            "leakage": 1.931983e-06,
+            "total": 0.0009663997
+          },
+          "total": {
+            "internal": 0.001736161,
+            "switching": 0.0004513912,
+            "leakage": 4.186539e-06,
+            "total": 0.002191738
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.001158963,
+            "switching": 0.0,
+            "leakage": 3.09555e-08,
+            "total": 0.001158994
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 3.804083e-08,
+            "total": 3.804083e-08
+          },
+          "clock_tree": {
+            "internal": 0.0004437662,
+            "switching": 0.0004485238,
+            "leakage": 7.403765e-08,
+            "total": 0.000892364
+          },
+          "total": {
+            "internal": 0.001602729,
+            "switching": 0.0004485238,
+            "leakage": 1.430338e-07,
+            "total": 0.002051396
+          }
+        }
+      },
+      "80": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.0004875055,
+            "switching": 0.0,
+            "leakage": 2.690908e-08,
+            "total": 0.0004875324
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 3.190328e-08,
+            "total": 3.190328e-08
+          },
+          "clock_tree": {
+            "internal": 0.0001699112,
+            "switching": 0.000188383,
+            "leakage": 6.222452e-08,
+            "total": 0.0003583564
+          },
+          "total": {
+            "internal": 0.0006574167,
+            "switching": 0.000188383,
+            "leakage": 1.210366e-07,
+            "total": 0.0008459207
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0004151412,
+            "switching": 0.0,
+            "leakage": 1.000215e-07,
+            "total": 0.0004152412
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 2.523449e-07,
+            "total": 2.523449e-07
+          },
+          "clock_tree": {
+            "internal": 0.0001353815,
+            "switching": 0.0001572995,
+            "leakage": 1.092456e-06,
+            "total": 0.0002937735
+          },
+          "total": {
+            "internal": 0.0005505227,
+            "switching": 0.0001572995,
+            "leakage": 1.444819e-06,
+            "total": 0.0007092671
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0003980347,
+            "switching": 0.0,
+            "leakage": 2.163652e-08,
+            "total": 0.0003980563
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 2.573648e-08,
+            "total": 2.573648e-08
+          },
+          "clock_tree": {
+            "internal": 0.0001188946,
+            "switching": 0.0001529332,
+            "leakage": 5.139973e-08,
+            "total": 0.0002718791
+          },
+          "total": {
+            "internal": 0.0005169294,
+            "switching": 0.0001529332,
+            "leakage": 9.877304e-08,
+            "total": 0.0006699613
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.0006115421,
+            "switching": 0.0,
+            "leakage": 8.504652e-07,
+            "total": 0.0006123926
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 1.404102e-06,
+            "total": 1.404102e-06
+          },
+          "clock_tree": {
+            "internal": 0.0002565383,
+            "switching": 0.0002256956,
+            "leakage": 1.931983e-06,
+            "total": 0.0004841659
+          },
+          "total": {
+            "internal": 0.0008680803,
+            "switching": 0.0002256956,
+            "leakage": 4.186539e-06,
+            "total": 0.001097962
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.0005794817,
+            "switching": 0.0,
+            "leakage": 3.09555e-08,
+            "total": 0.0005795126
+          },
+          "logic": {
+            "internal": 0.0,
+            "switching": 0.0,
+            "leakage": 3.804083e-08,
+            "total": 3.804083e-08
+          },
+          "clock_tree": {
+            "internal": 0.0002218831,
+            "switching": 0.0002242619,
+            "leakage": 7.403765e-08,
+            "total": 0.000446219
+          },
+          "total": {
+            "internal": 0.0008013646,
+            "switching": 0.0002242619,
+            "leakage": 1.430338e-07,
+            "total": 0.00102577
+          }
+        }
+      }
+    },
+    "random": {
+      "40": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.001046775,
+            "switching": 5.67168e-05,
+            "leakage": 3.057674e-08,
+            "total": 0.001103522
+          },
+          "logic": {
+            "internal": 0.0002113563,
+            "switching": 0.0001847622,
+            "leakage": 3.220726e-08,
+            "total": 0.0003961507
+          },
+          "clock_tree": {
+            "internal": 0.0003398224,
+            "switching": 0.0003767659,
+            "leakage": 6.222452e-08,
+            "total": 0.0007166506
+          },
+          "total": {
+            "internal": 0.001597953,
+            "switching": 0.0006182448,
+            "leakage": 1.250086e-07,
+            "total": 0.002216323
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0008897424,
+            "switching": 4.754885e-05,
+            "leakage": 1.012933e-07,
+            "total": 0.0009373925
+          },
+          "logic": {
+            "internal": 0.00017021,
+            "switching": 0.0001550616,
+            "leakage": 2.526301e-07,
+            "total": 0.0003255242
+          },
+          "clock_tree": {
+            "internal": 0.0002707629,
+            "switching": 0.0003145991,
+            "leakage": 1.092456e-06,
+            "total": 0.0005864545
+          },
+          "total": {
+            "internal": 0.001330715,
+            "switching": 0.0005172095,
+            "leakage": 1.446379e-06,
+            "total": 0.001849371
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0008511947,
+            "switching": 4.6244e-05,
+            "leakage": 2.32183e-08,
+            "total": 0.0008974619
+          },
+          "logic": {
+            "internal": 0.0001474138,
+            "switching": 0.0001507195,
+            "leakage": 2.597771e-08,
+            "total": 0.0002981593
+          },
+          "clock_tree": {
+            "internal": 0.0002377891,
+            "switching": 0.0003058663,
+            "leakage": 5.139973e-08,
+            "total": 0.0005437069
+          },
+          "total": {
+            "internal": 0.001236398,
+            "switching": 0.0005028299,
+            "leakage": 1.005958e-07,
+            "total": 0.001739328
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.001322023,
+            "switching": 6.777018e-05,
+            "leakage": 9.05615e-07,
+            "total": 0.001390699
+          },
+          "logic": {
+            "internal": 0.0003191963,
+            "switching": 0.000220725,
+            "leakage": 1.424606e-06,
+            "total": 0.0005413459
+          },
+          "clock_tree": {
+            "internal": 0.0005130765,
+            "switching": 0.0004513912,
+            "leakage": 1.931983e-06,
+            "total": 0.0009663997
+          },
+          "total": {
+            "internal": 0.002154295,
+            "switching": 0.0007398865,
+            "leakage": 4.262204e-06,
+            "total": 0.002898444
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.001247534,
+            "switching": 6.741807e-05,
+            "leakage": 3.465459e-08,
+            "total": 0.001314987
+          },
+          "logic": {
+            "internal": 0.0002720919,
+            "switching": 0.0002197081,
+            "leakage": 3.84161e-08,
+            "total": 0.0004918384
+          },
+          "clock_tree": {
+            "internal": 0.0004437662,
+            "switching": 0.0004485238,
+            "leakage": 7.403765e-08,
+            "total": 0.000892364
+          },
+          "total": {
+            "internal": 0.001963392,
+            "switching": 0.00073565,
+            "leakage": 1.471081e-07,
+            "total": 0.002699189
+          }
+        }
+      },
+      "80": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.0005233873,
+            "switching": 2.83584e-05,
+            "leakage": 3.057674e-08,
+            "total": 0.0005517763
+          },
+          "logic": {
+            "internal": 0.0001056782,
+            "switching": 9.238109e-05,
+            "leakage": 3.220726e-08,
+            "total": 0.0001980915
+          },
+          "clock_tree": {
+            "internal": 0.0001699112,
+            "switching": 0.000188383,
+            "leakage": 6.222452e-08,
+            "total": 0.0003583564
+          },
+          "total": {
+            "internal": 0.0007989767,
+            "switching": 0.0003091224,
+            "leakage": 1.250086e-07,
+            "total": 0.001108224
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0004448712,
+            "switching": 2.377442e-05,
+            "leakage": 1.012933e-07,
+            "total": 0.0004687469
+          },
+          "logic": {
+            "internal": 8.510501e-05,
+            "switching": 7.753081e-05,
+            "leakage": 2.526301e-07,
+            "total": 0.0001628884
+          },
+          "clock_tree": {
+            "internal": 0.0001353815,
+            "switching": 0.0001572995,
+            "leakage": 1.092456e-06,
+            "total": 0.0002937735
+          },
+          "total": {
+            "internal": 0.0006653577,
+            "switching": 0.0002586047,
+            "leakage": 1.446379e-06,
+            "total": 0.0009254089
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0004255973,
+            "switching": 2.3122e-05,
+            "leakage": 2.32183e-08,
+            "total": 0.0004487426
+          },
+          "logic": {
+            "internal": 7.370691e-05,
+            "switching": 7.535973e-05,
+            "leakage": 2.597771e-08,
+            "total": 0.0001490926
+          },
+          "clock_tree": {
+            "internal": 0.0001188946,
+            "switching": 0.0001529332,
+            "leakage": 5.139973e-08,
+            "total": 0.0002718791
+          },
+          "total": {
+            "internal": 0.0006181988,
+            "switching": 0.000251415,
+            "leakage": 1.005958e-07,
+            "total": 0.0008697144
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.0006610116,
+            "switching": 3.388509e-05,
+            "leakage": 9.05615e-07,
+            "total": 0.0006958023
+          },
+          "logic": {
+            "internal": 0.0001595981,
+            "switching": 0.0001103625,
+            "leakage": 1.424606e-06,
+            "total": 0.0002713852
+          },
+          "clock_tree": {
+            "internal": 0.0002565383,
+            "switching": 0.0002256956,
+            "leakage": 1.931983e-06,
+            "total": 0.0004841659
+          },
+          "total": {
+            "internal": 0.001077148,
+            "switching": 0.0003699432,
+            "leakage": 4.262204e-06,
+            "total": 0.001451353
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.000623767,
+            "switching": 3.370904e-05,
+            "leakage": 3.465459e-08,
+            "total": 0.0006575107
+          },
+          "logic": {
+            "internal": 0.000136046,
+            "switching": 0.000109854,
+            "leakage": 3.84161e-08,
+            "total": 0.0002459384
+          },
+          "clock_tree": {
+            "internal": 0.0002218831,
+            "switching": 0.0002242619,
+            "leakage": 7.403765e-08,
+            "total": 0.000446219
+          },
+          "total": {
+            "internal": 0.0009816958,
+            "switching": 0.000367825,
+            "leakage": 1.471081e-07,
+            "total": 0.001349668
+          }
+        }
+      }
+    },
+    "max": {
+      "40": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.001052736,
+            "switching": 6.241556e-05,
+            "leakage": 3.128226e-08,
+            "total": 0.001115183
+          },
+          "logic": {
+            "internal": 0.0002389169,
+            "switching": 0.0002094309,
+            "leakage": 3.22955e-08,
+            "total": 0.0004483801
+          },
+          "clock_tree": {
+            "internal": 0.0003398224,
+            "switching": 0.0003767659,
+            "leakage": 6.222452e-08,
+            "total": 0.0007166506
+          },
+          "total": {
+            "internal": 0.001631475,
+            "switching": 0.0006486123,
+            "leakage": 1.258023e-07,
+            "total": 0.002280213
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0008946833,
+            "switching": 5.232878e-05,
+            "leakage": 1.015435e-07,
+            "total": 0.0009471137
+          },
+          "logic": {
+            "internal": 0.0001925886,
+            "switching": 0.0001757768,
+            "leakage": 2.527655e-07,
+            "total": 0.0003686182
+          },
+          "clock_tree": {
+            "internal": 0.0002707629,
+            "switching": 0.0003145991,
+            "leakage": 1.092456e-06,
+            "total": 0.0005864545
+          },
+          "total": {
+            "internal": 0.001358034,
+            "switching": 0.0005427046,
+            "leakage": 1.446765e-06,
+            "total": 0.001902185
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0008558259,
+            "switching": 5.08919e-05,
+            "leakage": 2.352773e-08,
+            "total": 0.0009067413
+          },
+          "logic": {
+            "internal": 0.0001669249,
+            "switching": 0.0001708587,
+            "leakage": 2.604246e-08,
+            "total": 0.0003378097
+          },
+          "clock_tree": {
+            "internal": 0.0002377891,
+            "switching": 0.0003058663,
+            "leakage": 5.139973e-08,
+            "total": 0.0005437069
+          },
+          "total": {
+            "internal": 0.00126054,
+            "switching": 0.0005276171,
+            "leakage": 1.0097e-07,
+            "total": 0.001788258
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.00133028,
+            "switching": 7.45744e-05,
+            "leakage": 9.159666e-07,
+            "total": 0.001405771
+          },
+          "logic": {
+            "internal": 0.0003602141,
+            "switching": 0.0002501764,
+            "leakage": 1.441015e-06,
+            "total": 0.0006118315
+          },
+          "clock_tree": {
+            "internal": 0.0005130765,
+            "switching": 0.0004513912,
+            "leakage": 1.931983e-06,
+            "total": 0.0009663997
+          },
+          "total": {
+            "internal": 0.002203571,
+            "switching": 0.000776142,
+            "leakage": 4.288961e-06,
+            "total": 0.002984002
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.001254922,
+            "switching": 7.418658e-05,
+            "leakage": 3.536471e-08,
+            "total": 0.001329144
+          },
+          "logic": {
+            "internal": 0.0003071915,
+            "switching": 0.0002490282,
+            "leakage": 3.852379e-08,
+            "total": 0.0005562583
+          },
+          "clock_tree": {
+            "internal": 0.0004437662,
+            "switching": 0.0004485238,
+            "leakage": 7.403765e-08,
+            "total": 0.000892364
+          },
+          "total": {
+            "internal": 0.00200588,
+            "switching": 0.0007717387,
+            "leakage": 1.479259e-07,
+            "total": 0.002777766
+          }
+        }
+      },
+      "80": {
+        "tt_025C_3v30": {
+          "registers": {
+            "internal": 0.0005263679,
+            "switching": 3.120778e-05,
+            "leakage": 3.128226e-08,
+            "total": 0.000557607
+          },
+          "logic": {
+            "internal": 0.0001194584,
+            "switching": 0.0001047155,
+            "leakage": 3.22955e-08,
+            "total": 0.0002242062
+          },
+          "clock_tree": {
+            "internal": 0.0001699112,
+            "switching": 0.000188383,
+            "leakage": 6.222452e-08,
+            "total": 0.0003583564
+          },
+          "total": {
+            "internal": 0.0008157375,
+            "switching": 0.0003243062,
+            "leakage": 1.258023e-07,
+            "total": 0.00114017
+          }
+        },
+        "ss_125C_3v00": {
+          "registers": {
+            "internal": 0.0004473416,
+            "switching": 2.616439e-05,
+            "leakage": 1.015435e-07,
+            "total": 0.0004736076
+          },
+          "logic": {
+            "internal": 9.629432e-05,
+            "switching": 8.788842e-05,
+            "leakage": 2.527655e-07,
+            "total": 0.0001844355
+          },
+          "clock_tree": {
+            "internal": 0.0001353815,
+            "switching": 0.0001572995,
+            "leakage": 1.092456e-06,
+            "total": 0.0002937735
+          },
+          "total": {
+            "internal": 0.000679017,
+            "switching": 0.0002713523,
+            "leakage": 1.446765e-06,
+            "total": 0.0009518161
+          }
+        },
+        "ss_n40C_3v00": {
+          "registers": {
+            "internal": 0.0004279129,
+            "switching": 2.544595e-05,
+            "leakage": 2.352773e-08,
+            "total": 0.0004533824
+          },
+          "logic": {
+            "internal": 8.346247e-05,
+            "switching": 8.542934e-05,
+            "leakage": 2.604246e-08,
+            "total": 0.0001689179
+          },
+          "clock_tree": {
+            "internal": 0.0001188946,
+            "switching": 0.0001529332,
+            "leakage": 5.139973e-08,
+            "total": 0.0002718791
+          },
+          "total": {
+            "internal": 0.0006302699,
+            "switching": 0.0002638085,
+            "leakage": 1.0097e-07,
+            "total": 0.0008941794
+          }
+        },
+        "ff_125C_3v60": {
+          "registers": {
+            "internal": 0.0006651402,
+            "switching": 3.72872e-05,
+            "leakage": 9.159666e-07,
+            "total": 0.0007033434
+          },
+          "logic": {
+            "internal": 0.0001801071,
+            "switching": 0.0001250882,
+            "leakage": 1.441015e-06,
+            "total": 0.0003066363
+          },
+          "clock_tree": {
+            "internal": 0.0002565383,
+            "switching": 0.0002256956,
+            "leakage": 1.931983e-06,
+            "total": 0.0004841659
+          },
+          "total": {
+            "internal": 0.001101786,
+            "switching": 0.000388071,
+            "leakage": 4.288961e-06,
+            "total": 0.001494145
+          }
+        },
+        "ff_n40C_3v60": {
+          "registers": {
+            "internal": 0.000627461,
+            "switching": 3.709329e-05,
+            "leakage": 3.536471e-08,
+            "total": 0.0006645897
+          },
+          "logic": {
+            "internal": 0.0001535957,
+            "switching": 0.0001245141,
+            "leakage": 3.852379e-08,
+            "total": 0.0002781484
+          },
+          "clock_tree": {
+            "internal": 0.0002218831,
+            "switching": 0.0002242619,
+            "leakage": 7.403765e-08,
+            "total": 0.000446219
+          },
+          "total": {
+            "internal": 0.00100294,
+            "switching": 0.0003858694,
+            "leakage": 1.479259e-07,
+            "total": 0.001388957
+          }
+        }
+      }
+    }
+  },
+  "energy_random_40ns": {
+    "tt_025C_3v30": {
+      "power_w": 0.002216323,
+      "mean_cycles": 446.0625,
+      "period_ns": 40,
+      "energy_j": 3.95447431275e-08
+    },
+    "ss_125C_3v00": {
+      "power_w": 0.001849371,
+      "mean_cycles": 446.0625,
+      "period_ns": 40,
+      "energy_j": 3.29974020675e-08
+    },
+    "ss_n40C_3v00": {
+      "power_w": 0.001739328,
+      "mean_cycles": 446.0625,
+      "period_ns": 40,
+      "energy_j": 3.103395984e-08
+    },
+    "ff_125C_3v60": {
+      "power_w": 0.002898444,
+      "mean_cycles": 446.0625,
+      "period_ns": 40,
+      "energy_j": 5.1715487070000004e-08
+    },
+    "ff_n40C_3v60": {
+      "power_w": 0.002699189,
+      "mean_cycles": 446.0625,
+      "period_ns": 40,
+      "energy_j": 4.81602797325e-08
+    }
+  },
+  "ratios": {
+    "tt_025C_3v30": {
+      "idle_over_random_total": 0.7633002951284628,
+      "idle_over_random_logic_dynamic": 0.0,
+      "dynamic_80_over_40": {
+        "idle": 0.5000001477891715,
+        "random": 0.5000000902446524,
+        "max": 0.500000021928985
+      },
+      "leakage_80_over_40": {
+        "idle": 1.0,
+        "random": 1.0,
+        "max": 1.0
+      }
+    },
+    "ss_125C_3v00": {
+      "idle_over_random_total": 0.766254580611462,
+      "idle_over_random_logic_dynamic": 0.0,
+      "dynamic_80_over_40": {
+        "idle": 0.5000001059588353,
+        "random": 0.5000000811721474,
+        "max": 0.5
+      },
+      "leakage_80_over_40": {
+        "idle": 1.0,
+        "random": 1.0,
+        "max": 1.0
+      }
+    },
+    "ss_n40C_3v00": {
+      "idle_over_random_total": 0.7703112926371565,
+      "idle_over_random_logic_dynamic": 0.0,
+      "dynamic_80_over_40": {
+        "idle": 0.49999996267891633,
+        "random": 0.4999999137548334,
+        "max": 0.499999916114753
+      },
+      "leakage_80_over_40": {
+        "idle": 1.0,
+        "random": 1.0,
+        "max": 1.0
+      }
+    },
+    "ff_125C_3v60": {
+      "idle_over_random_total": 0.7561774524537993,
+      "idle_over_random_logic_dynamic": 0.0,
+      "dynamic_80_over_40": {
+        "idle": 0.4999999085736103,
+        "random": 0.5000001554843744,
+        "max": 0.5000001678013957
+      },
+      "leakage_80_over_40": {
+        "idle": 1.0,
+        "random": 1.0,
+        "max": 1.0
+      }
+    },
+    "ff_n40C_3v60": {
+      "idle_over_random_total": 0.7600045791532198,
+      "idle_over_random_logic_dynamic": 0.0,
+      "dynamic_80_over_40": {
+        "idle": 0.5000000487506951,
+        "random": 0.499999925899634,
+        "max": 0.5000000180010309
+      },
+      "leakage_80_over_40": {
+        "idle": 1.0,
+        "random": 1.0,
+        "max": 1.0
+      }
+    }
+  },
+  "control_sdc_period_only": {
+    "logic_dynamic_ratio": 1.0,
+    "power_w": {
+      "registers": {
+        "internal": 0.0005614297,
+        "switching": 5.67168e-05,
+        "leakage": 3.057674e-08,
+        "total": 0.0006181771
+      },
+      "logic": {
+        "internal": 0.0002113563,
+        "switching": 0.0001847622,
+        "leakage": 3.220726e-08,
+        "total": 0.0003961507
+      },
+      "clock_tree": {
+        "internal": 0.0001699112,
+        "switching": 0.000188383,
+        "leakage": 6.222452e-08,
+        "total": 0.0003583564
+      },
+      "total": {
+        "internal": 0.0009426973,
+        "switching": 0.0004298618,
+        "leakage": 1.250086e-07,
+        "total": 0.001372684
+      }
+    }
+  },
+  "control_wrong_scope": {
+    "vcd": 0,
+    "unannotated": 2656
+  },
+  "control_unpadded_vcd": {
+    "first_disagreement": "control-unpadded-vcd result[1] (vcd): OpenSTA 572720.0/s, counted 586731.1195180047/s",
+    "power_w": {
+      "registers": {
+        "internal": 0.001046775,
+        "switching": 5.67168e-05,
+        "leakage": 3.057674e-08,
+        "total": 0.001103522
+      },
+      "logic": {
+        "internal": 0.0002113563,
+        "switching": 0.0001847622,
+        "leakage": 3.220726e-08,
+        "total": 0.0003961507
+      },
+      "clock_tree": {
+        "internal": 0.0003398224,
+        "switching": 0.0003767659,
+        "leakage": 6.222452e-08,
+        "total": 0.0007166506
+      },
+      "total": {
+        "internal": 0.001597953,
+        "switching": 0.0006182448,
+        "leakage": 1.250086e-07,
+        "total": 0.002216323
+      }
+    }
+  }
+}

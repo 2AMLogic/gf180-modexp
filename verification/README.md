@@ -89,6 +89,34 @@ the host has a second `gf180mcuD` install. `gate-level/test_netlist_check.py` ch
 that, and with klt installed also hands the block to klt's own validator
 (`npm run test:netlist-check`, part of `check:ci`). It needs no PDK.
 
+## Post-layout bounded-delay experiment
+
+```bash
+./scripts/setup-env.sh
+python3 verification/gate-level/postlayout_check.py --out DIR   # about 30 to 40 minutes
+```
+
+`DIR` is a new directory inside the repository. The script exports SDF for
+`ss_125C_3v00` and `ff_n40C_3v60` from the committed DEF and SPEF, and runs the
+500 vectors and the ten interface checks on the routed netlist at 40 ns through
+`klt functional-verification`. It also times every arc of every cell instance in
+simulation against the SDF, and runs two controls. It needs the PDK and
+OpenROAD, so CI does not run it.
+
+Two adaptations are made for Icarus, both in `gate-level/postlayout_sdf.py`: the
+entries of each cell arc are merged to one (a `max` and a `min` file, so the
+delays are not kept per input state or edge), and edge-sensitive `ifnone` paths of
+the cell models become plain paths. The result and its limits are in
+[record `post-layout-functional`](records/post-layout-functional/).
+
+Because of that merge the runs do not show the transitions of the extracted
+export, and signoff item 7 is unmet: the manifest does not cite them.
+`npm run test:postlayout-check` tests the runner's clock period and scratch
+handling without the PDK or a simulator.
+
+Icarus enforces no timing check. Setup, hold, recovery and removal are the
+evidence of the [signoff STA](#records), not of this run.
+
 ## Signoff-timing extraction
 
 `test_signoff_sta.py` tests `flow/signoff_sta.py`, which reads a `klt sta` response
@@ -204,6 +232,9 @@ it and says why.
 | `place-and-route` | The routed layout, its DRC report and control, and area from `flow/run_par.py` |
 | `lvs-supply` | Power-aware LVS and the supply check of a routed layout, with their controls, from `layout/run_checks.py` |
 | `signoff-sta` | Timing of the routed layout at five views, and its controls, from `flow/run_signoff_sta.py` |
+| `post-layout-functional` | The functional suite on the routed netlist with extracted delays, and its controls, from `gate-level/postlayout_check.py` |
+| `power` | Simulated power estimates of the routed layout at five views, and their controls, from `flow/run_power.py` |
+| [`stretch-20ns`](records/stretch-20ns/records/20261229-200223-beb58eb.md) | Five 20 ns routes of the speed netlist, with extracted timing and controls at all five views |
 
 The CI checks on this page have no records. They are gates that run again on every
 pull request.

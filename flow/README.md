@@ -72,7 +72,8 @@ python3 flow/run_signoff_sta.py    # about a minute
 `sta-signoff.json` is the constraint set of `spec/target-spec.md` §5.2 at 40 ns on
 the committed DEF and SPEF of
 [place-and-route record `20261225-121815-f3160b0`](../verification/records/place-and-route/records/20261225-121815-f3160b0.md).
-After a new layout, point its `def` and `spef` at the new artifacts. The script
+To time another layout, copy the request, set `def` and `spef` relative to the
+copy, and pass it with `--request`. The script
 adds `report_instances` (every flip-flop of the as-built netlist) to a staged
 copy, and `signoff_sta.py` turns the response into the §5 table. Recorded results
 are in
@@ -85,6 +86,57 @@ are in
 - **Three more requests run as controls**: 5 ns has to miss setup, a run without
   the SPEF has to be rejected, and the clock-only run has to agree on hold.
 - The script exits non-zero if a view misses, after writing the evidence.
+
+## Power from simulated activity
+
+```bash
+python3 flow/run_power.py                # one process at a time; many minutes
+python3 flow/run_power.py --parasitics-only   # SPEF coverage check alone
+python3 verification/test_power_report.py   # self-test, no PDK or tools
+```
+
+`run_power.py` simulates the as-built netlist of the routed layout with the PDK's
+cell models (zero delay) in three cases, idle, random exponentiations and
+`exp_in = 16'hFFFF`, and runs OpenROAD `report_power` on each VCD with the
+committed DEF and SPEF, at the five views of `sta-signoff.json`, at 40 ns and
+80 ns. It needs Icarus Verilog, OpenROAD 26Q3-1510 and the pinned PDK, not klt:
+`klt sta` takes no VCD ([klayout-tools#12032](https://github.com/2AMLogic/klayout-tools/issues/12032)).
+The full run writes to `flow/build/power/` and `--parasitics-only` to
+`flow/build/power-parasitics/`, so neither removes the other's evidence.
+The results are **simulated estimates**, recorded in
+[`verification/records/power/`](../verification/records/power/). The spec has no
+power target.
+
+## 20 ns stretch experiment
+
+Run from the repository root with the same pinned environment and OpenROAD on
+`PATH`. Generate the native klt requests once, then select a pair by name.
+For example, these commands run attempt A. The
+[comparison record](../verification/records/stretch-20ns/records/20261229-200223-beb58eb.md) gives the settings and measurements for A through E.
+
+```bash
+./scripts/setup-env.sh
+python3 flow/stretch_requests.py
+speed=verification/records/synthesis-baseline/artifacts/20261223-082806-7495a2d
+run=a
+python3 flow/run_par.py --request "flow/build/stretch-requests/par/$run.json" \
+    --synth-report "$speed/synthesize-modexp-speed.json"
+python3 flow/run_signoff_sta.py --request "flow/build/stretch-requests/sta/$run.json"
+```
+
+Repeat the last two commands with `run=b`, `run=c`, `run=d` and `run=e`. Each P&R request
+reads the same committed speed netlist. The synthesis report binds that
+netlist by SHA-256 for the bit-exact check. Each STA request points at the DEF
+and SPEF from its own route. The runner reads the adjacent as-built Verilog
+to select the register instances. The five views, port constraints, propagated
+clock, and all three signoff controls come from the 40 ns flow. A measured
+timing miss produces a nonzero exit after the controls and summary are written.
+
+For a selected request `<name>.json`, the runners keep scratch and evidence in
+`flow/build/par-runs/<name>/` and `flow/build/sta-runs/<name>/`. Give distinct
+runs distinct filenames. The P&R request's `outputs.dir` points to the `run/`
+directory of its scratch tree, relative to the request file. With no arguments
+the runners use the 40 ns requests and their original directories.
 
 ## Structural power delivery (T1 item 11)
 

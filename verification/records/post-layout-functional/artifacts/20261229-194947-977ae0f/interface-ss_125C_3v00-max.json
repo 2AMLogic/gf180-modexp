@@ -1,0 +1,160 @@
+{
+  "schema_version": 4,
+  "engine": "icarus",
+  "hdl_toplevel": "modexp",
+  "testbench": "postlayout_interface_tb",
+  "status": "pass",
+  "test_count": 10,
+  "passed_count": 10,
+  "failed_count": 0,
+  "skipped_count": 0,
+  "tests": [
+    {
+      "name": "test_reset_leaves_outputs_cleared_and_the_core_ready",
+      "status": "passed",
+      "sim_time_ns": 27860.0,
+      "real_time_s": 1.198
+    },
+    {
+      "name": "test_done_is_a_single_cycle_pulse",
+      "status": "passed",
+      "sim_time_ns": 484980.0,
+      "real_time_s": 36.588
+    },
+    {
+      "name": "test_start_while_busy_is_dropped",
+      "status": "passed",
+      "sim_time_ns": 9453500.0,
+      "real_time_s": 399.764
+    },
+    {
+      "name": "test_reset_mid_computation_clears_outputs_and_recovers",
+      "status": "passed",
+      "sim_time_ns": 147100.0,
+      "real_time_s": 6.132
+    },
+    {
+      "name": "test_latency_matches_the_dr0001_formula",
+      "status": "passed",
+      "sim_time_ns": 842140.0,
+      "real_time_s": 29.173
+    },
+    {
+      "name": "test_result_is_valid_and_below_the_modulus_on_the_done_cycle",
+      "status": "passed",
+      "sim_time_ns": 1616660.0,
+      "real_time_s": 48.516
+    },
+    {
+      "name": "test_result_holds_while_idle_after_done",
+      "status": "passed",
+      "sim_time_ns": 1366420.0,
+      "real_time_s": 34.855
+    },
+    {
+      "name": "test_result_while_busy_is_reported",
+      "status": "passed",
+      "sim_time_ns": 54300.0,
+      "real_time_s": 1.413
+    },
+    {
+      "name": "test_operands_are_captured_on_the_start_cycle",
+      "status": "passed",
+      "sim_time_ns": 895180.0,
+      "real_time_s": 36.295
+    },
+    {
+      "name": "test_start_held_through_done_restarts_from_the_ports",
+      "status": "passed",
+      "sim_time_ns": 55540.0,
+      "real_time_s": 1.387
+    }
+  ],
+  "coverage": null,
+  "trace": null,
+  "environment": {
+    "engine": "icarus",
+    "engine_version": "13.0",
+    "tools": [],
+    "cocotb_version": "2.1.0",
+    "results_xml": {
+      "path": "flow/build/post-layout/run/interface-ss_125C_3v00-max/results_icarus.xml",
+      "scope": "repo",
+      "sha256": "sha256:eb6dca1fa28b0ab74ed6a0d77f94a0e4ee1cedffc04debbf3f592c83be677eac"
+    },
+    "test_log": {
+      "path": "flow/build/post-layout/run/interface-ss_125C_3v00-max/test_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:ede0f06c05eeb7cd13d4b229530ae3ce0fb46575a12f4151b7bd38e08da6c3bf"
+    },
+    "build_log": {
+      "path": "flow/build/post-layout/run/interface-ss_125C_3v00-max/build_icarus.log",
+      "scope": "repo",
+      "sha256": "sha256:7ec1407895817c42f35e2d9e7fa70dd52e1e23120ccc19b4c3b049da9c2f5577"
+    },
+    "random_seed": 20260807016,
+    "source_defines": [],
+    "env": {},
+    "parameters": {},
+    "plusargs": [],
+    "initial_state": null,
+    "sdf": {
+      "file": {
+        "path": "verification/records/post-layout-functional/artifacts/20261229-194947-977ae0f/modexp.ss_125C_3v00.max.sdf",
+        "scope": "repo",
+        "sha256": "sha256:0f4207d7d2311b808d169d1ccab006bfbc0260592b74e1c7b1644f4a0321df63"
+      },
+      "corner": "typ",
+      "entries": "all",
+      "annotated": true,
+      "partial": true,
+      "dropped": {
+        "timingcheck": {
+          "count": 129,
+          "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
+        },
+        "zero_delay_bus_port_source_interconnect": {
+          "count": 48,
+          "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
+        },
+        "zero_delay_internal_bus_net_interconnect": {
+          "count": 431,
+          "reason": "Icarus Verilog fails to insert an intermodpath for EVERY INTERCONNECT entry that runs across a bit-select of an internal wire -- both endpoints are ordinary instance pins, and the entry's text is byte-identical to an entry on a scalar net that annotates cleanly, so the decision is made from the netlist the run already compiles (measured live on Icarus 13.0, issue #6075: 0-of-N entries applied at any fanout, unlike a top-level port bit's last-declared-survivor rule). Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same net is left in place and still fails loudly"
+        }
+      },
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v",
+        "scope": "repo",
+        "sha256": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "fc47cb4d4e50feb06847eba4bb1d67bec09a648fe2ab7aeab30248cb75d3609c"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "e652971b818cef93a4267235111fa941b03aeb68bfd421e6d9df49709517439e"
+      }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:2dffbe9228db401f9ad4681fe192942e955cb2154b3cd248d61720f5b48ea216"
+    },
+    "request_sha256": "30d9b13dd82b58661d075effccfac0557d0156d7ea257d055dba1c1ff015ea51",
+    "sdf_sha256": "0f4207d7d2311b808d169d1ccab006bfbc0260592b74e1c7b1644f4a0321df63"
+  }
+}

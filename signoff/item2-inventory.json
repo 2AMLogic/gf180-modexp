@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "t1-attestation-inventory",
+  "t1_item": 2,
+  "description": "The routed GDS of place-and-route record 20261225-121815-f3160b0 and the files `python3 flow/run_par.py` reads to regenerate it. The regeneration hash is from a local run, not from CI: CI has no PDK. OpenROAD and Yosys are not pinned by these files; the record names their versions.",
+  "inputs": [
+    "flow/pdk.env",
+    "flow/request-par.json",
+    "flow/run_par.py",
+    "flow/run_prelayout.py",
+    "flow/synthesize-modexp.json",
+    "layout/toolchain.json",
+    "rtl/modexp.v",
+    "verification/_repo_utils.py"
+  ]
+}

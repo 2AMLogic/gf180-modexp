@@ -1,0 +1,11 @@
+{
+  "clock_to_output_ns": {
+    "min": 3.999,
+    "max": 4.633,
+    "changes": 694
+  },
+  "reset_to_result_ns": {
+    "first": 0.863,
+    "last": 1.115
+  }
+}
