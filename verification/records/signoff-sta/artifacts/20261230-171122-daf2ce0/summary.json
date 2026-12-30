@@ -1,0 +1,46 @@
+{
+  "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+  "openroad": "26Q4-4849-gaa87c1b836",
+  "pdk": "gf180mcuD, open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "inputs": {
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.def": "0f47cc41ae6a34fabd2a05e1866c6e2ecc192dda39feacbd4cb7c6dd56956d27",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp_route.spef": "7aabaf8dfb8dd00a65e86c5d7a563f1eb7a530c12e740832f95d3c9f33029d5f",
+    "verification/records/place-and-route/artifacts/20261225-121815-f3160b0/modexp.v": "aff14bba590b7062e7bd73128bad3ec03cfc932a50f6863890a74e080e41b812",
+    "flow/sta-signoff.json": "05f10271e499f238b2e7c32e2c920533594abdaba0d6ce05a12d8f478e66f2fd"
+  },
+  "registers": 130,
+  "problems": [],
+  "misses": [],
+  "reset_release": {
+    "removal_view": "ss_125C_3v00",
+    "max_removal_ns": 3.72669,
+    "recovery_view": "ff_n40C_3v60",
+    "max_recovery_ns": -0.46397,
+    "sum_ns": 3.26272,
+    "window_ns": 36.73728
+  },
+  "control_period": {
+    "period_ns": 5.0,
+    "setup_violation_count": {
+      "tt_025C_3v30": 76,
+      "ss_125C_3v00": 134,
+      "ss_n40C_3v00": 97,
+      "ff_125C_3v60": 44,
+      "ff_n40C_3v60": 37
+    }
+  },
+  "control_no_spef": [
+    "tt_025C_3v30: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ss_125C_3v00: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ss_n40C_3v00: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ff_125C_3v60: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)",
+    "ff_n40C_3v60: SPEF not shown to annotate the design (annotation_complete None, delay_changed None)"
+  ],
+  "clock_only_hold_slack_ns": {
+    "tt_025C_3v30": 0.58009,
+    "ss_125C_3v00": 1.40869,
+    "ss_n40C_3v00": 0.89999,
+    "ff_125C_3v60": 0.42422,
+    "ff_n40C_3v60": 0.22786
+  }
+}

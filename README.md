@@ -48,8 +48,8 @@ shows that seeded faults are caught
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
 - **Clock target.** The 25 MHz row remains `proposed` under issue #1. The
-  specification cites the pre-layout baseline. The Status section above also
-  links the later timing measurements on the routed layout.
+  routed layout met setup and register-to-register hold at all five views
+  with the margins of §5.2. [Timing record](verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
 - **No side-channel protection.** Latency and switching activity may depend on
   the operands. The core must not be used with secret exponents without a
   separate review.
@@ -77,14 +77,14 @@ using gf180mcu, not just this repo.
 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — |
 | Supply | 3.3 V, 3.0 V to 3.6 V | — |
 | Junction temperature | −40 °C to 125 °C | — |
-| Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz |
+| Clock | 25 MHz with setup and hold met at every required corner | 50 MHz |
 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — |
-| Area | no target until the first routed layout is measured | — |
+| Area | measured, with no area bound | — |
 
 The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
 `Status: Partially Ratified` and agrees with it row for row. Rows 1 to 7, 9
 and 10 are ratified in their Target column; no Stretch cell is ratified or
-required. The clock row is `proposed` and requires post-route signoff. The
+required. The clock row is `proposed` and §5.1 records its measurement. The
 spec gives each row's measurement: the tool, the input, the corner set and
 the pass condition. The supply, corner matrix and clock decisions, and the
 source block's decision records this port adopts, are in

@@ -5,9 +5,9 @@
   ratified on merge of the pull request that carries this status line,
   after the EE review, the market review and the operator's ratification
   are recorded against its head (`CLAUDE.md`). Decision 3, the clock
-  target, is `proposed`. The routed run used the earlier constraints.
-  Decision 3 records what still needs measuring.
-- **Date**: 2026-12-23. Updated 2026-12-24 and 2026-12-26
+  target, is `proposed`. Decision 3 records the 40 ns run with the
+  margins of Decision 4.
+- **Date**: 2026-12-23. Updated 2026-12-24, 2026-12-26 and 2026-12-30
 - **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
   so it needs the EE review and the market review, and then the operator's
   ratification (`CLAUDE.md`).
@@ -23,6 +23,11 @@ say what changed.
 **Update, 2026-12-26.** The 2026-12-25 records cover the first routed
 layout, its physical checks and timing. The Context and Decision 3 below
 distinguish those results from the requirements of Decision 4.
+
+**Update, 2026-12-30.** The [repeat on the same routed layout](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+uses Decision 4's uncertainty and derates. It supplies the port timing
+and reset release limits for the interface row. The clock target retains
+its proposed status.
 
 ## Context
 
@@ -168,8 +173,8 @@ Reasons:
 
 1. No GF180 timing number exists, so no number can be ratified as measured.
 2. Issue #3 needs a period to time against, and its scope names 40 ns.
-3. The function and interface rows do not depend on the clock. They need
-   not wait for it.
+3. The RTL checks use cycles. The physical reset release check (R4)
+   uses the period of the routed run, independently of clock ratification.
 
 Rejected:
 
@@ -196,8 +201,13 @@ The run reported all six port timings per view and made no claim about
 
 The [constraint set](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#constraint-set)
 was §5.2 on `main` at `8a9d46e`. It omitted the 0.25 ns clock uncertainty
-and the 0.95 early and 1.05 late derates of Decision 4. Decision 3 and
-row 8 stay `proposed` pending a run with those margins.
+and the 0.95 early and 1.05 late derates of Decision 4.
+
+**Update, 2026-12-30.** [Record `20261230-171122-daf2ce0`](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+repeated the 40 ns run with both margins. All five views met setup
+with zero violations and met register-to-register hold. The smallest
+setup and hold slacks were 5.4593 ns and 0.22786 ns respectively.
+Decision 3 and row 8 remain `proposed` pending ratification.
 
 ### 4. What the timing rows time
 
@@ -211,6 +221,13 @@ output delay. The same run publishes six port-timing numbers per view
 (`spec/target-spec.md` §5.4). Clock uncertainty of 0.25 ns on setup and hold
 and a timing derate of 0.95 early and 1.05 late are applied, and the record
 shows them.
+
+The [signoff request](../../flow/sta-signoff.json) sets those margins.
+The [runner](../../flow/run_signoff_sta.py) checks the request and the
+[response reader](../../flow/signoff_sta.py) checks both sides of each
+margin. For R4 it takes the largest removal and signed recovery windows
+independently across the five views. Their sum must be strictly less than
+the period of the run.
 
 Reasons:
 
@@ -329,8 +346,8 @@ would need a new record here.
 - Issue #3 has a period, a corner set, and a definition of what its numbers
   can and cannot claim.
 - The interface is specified clause by clause, and each clause names a test.
-- The clock row is unverified and may move. If it moves, the `README.md`
-  table moves with it, by record.
+- The clock row remains proposed. If it moves, the `README.md` table
+  moves with it, by record.
 - The supply choice keeps the supply grid geometry already committed in
   `flow/request-par.json`. A later move to another supply re-derives it and
   re-runs DRC against that supply's rules.
@@ -345,5 +362,9 @@ would need a new record here.
   cannot meet them, the fix is an RTL change in the source block first.
 
 **Update, 2026-12-26.** The [port timing table](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
-gives the first routed readings. The clock and port timings under Decision 4
-remain unverified.
+gives the first routed readings under the earlier constraints.
+
+**Update, 2026-12-30.** The [port timing table under Decision 4](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md#port-timing-54)
+gives the six readings at each view. For R4, the largest removal window
+of 3.72669 ns and the largest recovery window of −0.46397 ns sum to
+3.26272 ns, below the 40 ns period.

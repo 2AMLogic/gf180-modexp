@@ -3,8 +3,8 @@
 - **Status: Partially Ratified**
 - **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`, in their
   Target column only. No Stretch cell is ratified or required. Row 8, the
-  clock, is `proposed`. The routed run used the constraints on `main` at
-  the time. The target still needs a run with the margins of §5.2 (§5.1).
+  clock, is `proposed`. The 40 ns run with the margins of §5.2 is
+  recorded in §5.1.
 - **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
 - **Issue**: #1
@@ -28,6 +28,8 @@ the pass condition. The GF180 records cover pre-layout timing (2026-12-23)
 and, on 2026-12-25, [place and route, DRC and area](../verification/records/place-and-route/records/20261225-121815-f3160b0.md),
 [LVS and supply ERC](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)
 and [routed timing](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md).
+The [2026-12-30 timing record](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+repeats the routed run with the margins of §5.2.
 No number from another process stands in for a measurement here. Three
 kinds of value appear:
 
@@ -58,9 +60,9 @@ ratified, and this version does not require it.
 | 5 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — | ratified |
 | 6 | Supply | 3.3 V, 3.0 V to 3.6 V | — | ratified |
 | 7 | Junction temperature | −40 °C to 125 °C | — | ratified |
-| 8 | Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz | proposed; the number is provisional (§5.1) |
+| 8 | Clock | 25 MHz with setup and hold met at every required corner | 50 MHz | proposed; the number is provisional (§5.1) |
 | 9 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — | ratified |
-| 10 | Area | no target until the first routed layout is measured | — | ratified |
+| 10 | Area | measured, with no area bound | — | ratified |
 
 ### 1.2 How each row is measured
 
@@ -73,7 +75,7 @@ temperature.
 | 1 | Bit-exact check (§6): cocotb + Icarus against Python `pow` | Pinned `rtl/modexp.v`, `WIDTH=16` | none | 0 mismatches on every vector of the stimulus set |
 | 2 | Bit-exact check and interface check (§6, §3.6) | The pinned RTL at `WIDTH` 16, 8, 6 and 4 | none | Both checks pass at each of the four widths |
 | 3 | Bit-exact check in CI (§6) | The pinned RTL at the four widths, and the seeded mutants | none | 0 mismatches at every width; every seeded mutant that is not proven equivalent fails the check |
-| 4 | Interface check (§3.6): cocotb + Icarus, one test per clause. For R4, `klt sta` in the signoff run (§5.2) | The pinned RTL at the four widths. For R4, the routed `DEF` with extracted `SPEF`, `WIDTH=16` | none; for R4 the five views | Every clause's test passes at every width. R4: the removal and recovery checks on `rst_n` are both reported at each view, and the largest removal window of §5.4 over the five views plus the largest recovery window over the five views is less than the clock period of the run |
+| 4 | Interface check (§3.6): cocotb + Icarus. For R4, `klt sta` in the signoff run (§5.2) | The pinned RTL at the four widths. For R4, the routed `DEF` with extracted `SPEF`, `WIDTH=16` | none; for R4 the five views | All port widths match §3.1 and every clause's test passes at every width. R4: the removal and recovery checks on `rst_n` are both reported at each view, and the largest removal window of §5.4 over the five views plus the largest recovery window over the five views is less than the clock period of the run |
 | 5 | The library named in each flow response (`klt synthesize`, `klt sta`, `klt place-and-route`) | Every request in `flow/` | — | Every response names this library |
 | 6 | The Liberty views each timing report ran with | Every timing report | the five views | The report's views are exactly the five of §4 |
 | 7 | Same | Same | the five views | Same: they cover −40 °C to 125 °C |
@@ -132,8 +134,10 @@ Decision 5.
 `WIDTH` defaults to 16.
 
 Every row is checked by the interface check (§3.6): cocotb + Icarus, the
-pinned RTL at `WIDTH` 16, 8, 6 and 4, no corners. A port that is missing,
-renamed or resized fails. Each port's behaviour is checked by the clauses
+pinned RTL at `WIDTH` 16, 8, 6 and 4, no corners. Before driving the DUT
+the bench checks each port's declared width against the requested `WIDTH`
+or one bit as listed below. A port that is missing, renamed or resized
+fails. Each port's behaviour is checked by the clauses
 that name it, in §3.2 and §3.3.
 
 | Port | Direction | Width | Function |
@@ -177,16 +181,18 @@ STA can measure it, and §3.3 gives its pass condition.
 | R1 | `rst_n` low forces the core idle, with `done = 0` and `result = 0`, and clears every internal register. It acts at once, independent of `clk` | T1 |
 | R2 | A computation in progress is abandoned. It produces no `done` and leaves no `result` | T4 |
 | R3 | After `rst_n` rises the core is idle and takes a `start` on the first `clk` edge | T1, T4 |
-| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4. See §5.4 for the routed readings under the earlier constraints | §5.4, by STA; not by simulation |
+| R4 | The RTL does not synchronize the release of `rst_n`. The caller supplies a release synchronized to `clk` that meets the removal and recovery windows of §5.4 | §5.4, by STA; not by simulation |
 
-R4 is part of row 4 and is measured on the layout. The
-[2026-12-25 run](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
-reported both checks at all five views. With the recorded signs, the
-largest removal (3.367 ns) plus the largest recovery (−0.749 ns) is
-2.618 ns, less than 40 ns. This comparison uses the earlier constraints.
-The windows for R4 under §5.2 still need to be measured.
+The [2026-12-30 run](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md#reset-release-r4)
+reported both checks at all five views with the margins of §5.2. The
+largest removal window was 3.72669 ns at `ss_125C_3v00`. The largest
+signed recovery window was −0.46397 ns at `ff_n40C_3v60`. Their sum,
+3.26272 ns, is less than the 40 ns period. A release 20 ns after the
+clock edge meets both limits at all five views.
 
 - **Tool**: `klt sta` with per-port path reporting on `rst_n`.
+  [The runner](../flow/run_signoff_sta.py) checks the signed sum and
+  records both limiting views and the remaining window.
 - **Input**: as §5.2, `WIDTH=16`.
 - **Corners**: the five views.
 - **Pass condition**: a removal check and a recovery check on `rst_n` are
@@ -221,7 +227,7 @@ equal the formula for every exponent tried.
 Over exponents chosen uniformly at random the average at `WIDTH=16` is 450
 cycles (derived). The times follow from the clock row: 25 MHz is the
 provisional target and 50 MHz the stretch. Both have pre-layout readings.
-The routed run timed 25 MHz only (§5.1). The times move with the clock row.
+The routed signoff run timed 25 MHz (§5.1). The times move with the clock row.
 
 ### 3.5 What the ports expose
 
@@ -240,11 +246,12 @@ secret exponent without a separate review (`README.md`).
 
 The interface check is the source block's ten-test inventory
 ([`verification/test_modexp_interface.py`](https://github.com/2AMLogic/sky130-modexp/blob/8945992fef55770a70f38409a4e9b43b18b9696c/verification/test_modexp_interface.py)
-at `8945992`), brought over by issue #2.
+at `8945992`), brought over by issue #2. The local bench checks the
+port widths at bring-up. The [mutant set](../verification/interface-mutants.json)
+includes a `base_in` widened to `[WIDTH:0]`.
 
-- **Tool**: cocotb + Icarus. The bench uses the port list only, never a
-  hierarchical reference, so a port that is missing, renamed or resized
-  fails.
+- **Tool**: cocotb + Icarus. The [interface driver](../verification/interface_check.py)
+  passes the expected width to the bench independently of the port declarations.
 - **Input**: the pinned RTL, at `WIDTH` 16 (the default), 8, 6 and 4.
 - **Corners**: none.
 - **Pass condition**: every test passes at every width, and every interface
@@ -317,7 +324,6 @@ All timing rows are for `WIDTH=16`, on the library and views of §4.
 **Provisional.** The target is 25 MHz, a 40 ns period, with setup and hold
 met at every view. The stretch is 50 MHz, 20 ns. The row is `proposed`.
 The pre-layout and routed readings below cover different constraints.
-In §1.1, "not yet measured" refers to the full post-route run of §5.2 to §5.4.
 
 Two runs settle the row:
 
@@ -367,8 +373,15 @@ Two runs settle the row:
    0.532 ns at `ff_n40C_3v60`. The run made no claim about 50 MHz.
 
    The run used §5.2 as it stood on `main` at `8a9d46e`. It applied neither
-   clock uncertainty nor timing derate. Row 8 needs a repeat with 0.25 ns
-   uncertainty and the 0.95 early and 1.05 late derates specified below.
+   clock uncertainty nor timing derate.
+
+   **Result, recorded 2026-12-30**: [record `20261230-171122-daf2ce0`](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+   repeated the run on the same layout with 0.25 ns uncertainty and
+   0.95 early and 1.05 late derates. All five views met setup with zero
+   violations and met register-to-register hold. The worst setup slack was
+   5.4593 ns at `ss_125C_3v00` and the smallest register-to-register hold
+   slack was 0.22786 ns at `ff_n40C_3v60`. All six port timings were
+   recorded at each view. Row 8 remains `proposed` pending ratification.
 
 The result under §5.2 is the number later work is held to. If it does not
 support 25 MHz, the row changes by decision record. A check is never
@@ -416,12 +429,12 @@ read:
 
 ### 5.4 Port timing
 
-The [2026-12-25 port timing table](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
-reports all six numbers at each view under the earlier constraints (§5.1).
-At `ss_125C_3v00`, removal was 3.367 ns and recovery was −2.343 ns.
-Recovery was negative at all five views because the routed clock reaches
-the registers after the port edge. At this view the recovery limit falls
-2.343 ns after that edge. The pre-layout removal reading is provisional.
+The [2026-12-30 port timing table](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md#port-timing-54)
+reports all six numbers at each view under §5.2. At `ss_125C_3v00`,
+removal was 3.72669 ns and recovery was −1.98469 ns. Recovery was
+negative at all five views because the routed clock reaches the registers
+after the port edge. At this view the recovery limit falls 1.98469 ns
+after that edge. The pre-layout removal reading is provisional.
 
 The signoff run under §5.2 yields six numbers per view. They are the
 contract an integrator designs to, and no value is required of
@@ -555,22 +568,25 @@ A bound on area would be a later decision record.
 - No width above 16 and no Montgomery variant.
 - No timing, area or signoff result at 1.8 V or 5 V, or at any width other
   than 16.
-- No power target and no power measurement.
+- No power target. The [power record](../verification/records/power/records/20261229-190644-4d724b0.md)
+  gives simulated estimates.
 - No pass condition on antenna ratio, maximum transition or maximum
   capacitance. The tools report them; this spec does not grade them.
-- No functional check of a routed netlist with SDF annotation. The
-  pre-layout run of §5.1 includes a check on each mapped netlist; it has
-  no row here.
+- No functional verdict for the extracted SDF delays as exported. The
+  [bounded-delay experiment](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md)
+  merged each cell arc's delays to its largest or smallest value. The
+  pre-layout run of §5.1 includes a check on each mapped netlist.
   The [as-built check](../verification/records/place-and-route/records/20261225-121815-f3160b0.md#bit-exact-check)
   used zero-delay cell models.
 
 ## 10. Who measures what
 
-| Measurement | Owner | State on 2026-12-26 |
+| Measurement | Owner | State on 2026-12-30 |
 |---|---|---|
 | RTL pin, bit-exact check, interface check, mutants, CI | Issue #2 | Closed 2026-12-23. The checks run in CI (§6) |
 | Pre-layout timing at the five views | Issue #3 | Closed 2026-12-23. Recorded, pre-layout only (§5.1) |
 | Place and route, DRC, area | Issue #16 | Closed 2026-12-25. [Layout, deck coverage and area](../verification/records/place-and-route/records/20261225-121815-f3160b0.md) (§7, §8) |
 | LVS and supply ERC | Issue #17 | Closed 2026-12-25. [Signal, power, islands and ties](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md) (§7) |
 | Routed timing | Issue #18 | Closed 2026-12-25. [Five views at 40 ns](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md) under the earlier constraints (§5.1) |
+| Routed timing with §5.2 margins | PR #14 | [Five views at 40 ns](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md) with the R4 comparison (§3.3, §5.1) |
 | PDK pin (`flow/pdk.env`) | Issue #3 | Closed 2026-12-23. `flow/pdk.env` is committed |
