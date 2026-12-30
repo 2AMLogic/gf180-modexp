@@ -10,6 +10,15 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-29
+
+- **PR #38**: Measure the core's power at five views from simulated activity
+- **PR #39**: Measure the 50 MHz stretch across five routed attempts
+- **PR #37**: signoff: cite the committed layout, DRC, LVS and supply evidence
+- **Issue #36** (closed): Measure the core's power at five views from simulated activity
+- **Issue #35** (closed): Try to route the core at 20 ns and time it at five views for the 50 MHz stretch
+- **Issue #34** (closed): Cite the committed layout, DRC, LVS and supply evidence in the signoff manifest
+
 ### 2026-12-26
 
 - **PR #30**: ci: skip simulator setup for the Python-only verification rows
