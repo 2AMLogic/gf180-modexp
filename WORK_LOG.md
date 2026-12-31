@@ -10,6 +10,10 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-30
+
+- **PR #40**: Run the functional suite on the routed netlist with extracted delays
+
 ### 2026-12-29
 
 - **PR #38**: Measure the core's power at five views from simulated activity
