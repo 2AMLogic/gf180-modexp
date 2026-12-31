@@ -1,7 +1,9 @@
 # gf180-modexp
 
-An RSA modular-exponentiation core on the [gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK,
-designed by AI agents driving
+A 16-bit modular-exponentiation arithmetic demonstration core on the
+[gf180mcu](https://github.com/google/gf180mcu-pdk) open PDK. It supports no
+real RSA key length, so it is not usable for RSA. It is designed by AI agents
+driving
 [klayout-tools](https://github.com/2AMLogic/klayout-tools) and the open-source
 flow — cocotb + Icarus for verification, Yosys and OpenROAD for implementation.
 
@@ -45,8 +47,9 @@ shows that seeded faults are caught
 
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
-- **No clock rate is ratified.** The clock row below is a proposal that issue #1
-  decides. The measured timing is in the records above.
+- **Clock target.** The 25 MHz row remains `proposed` under issue #1. The
+  routed layout met setup and register-to-register hold at all five views
+  with the margins of §5.2. [Timing record](verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
 - **No side-channel protection.** Latency and switching activity may depend on
   the operands. The core must not be used with secret exponents without a
   separate review.
@@ -63,7 +66,7 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using gf180mcu, not just this repo.
 
-## Target specification (DRAFT — proposed in `spec/target-spec.md`, see issue #1)
+## Target specification (partially ratified; the clock row is `proposed`)
 
 | Parameter | Target | Stretch |
 |---|---|---|
@@ -74,18 +77,20 @@ using gf180mcu, not just this repo.
 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — |
 | Supply | 3.3 V, 3.0 V to 3.6 V | — |
 | Junction temperature | −40 °C to 125 °C | — |
-| Clock | 25 MHz with setup and hold met at every required corner (not yet measured) | 50 MHz |
+| Clock | 25 MHz with setup and hold met at every required corner | 50 MHz |
 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — |
-| Area | no target until the first routed layout is measured | — |
+| Area | measured, with no area bound | — |
 
 The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
-`Status: proposed` and agrees with it row for row. The spec gives each row's
-measurement: the tool, the input, the corner set and the pass condition. The
-supply, corner matrix and clock decisions, and the source block's decision
-records this port adopts, are in
+`Status: Partially Ratified` and agrees with it row for row. Rows 1 to 7, 9
+and 10 are ratified in their Target column; no Stretch cell is ratified or
+required. The clock row is `proposed` and §5.1 records its measurement. The
+spec gives each row's measurement: the tool, the input, the corner set and
+the pass condition. The supply, corner matrix and clock decisions, and the
+source block's decision records this port adopts, are in
 [`spec/decision-records/0001-port-scope-and-operating-point.md`](spec/decision-records/0001-port-scope-and-operating-point.md).
 
-Issue #1 takes the spec through review. A separate EE reviewer and a
+Ratification follows `CLAUDE.md` (issue #1). A separate EE reviewer and a
 separate market reviewer, neither the author of the PR or of the design, read centrally pinned
 instructions and record their reviews against the PR's current head; the
 operator then ratifies, and the `2am/ratification` status turns green. The

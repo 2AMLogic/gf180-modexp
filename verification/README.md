@@ -28,7 +28,7 @@ one also runs directly:
 | `npm run test:pin` | `python3 verification/check_reuse_lock.py`, then `python3 verification/test_check_reuse_lock.py` | 11 pinned files match; the self-test passes |
 | `npm run test` | `python3 verification/cross_check.py` | 2000/2000 match, 500 at each of `WIDTH` 4, 6, 8 and 16 |
 | `npm run test:interface` | `python3 verification/interface_check.py` | 10 tests pass at the default `WIDTH` and at 4, 6, 8 and 16 |
-| `npm run test:interface:mutants` | `python3 verification/interface_check.py --mutants` | 14 of 14 mutants killed, each by the test it names |
+| `npm run test:interface:mutants` | `python3 verification/interface_check.py --mutants` | 15 of 15 mutants killed, each by the test it names |
 | `npm run test:signoff` | `python3 signoff/check_signoff.py`, then `python3 signoff/test_check_signoff.py` | The signoff record reproduces; the self-test passes ([what it checks](../signoff/README.md)) |
 | `npm run test:mutation` | `python3 verification/mutation_check.py` | 11 mutants: 10 killed, 1 documented equivalent, 0 survived |
 
@@ -119,16 +119,21 @@ evidence of the [signoff STA](#records), not of this run.
 
 ## Signoff-timing extraction
 
-`test_signoff_sta.py` tests `flow/signoff_sta.py`, which reads a `klt sta` response
+`test_signoff_sta.py` checks the signoff request and `flow/signoff_sta.py`, which reads a `klt sta` response
 of the routed layout, on a small made-up response: a negative input-port hold slack
 with a passing register-to-register result, setup and hold misses, and responses
 that must be rejected (`npm run test:signoff-sta`, part of `check:ci`). It needs no
 PDK and says nothing about the layout; the real run is
 [`flow/run_signoff_sta.py`](../flow/README.md#signoff-timing).
+The fixture checks both sides of each margin, signed reset limits from
+different views and rejection when their sum reaches or exceeds the period.
 
 ## Interface-contract regression
 
-`interface_check.py` runs `test_modexp_interface.py`, which samples the ports in
+`interface_check.py` runs `test_modexp_interface.py`. Before driving the DUT,
+each test checks the four single-bit ports and the four vector ports against
+the requested width. The request passes that width to cocotb as
+`MODEXP_EXPECTED_WIDTH` (16 by default). The bench samples the ports in
 every cycle. It covers `start` (dropped while busy, operands captured on the start
 cycle), `done` (high for one cycle), reset (asynchronous, and usable
 mid-computation) and latency:
@@ -147,6 +152,8 @@ changes the contract, these tests change with it.
 
 With `--mutants`, each one-line fault in `interface-mutants.json` is applied to a
 temporary copy of the RTL. The test that the fault names must fail on it.
+The `base-in-one-bit-wider` control changes `base_in` to `[WIDTH:0]`. At
+`--mutant-width 4` the bench sees five bits where it expects four.
 
 ## Seeded-mutant check
 
@@ -173,12 +180,15 @@ runs one mutant.
 ## Files taken from `sky130-modexp`
 
 The harness comes from the same pinned commit as the RTL, and `reuse.lock.json`
-lists every file. These three differ from upstream:
+lists every file. These files differ from upstream:
 
 | File | Local change |
 |---|---|
 | `cross_check.py` | Evidence-record minting removed (`--mint-record`, `--author`, `--supersedes`). It needs upstream's artifact-store modules, which are not here. Messages point to this file instead of `docs/environment.md`. |
-| `interface_check.py` | Messages point to this file instead of `docs/environment.md`. |
+| `interface_check.py` | Messages point to this file instead of `docs/environment.md`. Width overrides also set `MODEXP_EXPECTED_WIDTH`. |
+| `request-modexp-interface.json` | Sets the expected default width to 16. |
+| `test_modexp_interface.py` | Checks each port's declared width at bring-up. |
+| `interface-mutants.json` | Adds the widened `base_in` control. |
 | `mutation_check.py` | Messages point to this file instead of `docs/environment.md`. |
 
 Comments in the copied files still refer to upstream's issue numbers, decision

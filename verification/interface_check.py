@@ -86,6 +86,7 @@ def build_request(
     request["testbench"]["testcase"] = testcase
     if width is not None:
         request["parameters"] = {"WIDTH": width}
+        request["env"]["MODEXP_EXPECTED_WIDTH"] = str(width)
     return request
 
 

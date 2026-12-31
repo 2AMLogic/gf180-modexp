@@ -18,6 +18,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from check_signoff import spec_rows
+
 ROOT = Path(__file__).resolve().parent.parent
 CHECK = ROOT / "signoff" / "check_signoff.py"
 MANIFEST = "signoff/block-manifest.json"
@@ -30,14 +32,14 @@ def one_byte(path: Path) -> None:
     path.write_bytes(path.read_bytes() + b"\n")
 
 
-def replace(old: str, new: str):
-    def edit(path: Path) -> None:
-        text = path.read_text(encoding="utf-8")
-        if old not in text:
-            raise AssertionError(f"{path.name}: no {old!r} to replace")
-        path.write_text(text.replace(old, new, 1), encoding="utf-8")
-
-    return edit
+def change_spec_status(path: Path) -> None:
+    text = path.read_text(encoding="utf-8")
+    current, _ = spec_rows(text)
+    new = "proposed" if current == "RATIFIED" else "RATIFIED"
+    path.write_text(
+        text.replace(f"**Status: {current}**", f"**Status: {new}**", 1),
+        encoding="utf-8",
+    )
 
 
 def set_status(item: int, status: str):
@@ -49,6 +51,13 @@ def set_status(item: int, status: str):
         path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 
     return edit
+
+
+def change_clock_status(path: Path) -> None:
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    clock = manifest["specification"]["rows"]["8"]
+    clock["status"] = "proposed" if clock["status"] == "ratified" else "ratified"
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def regenerate(root: Path, manifest: dict) -> dict:
@@ -141,7 +150,9 @@ CASES = [
     ("report: met item marked unmet", REPORT, set_status(1, "unmet"), "items.0.status"),
     ("report missing", REPORT, Path.unlink, "could not check"),
     ("spec status changed", "spec/target-spec.md",
-     replace("**Status: proposed**", "**Status: RATIFIED**"), "spec/target-spec.md"),
+     change_spec_status, "spec/target-spec.md"),
+    ("clock row status changed", "signoff/block-manifest.json",
+     change_clock_status, "signoff/block-manifest.json"),
 ]
 
 

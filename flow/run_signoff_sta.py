@@ -18,7 +18,8 @@ to keep land in `evidence/` there.
 
 Exits non-zero if klt or the PDK is not the pinned one, if a run fails, if the
 response cannot be read as the signoff result, if a control does not behave, or
-if a view misses setup or hold. In the last case the evidence is still complete.
+if a view misses setup or hold or R4 has no common release window. Timing
+misses leave complete evidence.
 """
 
 from __future__ import annotations
@@ -40,7 +41,9 @@ from run_prelayout import (  # also puts verification/ on sys.path
     use_pinned_pdk,
 )
 from _repo_utils import KltInvocationError, reexec_into_venv_if_needed, sha256_of
-from signoff_sta import PORTS, evaluate, tables
+from signoff_sta import (
+    CLOCK_UNCERTAINTY_NS, PORTS, TIMING_DERATE, VIEWS, evaluate, margin_problems, tables,
+)
 
 REQUEST = FLOW / "sta-signoff.json"
 CONTROL_PERIOD_NS = 5.0
@@ -49,6 +52,8 @@ CONTROL_PERIOD_NS = 5.0
 CONSTRAINTS = {
     "clock_port": "clk",
     "clock_period_ns": 40,
+    "clock_uncertainty_ns": CLOCK_UNCERTAINTY_NS,
+    "timing_derate": TIMING_DERATE,
     "input_delay_ns": 0,
     "output_delay_ns": 0,
     "propagated_clock": True,
@@ -75,7 +80,12 @@ def stage(klt: str, name: str, request: dict, build: Path) -> dict:
     path = run_dir / "request.json"
     path.write_text(json.dumps(staged, indent=2) + "\n", encoding="utf-8")
     shutil.copy(path, build / "evidence" / f"{name}.request.json")
-    return run_klt(klt, "sta", path, build / "evidence" / f"{name}.json")
+    response = run_klt(klt, "sta", path, build / "evidence" / f"{name}.json")
+    clocks = (response.get("clock_targets") or {}).get("clocks")
+    period = request["constraints"]["clock_period_ns"]
+    if clocks != [{"port": "clk", "period_ns": period}]:
+        raise FlowError(f"{name}: expected clk at {period} ns, got {clocks}")
+    return response
 
 
 def check_provenance(response: dict, def_path: Path, spef_path: Path) -> None:
@@ -92,6 +102,21 @@ def check_provenance(response: dict, def_path: Path, spef_path: Path) -> None:
         raise FlowError("the response is not of the selected SPEF")
 
 
+def check_constraints(request: dict, request_path: Path) -> dict:
+    """Return the checked §5.2 constraints without report selectors."""
+    constraints = dict(request["constraints"])
+    period = constraints.get("clock_period_ns")
+    allowed_periods = (40,) if request_path == REQUEST else (20, 40)
+    if period not in allowed_periods:
+        raise FlowError(f"unexpected signoff period {period} ns")
+    # Extra path detail is a report selector and changes no timing constraints.
+    constraints.pop("report_path_stages", None)
+    expected = dict(CONSTRAINTS, clock_period_ns=period)
+    if constraints.pop("report_ports", None) != PORTS or constraints != expected:
+        raise FlowError(f"{request_path.name} is not the constraint set of §5.2")
+    return expected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run five-view extracted timing and controls.")
     parser.add_argument("--request", type=Path, default=REQUEST, help="klt STA request")
@@ -106,16 +131,8 @@ def main() -> int:
     klt = pinned_klt()
 
     request = load(request_path)
-    constraints = dict(request["constraints"])
-    period = constraints["clock_period_ns"]
-    allowed_periods = (40,) if request_path == REQUEST else (20, 40)
-    if period not in allowed_periods:
-        raise FlowError(f"unexpected signoff period {period} ns")
-    # Extra path detail is a report selector and changes no timing constraints.
-    constraints.pop("report_path_stages", None)
-    expected = dict(CONSTRAINTS, clock_period_ns=period)
-    if constraints.pop("report_ports") != PORTS or constraints != expected:
-        raise FlowError(f"{request_path.name} is not the constraint set of §5.2")
+    expected = check_constraints(request, request_path)
+    period = expected["clock_period_ns"]
     def_path = (request_path.parent / request["def"]).resolve()
     spef_path = (request_path.parent / request["spef"]).resolve()
     if any(p.is_relative_to(build) for p in (request_path, def_path, spef_path)):
@@ -153,7 +170,12 @@ def main() -> int:
         k: v for k, v in expected.items() if k not in ("input_delay_ns", "output_delay_ns")
     })
     second = stage(klt, "clock-only", clock_only, build)
+    problems = margin_problems(second)
+    if problems or second.get("clock_mode") != "propagated":
+        raise FlowError(f"clock-only: clock_mode {second.get('clock_mode')}, margin problems {problems}")
     cross = {c["corner"]: c["worst_hold_slack_ns"] for c in second["corners"]}
+    if [c["corner"] for c in second["corners"]] != list(VIEWS):
+        raise FlowError(f"clock-only: unexpected views {list(cross)}")
     for view, row in result["views"].items():
         if abs(cross[view] - row["register_hold"]["slack_ns"]) > 0.001:
             raise FlowError(f"{view}: clock-only hold {cross[view]} differs from {row['register_hold']}")
@@ -169,6 +191,7 @@ def main() -> int:
         "registers": len(instances),
         "problems": result["problems"],
         "misses": result["misses"],
+        "reset_release": result["reset_release"],
         "control_period": {"period_ns": CONTROL_PERIOD_NS, "setup_violation_count": violations},
         "control_no_spef": rejected,
         "clock_only_hold_slack_ns": cross,

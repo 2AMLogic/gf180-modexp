@@ -6,10 +6,13 @@ the requests and calls these; `verification/test_signoff_sta.py` tests them.
 `evaluate` separates two kinds of finding. A **problem** means the response
 cannot be read as the signoff result (wrong corners, parasitics not annotated,
 ideal clock, an unreported register or port). A **miss** means it can, and a
-view fails §5.2 or §5.3.
+view fails §5.2 or §5.3, or the five views share no reset release window (§3.3).
 """
 
 from __future__ import annotations
+
+from decimal import Decimal
+from math import isfinite
 
 VIEWS = ("tt_025C_3v30", "ss_125C_3v00", "ss_n40C_3v00", "ff_125C_3v60", "ff_n40C_3v60")
 
@@ -34,8 +37,28 @@ QUANTITIES = {
     "clock_to_output_earliest": (OUTPUTS, "hold", "output_hold", lambda slack, period: slack),
 }
 
-# §5.2 applies none of these. The response says whether each was applied.
-UNAPPLIED = ("clock_uncertainty", "clock_transition", "timing_derate")
+# The request uses a scalar for both sides of clock uncertainty. The response
+# reports the setup and hold values separately.
+CLOCK_UNCERTAINTY_NS = 0.25
+TIMING_DERATE = {"early": 0.95, "late": 1.05}
+
+
+def margin_problems(response: dict) -> list[str]:
+    """Require the §5.2 margins on both sides, including in the clock-only control."""
+    problems = []
+    for effect, expected in (
+        ("clock_uncertainty", {"setup_ns": CLOCK_UNCERTAINTY_NS, "hold_ns": CLOCK_UNCERTAINTY_NS}),
+        ("timing_derate", TIMING_DERATE),
+    ):
+        reported = response.get(effect)
+        if not isinstance(reported, dict) or reported.get("applied") is not True or any(
+            reported.get(key) != value for key, value in expected.items()
+        ):
+            problems.append(f"{effect}: expected applied {expected}, got {reported}")
+    transition = response.get("clock_transition")
+    if not isinstance(transition, dict) or transition.get("applied") is not False:
+        problems.append("clock_transition is not reported as unapplied")
+    return problems
 
 
 class Unreadable(ValueError):
@@ -45,8 +68,13 @@ class Unreadable(ValueError):
 def _record(record: dict | None, checks: tuple[str, ...], what: str) -> dict:
     if not record or record.get("status") != "ok" or record.get("slack_ns") is None:
         raise Unreadable(f"{what}: no `ok` path record ({record and record.get('status')})")
-    if record["check_type"] not in checks:
-        raise Unreadable(f"{what}: check_type is {record['check_type']}, expected {' or '.join(checks)}")
+    slack = record["slack_ns"]
+    if type(slack) not in (int, float) or not isfinite(slack):
+        raise Unreadable(f"{what}: invalid slack {slack}")
+    if record.get("check_type") not in checks:
+        raise Unreadable(f"{what}: check_type is {record.get('check_type')}, expected {' or '.join(checks)}")
+    if not record.get("startpoint") or not record.get("endpoint"):
+        raise Unreadable(f"{what}: incomplete path")
     return record
 
 
@@ -106,6 +134,8 @@ def port_numbers(corner: dict, period_ns: float, names: dict[str, str]) -> dict:
             for port in ports
         }
         port = min(records, key=lambda p: records[p]["slack_ns"])
+        if port == "rst_n" and records[port]["startpoint"] != port:
+            raise Unreadable(f"rst_n {side}: path starts at {records[port]['startpoint']}")
         slack = records[port]["slack_ns"]
         numbers[quantity] = {
             "value_ns": round(convert(slack, period_ns), 5),
@@ -116,9 +146,33 @@ def port_numbers(corner: dict, period_ns: float, names: dict[str, str]) -> dict:
     return numbers
 
 
+def reset_release(views: dict, period_ns: float) -> dict:
+    """R4 requires a common release instant, using signed limits from independent views."""
+    # Both windows increase as slack decreases. Use the original slacks and
+    # decimal arithmetic so rounding cannot turn equality into a pass.
+    def worst_slack(quantity: str) -> tuple[str, Decimal]:
+        slacks = {v: row["ports"][quantity]["slack_ns"] for v, row in views.items()}
+        view = min(slacks, key=slacks.get)
+        return view, Decimal(str(slacks[view]))
+
+    removal_view, removal_slack = worst_slack("removal")
+    recovery_view, recovery_slack = worst_slack("recovery")
+    period = Decimal(str(period_ns))
+    removal = -removal_slack
+    recovery = period - recovery_slack
+    return {
+        "removal_view": removal_view,
+        "max_removal_ns": float(removal),
+        "recovery_view": recovery_view,
+        "max_recovery_ns": float(recovery),
+        "sum_ns": float(removal + recovery),
+        "window_ns": float(period - removal - recovery),
+    }
+
+
 def evaluate(response: dict, period_ns: float, registers: list[str], names: dict[str, str]) -> dict:
     """The per-view table of a signoff response, with its problems and misses."""
-    problems: list[str] = []
+    problems = margin_problems(response)
     misses: list[str] = []
     views: dict[str, dict] = {}
 
@@ -127,9 +181,6 @@ def evaluate(response: dict, period_ns: float, registers: list[str], names: dict
         problems.append(f"views are {[c.get('corner') for c in corners]}, not {list(VIEWS)}")
     if response.get("clock_mode") != "propagated":
         problems.append(f"clock_mode is {response.get('clock_mode')}, not propagated")
-    for effect in UNAPPLIED:
-        if (response.get(effect) or {}).get("applied") is not False:
-            problems.append(f"{effect} is not reported as unapplied")
 
     for corner in corners:
         view = corner.get("corner")
@@ -171,7 +222,17 @@ def evaluate(response: dict, period_ns: float, registers: list[str], names: dict
             problems.append(f"{view}: {exc}")
         views[view] = row
 
-    return {"period_ns": period_ns, "views": views, "problems": problems, "misses": misses}
+    result = {"period_ns": period_ns, "views": views, "problems": problems, "misses": misses}
+    if not problems:
+        release = reset_release(views, period_ns)
+        result["reset_release"] = release
+        if release["window_ns"] <= 0:
+            misses.append(
+                f"R4: max removal {release['max_removal_ns']} ns ({release['removal_view']}) "
+                f"+ max recovery {release['max_recovery_ns']} ns ({release['recovery_view']}) "
+                f"must be less than {period_ns} ns"
+            )
+    return result
 
 
 def tables(result: dict) -> str:
@@ -193,4 +254,13 @@ def tables(result: dict) -> str:
                 f"| `{view}` | {quantity.replace('_', ' ')} | {n['value_ns']:.3f} ns | `{n['port']}` "
                 f"| `{n['from']}` to `{n['to']}` |"
             )
+    if "reset_release" in result:
+        release = result["reset_release"]
+        lines += [
+            "",
+            f"R4: max removal {release['max_removal_ns']} ns (`{release['removal_view']}`) "
+            f"+ max recovery {release['max_recovery_ns']} ns (`{release['recovery_view']}`) "
+            f"= {release['sum_ns']} ns at a period of {result['period_ns']} ns. "
+            f"Release window: {release['window_ns']} ns.",
+        ]
     return "\n".join(lines) + "\n"

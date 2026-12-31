@@ -7,37 +7,37 @@
   },
   "specification": {
     "path": "spec/target-spec.md",
-    "status": "proposed",
+    "status": "Partially Ratified",
     "ratified": false,
     "ratification_issue": "#1",
     "rows": {
       "1": {
         "parameter": "Operation",
-        "status": "proposed"
+        "status": "ratified"
       },
       "2": {
         "parameter": "Operand width (`WIDTH`)",
-        "status": "proposed"
+        "status": "ratified"
       },
       "3": {
         "parameter": "Correctness",
-        "status": "proposed"
+        "status": "ratified"
       },
       "4": {
         "parameter": "Interface",
-        "status": "proposed"
+        "status": "ratified"
       },
       "5": {
         "parameter": "Standard-cell library",
-        "status": "proposed"
+        "status": "ratified"
       },
       "6": {
         "parameter": "Supply",
-        "status": "proposed"
+        "status": "ratified"
       },
       "7": {
         "parameter": "Junction temperature",
-        "status": "proposed"
+        "status": "ratified"
       },
       "8": {
         "parameter": "Clock",
@@ -45,11 +45,11 @@
       },
       "9": {
         "parameter": "Physical signoff",
-        "status": "proposed"
+        "status": "ratified"
       },
       "10": {
         "parameter": "Area",
-        "status": "proposed"
+        "status": "ratified"
       }
     }
   },

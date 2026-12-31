@@ -79,13 +79,21 @@ copy, and `signoff_sta.py` turns the response into the §5 table. Recorded resul
 are in
 [`verification/records/signoff-sta/`](../verification/records/signoff-sta/).
 
+- **Margins.** The request sets 0.25 ns of clock uncertainty on setup and
+  hold and 0.95 early and 1.05 late timing derates. The runner checks both
+  the request and the values reported as applied, including in the clock-only
+  control.
+- **Reset release (R4).** The table and summary record the largest removal
+  and signed recovery windows across all five views, the view for each and
+  the time left for release. Their sum must be strictly less than the period.
 - **Register-to-register hold is not `worst_hold_slack_ns`.** With the ports
   constrained that is an input port's slack, which §5.3 does not count. The table
   takes the minimum over every register's `instance_paths.out_of.hold`, and the
   script checks it against a second run with only the clock constrained.
 - **Three more requests run as controls**: 5 ns has to miss setup, a run without
   the SPEF has to be rejected, and the clock-only run has to agree on hold.
-- The script exits non-zero if a view misses, after writing the evidence.
+- The script exits non-zero after writing the evidence if a view misses setup
+  or hold or the five views share no reset release window.
 
 ## Power from simulated activity
 

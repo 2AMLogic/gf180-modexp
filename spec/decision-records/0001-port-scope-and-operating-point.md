@@ -1,12 +1,33 @@
 # 0001: Port scope and operating point
 
-- **Status: proposed**
-- **Date**: 2026-12-23
+- **Status: Partially Ratified**
+- **Ratified scope**: Decisions 1, 2, 4 and 5 are `ratified`. They are
+  ratified on merge of the pull request that carries this status line,
+  after the EE review, the market review and the operator's ratification
+  are recorded against its head (`CLAUDE.md`). Decision 3, the clock
+  target, is `proposed`. Decision 3 records the 40 ns run with the
+  margins of Decision 4.
+- **Date**: 2026-12-23. Updated 2026-12-24, 2026-12-26 and 2026-12-30
 - **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
   so it needs the EE review and the market review, and then the operator's
   ratification (`CLAUDE.md`).
 - **Spec**: `spec/target-spec.md` §2 to §5
 - **Source block**: `sky130-modexp` at `8945992fef55770a70f38409a4e9b43b18b9696c`
+
+**Update, 2026-12-24.** Issues #2 and #3 closed on 2026-12-23, after this
+record was written, and the first GF180 timing exists. The sections below
+keep their wording of 2026-12-23, in which both issues are open and no GF180
+timing number exists. Dated updates in the Context and in Decisions 1 and 3
+say what changed.
+
+**Update, 2026-12-26.** The 2026-12-25 records cover the first routed
+layout, its physical checks and timing. The Context and Decision 3 below
+distinguish those results from the requirements of Decision 4.
+
+**Update, 2026-12-30.** The [repeat on the same routed layout](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+uses Decision 4's uncertainty and derates. It supplies the port timing
+and reset release limits for the interface row. The clock target retains
+its proposed status.
 
 ## Context
 
@@ -24,6 +45,25 @@ or set aside one by one. Most of them (17 of 26) are `proposed` there,
 
 Issue #3 would give the first pre-layout timing. It is blocked on #2, so
 there is no GF180 timing number at any corner and at any supply.
+
+**Update, 2026-12-24.** Issues #2 and #3 are closed. The first GF180 timing
+is record
+[`20261223-082806-7495a2d`](../../verification/records/synthesis-baseline/records/20261223-082806-7495a2d.md):
+pre-layout, `WIDTH=16`, cell delays only, no wires, an ideal clock. The
+slowest of the five 3.3 V views is `ss_125C_3v00`. At 25 MHz (40 ns) the
+shortest period there is 25.66 ns on the `40ns` netlist, a margin of +14.34
+ns, and 25 MHz fits at all five views. At 50 MHz (20 ns) it is 22.04 ns on
+the `speed` netlist, a margin of −2.04 ns, so 50 MHz misses at
+`ss_125C_3v00`. It is a feasibility reading, not signoff.
+
+**Update, 2026-12-26.** Issues #16, #17 and #18 closed on 2026-12-25.
+The [place-and-route record](../../verification/records/place-and-route/records/20261225-121815-f3160b0.md)
+reports 74680.7 µm² of core area and a `clean` DRC result with the deck's
+coverage gaps listed. The [LVS and supply record](../../verification/records/lvs-supply/records/20261225-153438-368d7b6.md)
+reports matching signal and power connectivity on that GDS and one
+electrical island per supply with no missing ties. The
+[routed timing record](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md)
+uses the same layout and the five 3.3 V views of Decision 2.
 
 Checked on 2026-12-23:
 
@@ -48,6 +88,8 @@ Checked on 2026-12-23:
 ## Decision
 
 ### 1. Supply: 3.3 V nominal
+
+Status: `ratified`.
 
 The block runs from a single 3.3 V rail, over 3.0 V to 3.6 V. The 1.8 V and
 5 V views of the library are not used.
@@ -76,7 +118,13 @@ Rejected:
 - **All three supplies.** It triples the timing work for no row that uses
   it.
 
+**Update, 2026-12-24.** A timing run now exists, at 3.3 V only: the
+pre-layout reading in the Context. None exists at 1.8 V or 5 V, so no
+measurement favours another supply, and the decision is unchanged.
+
 ### 2. Corner matrix: the five 3.3 V views
+
+Status: `ratified`.
 
 The corner set is `ss_125C_3v00`, `ss_n40C_3v00`, `tt_025C_3v30`,
 `ff_125C_3v60` and `ff_n40C_3v60`. Setup and hold are checked at all five,
@@ -107,6 +155,8 @@ Rejected:
 
 ### 3. Clock target: 25 MHz, provisional
 
+Status: `proposed`.
+
 25 MHz (40 ns) stays, marked provisional. 50 MHz (20 ns) stays the stretch.
 Two runs settle the row:
 
@@ -123,8 +173,8 @@ Reasons:
 
 1. No GF180 timing number exists, so no number can be ratified as measured.
 2. Issue #3 needs a period to time against, and its scope names 40 ns.
-3. The function and interface rows do not depend on the clock. They need
-   not wait for it.
+3. The RTL checks use cycles. The physical reset release check (R4)
+   uses the period of the routed run, independently of clock ratification.
 
 Rejected:
 
@@ -133,15 +183,51 @@ Rejected:
 - **Deferring the whole specification until issue #3 lands.** Unnecessary,
   given partial ratification.
 
+**Update, 2026-12-24.** Run 1 exists: the pre-layout reading in the Context.
+It says the target is plausible. Before layout, 25 MHz fits at all five
+views, with a margin of +14.34 ns at `ss_125C_3v00`, the slowest. The
+stretch misses there: on the netlist mapped for speed, 50 MHz is 2.04 ns
+short. A pass is not closure. As of 2026-12-24, run 2 was still pending,
+so this decision stayed `proposed` and no clock number was ratified as
+measured.
+
+**Update, 2026-12-26.** Run 2 is recorded in
+[`20261225-142941-fdb66d4`](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md).
+At 25 MHz the routed layout met setup with zero violations and met
+register-to-register hold at all five views. The worst setup slack was
+7.386 ns and the smallest register-to-register hold slack was 0.532 ns.
+The run reported all six port timings per view and made no claim about
+50 MHz.
+
+The [constraint set](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#constraint-set)
+was §5.2 on `main` at `8a9d46e`. It omitted the 0.25 ns clock uncertainty
+and the 0.95 early and 1.05 late derates of Decision 4.
+
+**Update, 2026-12-30.** [Record `20261230-171122-daf2ce0`](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+repeated the 40 ns run with both margins. All five views met setup
+with zero violations and met register-to-register hold. The smallest
+setup and hold slacks were 5.4593 ns and 0.22786 ns respectively.
+Decision 3 and row 8 remain `proposed` pending ratification.
+
 ### 4. What the timing rows time
+
+Status: `ratified`.
 
 "Setup and hold met at every corner" means post-route STA on the routed
 layout, with the parasitics extracted from that layout, a clock propagated
 through the routed clock tree, and every port constrained. No external delay
 is allocated at the ports: inputs get zero input delay and outputs zero
 output delay. The same run publishes six port-timing numbers per view
-(`spec/target-spec.md` §5.4). No clock uncertainty and no timing derate are
-applied, and the record says so.
+(`spec/target-spec.md` §5.4). Clock uncertainty of 0.25 ns on setup and hold
+and a timing derate of 0.95 early and 1.05 late are applied, and the record
+shows them.
+
+The [signoff request](../../flow/sta-signoff.json) sets those margins.
+The [runner](../../flow/run_signoff_sta.py) checks the request and the
+[response reader](../../flow/signoff_sta.py) checks both sides of each
+margin. For R4 it takes the largest removal and signed recovery windows
+independently across the five views. Their sum must be strictly less than
+the period of the run.
 
 Reasons:
 
@@ -155,9 +241,21 @@ Reasons:
 3. An allocated input and output budget would be an invented requirement:
    no integration exists to take it from. Zero external delay times every
    port path and yields the numbers an integrator needs.
+4. An ideal margin of zero assumes a jitter-free clock and no on-chip
+   variation, and a hold failure cannot be repaired by slowing the clock. The
+   pre-layout register-to-register hold slack is as low as 0.50 ns
+   (`ff_n40C_3v60`), so the omission would matter most where it is thinnest.
+   The two values are the pinned PDK install's own flow defaults
+   (`libs.tech/librelane/config.tcl`). This repo has measured neither jitter
+   nor variation, so they are adopted and not derived. A change to them is a
+   new decision record.
 
 Rejected:
 
+- **No uncertainty and no derate.** Optimistic on setup and on hold, against
+  the PDK's own defaults, with no measurement to support it.
+- **Leaving the margin to the signoff record.** The margin would then be
+  chosen after its effect on the result is known.
 - **A fixed input and output budget.** The sibling allots 2 ns of each. It
   would invent a requirement here. A later record can adopt one when an
   integration exists.
@@ -165,6 +263,8 @@ Rejected:
   setup, and the ideal clock hides what the clock tree does to hold.
 
 ### 5. Source decision records
+
+Status: `ratified`.
 
 The issue asks for each record that changes the interface or the meaning of
 an output. All 26 are listed so that none is skipped. Paths are under
@@ -246,8 +346,8 @@ would need a new record here.
 - Issue #3 has a period, a corner set, and a definition of what its numbers
   can and cannot claim.
 - The interface is specified clause by clause, and each clause names a test.
-- The clock row is unverified and may move. If it moves, the `README.md`
-  table moves with it, by record.
+- The clock row remains proposed. If it moves, the `README.md` table
+  moves with it, by record.
 - The supply choice keeps the supply grid geometry already committed in
   `flow/request-par.json`. A later move to another supply re-derives it and
   re-runs DRC against that supply's rules.
@@ -260,3 +360,11 @@ would need a new record here.
   pinned file. It changes when a pin bump changes the file, by record.
 - The port-timing numbers will be what the layout measures. If an integrator
   cannot meet them, the fix is an RTL change in the source block first.
+
+**Update, 2026-12-26.** The [port timing table](../../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md#port-timing-54)
+gives the first routed readings under the earlier constraints.
+
+**Update, 2026-12-30.** The [port timing table under Decision 4](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md#port-timing-54)
+gives the six readings at each view. For R4, the largest removal window
+of 3.72669 ns and the largest recovery window of −0.46397 ns sum to
+3.26272 ns, below the 40 ns period.
