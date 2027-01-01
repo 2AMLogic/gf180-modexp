@@ -10,6 +10,11 @@ Entries are grouped by date, newest first. Each entry references the merged PR o
 
 ## Entries
 
+### 2026-12-31
+
+- **PR #14**: docs: bring the target spec up to date and partially ratify it
+- **Issue #1** (closed): Ratify the target specification: bring it up to date and take one head through review
+
 ### 2026-12-30
 
 - **PR #40**: Run the functional suite on the routed netlist with extracted delays
