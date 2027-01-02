@@ -1,16 +1,16 @@
 # 0001: Port scope and operating point
 
-- **Status: Partially Ratified**
-- **Ratified scope**: Decisions 1, 2, 4 and 5 are `ratified`. They are
-  ratified on merge of the pull request that carries this status line,
-  after the EE review, the market review and the operator's ratification
-  are recorded against its head (`CLAUDE.md`). Decision 3, the clock
-  target, is `proposed`. Decision 3 records the 40 ns run with the
-  margins of Decision 4.
-- **Date**: 2026-12-23. Updated 2026-12-24, 2026-12-26 and 2026-12-30
-- **Decided by**: builder agent, from issue #1. It sets spec rows and bounds,
-  so it needs the EE review and the market review, and then the operator's
-  ratification (`CLAUDE.md`).
+- **Status: RATIFIED**
+- **Ratified scope**: Decisions 1 to 5 are `ratified`. Decisions 1, 2, 4
+  and 5 were ratified on merge of PR #14 (issue #1). Decision 3, the clock
+  target, is ratified on merge of the pull request for issue #46, after the
+  EE review and the market review are recorded against its head. It covers
+  the 25 MHz target and not the 50 MHz stretch.
+- **Date**: 2026-12-23. Updated 2026-12-24, 2026-12-26, 2026-12-30 and
+  2027-01-02
+- **Decided by**: builder agent, from issue #1, and from issue #46 for the
+  ratification of Decision 3. It sets spec rows and bounds, so it needs the
+  EE review and the market review.
 - **Spec**: `spec/target-spec.md` §2 to §5
 - **Source block**: `sky130-modexp` at `8945992fef55770a70f38409a4e9b43b18b9696c`
 
@@ -28,6 +28,10 @@ distinguish those results from the requirements of Decision 4.
 uses Decision 4's uncertainty and derates. It supplies the port timing
 and reset release limits for the interface row. The clock target retains
 its proposed status.
+
+**Update, 2027-01-02.** Decision 3 moves from `proposed` to `ratified`
+(issue #46) on the 2026-12-30 run. The dated update in Decision 3 gives the
+basis. No bound, corner or pass condition changes.
 
 ## Context
 
@@ -153,9 +157,10 @@ Rejected:
 - **A hand-picked subset.** It guesses which view limits the design.
   Guessing wrong misses the worst one, and nothing here can check the guess.
 
-### 3. Clock target: 25 MHz, provisional
+### 3. Clock target: 25 MHz
 
-Status: `proposed`.
+Status: `ratified`. The text below keeps its wording of 2026-12-23, when the
+target was provisional. The update of 2027-01-02 ratifies it.
 
 25 MHz (40 ns) stays, marked provisional. 50 MHz (20 ns) stays the stretch.
 Two runs settle the row:
@@ -208,6 +213,24 @@ repeated the 40 ns run with both margins. All five views met setup
 with zero violations and met register-to-register hold. The smallest
 setup and hold slacks were 5.4593 ns and 0.22786 ns respectively.
 Decision 3 and row 8 remain `proposed` pending ratification.
+
+**Update, 2027-01-02.** This decision and the Target cell of row 8 are
+ratified through issue #46. The routed signoff evidence is
+[record `20261230-171122-daf2ce0`](../../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md),
+which is run 2 under Decision 4. It meets each pass condition of
+`spec/target-spec.md` §5.2 to §5.4 at all five views of Decision 2:
+
+- **Setup**: constraints complete, zero violations, and a smallest slack of
+  5.4593 ns at `ss_125C_3v00`.
+- **Hold**: a smallest register-to-register slack of 0.22786 ns at
+  `ff_n40C_3v60`, after the 0.25 ns uncertainty and the derates.
+- **Port timing**: all six quantities recorded at each view.
+
+25 MHz is therefore supported by measurement and is no longer provisional.
+This update changes no number, corner, margin or pass condition. 50 MHz stays
+an unratified, optional stretch. It missed setup at `ss_125C_3v00` before layout
+and on all five routes of the
+[20 ns experiment](../../verification/records/stretch-20ns/records/20261229-200223-beb58eb.md).
 
 ### 4. What the timing rows time
 
@@ -346,8 +369,8 @@ would need a new record here.
 - Issue #3 has a period, a corner set, and a definition of what its numbers
   can and cannot claim.
 - The interface is specified clause by clause, and each clause names a test.
-- The clock row remains proposed. If it moves, the `README.md` table
-  moves with it, by record.
+- The clock row is ratified at 25 MHz (update of 2027-01-02 in Decision 3).
+  If it moves, the `README.md` table moves with it, by record.
 - The supply choice keeps the supply grid geometry already committed in
   `flow/request-par.json`. A later move to another supply re-derives it and
   re-runs DRC against that supply's rules.

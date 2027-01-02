@@ -7,9 +7,9 @@
   },
   "specification": {
     "path": "spec/target-spec.md",
-    "status": "Partially Ratified",
-    "ratified": false,
-    "ratification_issue": "#1",
+    "status": "RATIFIED",
+    "ratified": true,
+    "ratification_issue": "#46",
     "rows": {
       "1": {
         "parameter": "Operation",
@@ -41,7 +41,7 @@
       },
       "8": {
         "parameter": "Clock",
-        "status": "proposed; the number is provisional (\u00a75.1)"
+        "status": "ratified"
       },
       "9": {
         "parameter": "Physical signoff",
