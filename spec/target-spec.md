@@ -1,13 +1,12 @@
 # Target spec: `modexp` on gf180mcu
 
-- **Status: Partially Ratified**
-- **Ratified scope**: rows 1 to 7, 9 and 10 of §1.1 are `ratified`, in their
-  Target column only. No Stretch cell is ratified or required. Row 8, the
-  clock, is `proposed`. The 40 ns run with the margins of §5.2 is
-  recorded in §5.1.
+- **Status: RATIFIED**
+- **Ratified scope**: all ten rows of §1.1 are `ratified`, in their Target
+  column only. No Stretch cell is ratified or required. Row 8, the clock,
+  rests on the 40 ns run with the margins of §5.2 recorded in §5.1.
 - **Source block**: [`sky130-modexp`](https://github.com/2AMLogic/sky130-modexp) at `8945992fef55770a70f38409a4e9b43b18b9696c` (short `8945992` below), `rtl/modexp.v`, sha256 `109db84055efe603af2e71506aa7630483696d84653b1de4c0c1d05171b8ed93`
 - **Decision record**: [0001, port scope and operating point](decision-records/0001-port-scope-and-operating-point.md)
-- **Issue**: #1
+- **Issue**: #1; row 8, the clock: #46
 
 The block is a 16-bit arithmetic demonstration core. It computes modular
 exponentiation, the operation RSA is built on, but it supports no real RSA
@@ -16,12 +15,11 @@ key length, so it is not usable for RSA.
 This file turns the draft table in `README.md` into the specification this
 repo builds and verifies against. Ratification is a status change on this
 file, and the status line merges with the pull request that carries it
-(`CLAUDE.md`). The rows marked `ratified` in §1.1 are ratified on merge of
-that pull request, after the EE review, the market review and the
-operator's ratification are recorded against its head. Row 8 stays
-`proposed`; §5.1 says what settles it. From then on a change to a
-`ratified` row is a new decision record, never an edit made to make a
-result pass.
+(`CLAUDE.md`). Rows 1 to 7, 9 and 10 were ratified on merge of PR #14
+(issue #1). Row 8 is ratified on merge of the pull request for issue #46,
+after the EE review and the market review are recorded against its head. A
+change to a `ratified` row is a new decision record, never an edit made to
+make a result pass.
 
 Every row states how it is measured: the tool, the input, the corner set and
 the pass condition. The GF180 records cover pre-layout timing (2026-12-23)
@@ -60,7 +58,7 @@ ratified, and this version does not require it.
 | 5 | Standard-cell library | `gf180mcu_fd_sc_mcu9t5v0` | — | ratified |
 | 6 | Supply | 3.3 V, 3.0 V to 3.6 V | — | ratified |
 | 7 | Junction temperature | −40 °C to 125 °C | — | ratified |
-| 8 | Clock | 25 MHz with setup and hold met at every required corner | 50 MHz | proposed; the number is provisional (§5.1) |
+| 8 | Clock | 25 MHz with setup and hold met at every required corner | 50 MHz | ratified |
 | 9 | Physical signoff | DRC clean, LVS match including power connectivity, one electrical island per supply | — | ratified |
 | 10 | Area | measured, with no area bound | — | ratified |
 
@@ -226,7 +224,7 @@ equal the formula for every exponent tried.
 
 Over exponents chosen uniformly at random the average at `WIDTH=16` is 450
 cycles (derived). The times follow from the clock row: 25 MHz is the
-provisional target and 50 MHz the stretch. Both have pre-layout readings.
+target and 50 MHz the stretch. Both have pre-layout readings.
 The routed signoff run timed 25 MHz (§5.1). The times move with the clock row.
 
 ### 3.5 What the ports expose
@@ -321,9 +319,12 @@ All timing rows are for `WIDTH=16`, on the library and views of §4.
 
 ### 5.1 Clock
 
-**Provisional.** The target is 25 MHz, a 40 ns period, with setup and hold
-met at every view. The stretch is 50 MHz, 20 ns. The row is `proposed`.
-The pre-layout and routed readings below cover different constraints.
+The target is 25 MHz, a 40 ns period, with setup and hold met at every
+view. Its routed signoff evidence is
+[record `20261230-171122-daf2ce0`](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md),
+and its ratification is issue #46. The stretch is 50 MHz, 20 ns. It is not
+ratified and not required. The pre-layout and routed readings below cover
+different constraints.
 
 Two runs settle the row:
 
@@ -381,7 +382,7 @@ Two runs settle the row:
    violations and met register-to-register hold. The worst setup slack was
    5.4593 ns at `ss_125C_3v00` and the smallest register-to-register hold
    slack was 0.22786 ns at `ff_n40C_3v60`. All six port timings were
-   recorded at each view. Row 8 remains `proposed` pending ratification.
+   recorded at each view. This is the run row 8 is ratified on.
 
 The result under §5.2 is the number later work is held to. If it does not
 support 25 MHz, the row changes by decision record. A check is never
@@ -588,5 +589,5 @@ A bound on area would be a later decision record.
 | Place and route, DRC, area | Issue #16 | Closed 2026-12-25. [Layout, deck coverage and area](../verification/records/place-and-route/records/20261225-121815-f3160b0.md) (§7, §8) |
 | LVS and supply ERC | Issue #17 | Closed 2026-12-25. [Signal, power, islands and ties](../verification/records/lvs-supply/records/20261225-153438-368d7b6.md) (§7) |
 | Routed timing | Issue #18 | Closed 2026-12-25. [Five views at 40 ns](../verification/records/signoff-sta/records/20261225-142941-fdb66d4.md) under the earlier constraints (§5.1) |
-| Routed timing with §5.2 margins | PR #14 | [Five views at 40 ns](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md) with the R4 comparison (§3.3, §5.1) |
+| Routed timing with §5.2 margins | PR #14; ratification of row 8 in issue #46 | [Five views at 40 ns](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md) with the R4 comparison (§3.3, §5.1) |
 | PDK pin (`flow/pdk.env`) | Issue #3 | Closed 2026-12-23. `flow/pdk.env` is committed |

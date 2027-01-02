@@ -47,9 +47,9 @@ shows that seeded faults are caught
 
 - **No sky130 result carries over.** Cell count, clock rate, area, DRC and LVS
   results measured on sky130 say nothing about GF180. Each is measured again here.
-- **Clock target.** The 25 MHz row remains `proposed` under issue #1. The
-  routed layout met setup and register-to-register hold at all five views
-  with the margins of §5.2. [Timing record](verification/records/signoff-sta/records/20261230-171122-daf2ce0.md)
+- **No 50 MHz clock.** The ratified target is 25 MHz (issue #46). 50 MHz is an
+  optional stretch. It missed setup at `ss_125C_3v00` before layout and on all
+  five experimental 20 ns routes ([record](verification/records/stretch-20ns/records/20261229-200223-beb58eb.md)).
 - **No side-channel protection.** Latency and switching activity may depend on
   the operands. The core must not be used with secret exponents without a
   separate review.
@@ -66,7 +66,7 @@ result. Where the agents hit friction with the open-source tooling — most ofte
 filed as a public issue against the tool itself, so the fix benefits everyone
 using gf180mcu, not just this repo.
 
-## Target specification (partially ratified; the clock row is `proposed`)
+## Target specification (Target column ratified)
 
 | Parameter | Target | Stretch |
 |---|---|---|
@@ -82,20 +82,23 @@ using gf180mcu, not just this repo.
 | Area | measured, with no area bound | — |
 
 The table summarizes [`spec/target-spec.md`](spec/target-spec.md), which is
-`Status: Partially Ratified` and agrees with it row for row. Rows 1 to 7, 9
-and 10 are ratified in their Target column; no Stretch cell is ratified or
-required. The clock row is `proposed` and §5.1 records its measurement. The
-spec gives each row's measurement: the tool, the input, the corner set and
-the pass condition. The supply, corner matrix and clock decisions, and the
+`Status: RATIFIED` and agrees with it row for row. All ten rows are ratified
+in their Target column; no Stretch cell is ratified or required. The clock
+row rests on routed signoff record
+[`20261230-171122-daf2ce0`](verification/records/signoff-sta/records/20261230-171122-daf2ce0.md),
+which met setup and register-to-register hold at all five views with the
+margins of §5.2. The spec gives each row's measurement: the tool, the input,
+the corner set and the pass condition. The supply, corner matrix and clock decisions, and the
 source block's decision records this port adopts, are in
 [`spec/decision-records/0001-port-scope-and-operating-point.md`](spec/decision-records/0001-port-scope-and-operating-point.md).
 
-Ratification follows `CLAUDE.md` (issue #1). A separate EE reviewer and a
-separate market reviewer, neither the author of the PR or of the design, read centrally pinned
-instructions and record their reviews against the PR's current head; the
-operator then ratifies, and the `2am/ratification` status turns green. The
-review instructions are not stored in this repo, and a new push to the PR
-starts the reviews over.
+Ratification is a merged PR: #14 for rows 1 to 7, 9 and 10 (issue #1), and the
+PR for issue #46 for the clock row. A separate EE reviewer and a separate
+market reviewer, neither the author of the PR or of the design, read centrally
+pinned instructions and record their reviews against the PR's current head.
+The [ratification gate](.loom/docs/ratification-lane.md#the-gate) passes when
+both approve that head. The review instructions are not stored in this repo,
+and a new push to the PR starts the reviews over.
 
 ## Repo layout
 

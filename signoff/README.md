@@ -4,9 +4,9 @@ The block manifest for `modexp` and the tier report `klt signoff` grades from
 it, with the `klt` pinned in `layout/toolchain.json` (0.10.9).
 
 **The report says `tier: none`, with 7 of 11 T1 items met. No tier is claimed.**
-The manifest follows the `Partially Ratified` status in `spec/target-spec.md`.
-The Target cells of rows 1–7, 9 and 10 are marked `ratified` on merge of the
-ratification PR. Row 8 (clock) remains `proposed`.
+The manifest follows the `RATIFIED` status in `spec/target-spec.md`. The Target
+cells of all ten rows are `ratified`, row 8 (clock) through issue #46. No
+Stretch cell is.
 
 | File | What it is |
 |---|---|
@@ -103,8 +103,8 @@ them.
 
 | Item | Why it is unmet | Work that would close it |
 |---|---|---|
-| 5 Corner verification vs a ratified spec | The clock target is still proposed. The [40 ns timing record](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md) uses the margins of §5.2. The manifest cites no timing or functional report for this item | Ratify the clock row, then cite the five-view `klt sta` report and a committed `klt functional-verification` report |
-| 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration once the spec is ratified (#1). No issue covers it yet |
+| 5 Corner verification vs a ratified spec | The spec is ratified, the clock row through #46, but no evidence is cited yet. The [40 ns timing record](../verification/records/signoff-sta/records/20261230-171122-daf2ce0.md) uses the margins of §5.2. The manifest cites no timing or functional report for this item | Cite the five-view `klt sta` report and a committed `klt functional-verification` report |
+| 6 Monte Carlo | Nothing is declared either way. The checklist asks a block with no statistical spec row to say so | An explicit declaration, now that the spec is ratified (#46). No issue covers it yet |
 | 7 Post-layout verification | No run with the extracted delays as exported. [Record `20261229-194947-977ae0f`](../verification/records/post-layout-functional/records/20261229-194947-977ae0f.md) is a bounded-delay experiment and is not cited: each cell arc was merged to its largest or smallest value, so its transitions differ from the conditional and edge-specific delays of the export | A run whose simulated transitions are verified against that export (#33) |
 | 8 Characterization report | No report | A per-row report with Fmax, area and power per corner, after items 5 and 7. Power is recorded as a simulated estimate ([`20261229-190644-4d724b0`](../verification/records/power/records/20261229-190644-4d724b0.md), #36) and not cited. No issue covers the report yet |
 
